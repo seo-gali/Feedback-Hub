@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "version": "17.12-1",
+  "source_url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-1-windows-x64-binaries.zip",
+  "archive_sha256": "a2cd8a774389347b70be7748ac4a37ef43cb6ee539c5fc3e85ae264b15e4a04c",
+  "publisher_checksum_verified": true,
+  "directory": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin",
+  "resources": [
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\icudt67.dll",
+      "size_bytes": 28409464,
+      "sha256": "557b3b2e18839348a916363f334112f3d46033940474990c908c71b2e0651f8a",
+      "archive_member": "pgsql/bin/icudt67.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\icuin67.dll",
+      "size_bytes": 2684536,
+      "sha256": "0e9e71043b11122dc1a940e73964f8df27c0c916499db9a6534fbaaa22888d1a",
+      "archive_member": "pgsql/bin/icuin67.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\icuio67.dll",
+      "size_bytes": 71800,
+      "sha256": "6b67bb5eabee3cbbbf29aa93ef6c60c6d46fe75a2b7be8ff08910c8110e4540f",
+      "archive_member": "pgsql/bin/icuio67.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\icutu67.dll",
+      "size_bytes": 231032,
+      "sha256": "007d422ebd58ca3c594c2016dfe0f2c74b46e860cef10b3574bb6f0ebdca6ee6",
+      "archive_member": "pgsql/bin/icutu67.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\icuuc67.dll",
+      "size_bytes": 1917048,
+      "sha256": "a0385f6e04d5b4b0f8c30a3669cf5e56acd8a88022060c789167645c92320c5b",
+      "archive_member": "pgsql/bin/icuuc67.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libcrypto-3-x64.dll",
+      "size_bytes": 5496952,
+      "sha256": "8efe1edb434ea9f44f1fbb9be38374857e33666d4aab058a6413e6db566f1baf",
+      "archive_member": "pgsql/bin/libcrypto-3-x64.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libcurl.dll",
+      "size_bytes": 773752,
+      "sha256": "b014c63beb956c640f91c641e205a489460e3452406c8ca120c1f949eac8a82b",
+      "archive_member": "pgsql/bin/libcurl.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libecpg_compat.dll",
+      "size_bytes": 35448,
+      "sha256": "47e06f61fc560cd7bf7518fc9056c425d7a7fe75ef72769c76909fde7f1d6efc",
+      "archive_member": "pgsql/bin/libecpg_compat.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libecpg.dll",
+      "size_bytes": 112760,
+      "sha256": "c777878f2b5cd6d02c50874d2b9f7552fdcacf91891dec95101fd4f5d2b99a9f",
+      "archive_member": "pgsql/bin/libecpg.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libiconv-2.dll",
+      "size_bytes": 1430176,
+      "sha256": "6fce90bc8ea4b730e897e8d5bcd4cbb1e83a7f5083e1d2f82acde8c49b1ea41f",
+      "archive_member": "pgsql/bin/libiconv-2.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libintl-9.dll",
+      "size_bytes": 457336,
+      "sha256": "87fbcee976b4b051e0f3f11a6a2fd5613b42ddb2b97716d069942828f2840d13",
+      "archive_member": "pgsql/bin/libintl-9.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\liblz4.dll",
+      "size_bytes": 150648,
+      "sha256": "72f8fcb62128bc52cc9b679f27b2517740f0898f7a4da5400ea9206e8b4d771f",
+      "archive_member": "pgsql/bin/liblz4.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libpgtypes.dll",
+      "size_bytes": 95352,
+      "sha256": "e483fe4e9af35627b87c7909f56bb2b2690544980f262a6404e6edf14b49492b",
+      "archive_member": "pgsql/bin/libpgtypes.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libpq.dll",
+      "size_bytes": 361592,
+      "sha256": "d87674d536cb8fcc4897f8d6a1c8445675e33447ca0e6ebac210559029f19d04",
+      "archive_member": "pgsql/bin/libpq.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libssl-3-x64.dll",
+      "size_bytes": 1303160,
+      "sha256": "45a45bc89cd4c6621f84da60356c64a69140bf61b027cc9858c36ea37d7f74c1",
+      "archive_member": "pgsql/bin/libssl-3-x64.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libxml2.dll",
+      "size_bytes": 1224312,
+      "sha256": "1005720b49584d5963b2e57dd3e36ee65e290ef505e558f25f4bf8962c5dabb6",
+      "archive_member": "pgsql/bin/libxml2.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libxslt.dll",
+      "size_bytes": 424568,
+      "sha256": "7fc5a079297a4a7f008fe0f5dbc0b87b0035bcbbaf2f3725df3f2e40fb720e3e",
+      "archive_member": "pgsql/bin/libxslt.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\libzstd.dll",
+      "size_bytes": 737400,
+      "sha256": "a2c58d2cbca1feaab58cfb36e895ce2671f9658a251d865296b6fadf099de88c",
+      "archive_member": "pgsql/bin/libzstd.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\pg_dump.exe",
+      "size_bytes": 626808,
+      "sha256": "64539be632194750c9846f3a22056ffd15500310d9aefae6a46fc5b48fdd9928",
+      "archive_member": "pgsql/bin/pg_dump.exe"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\pg_restore.exe",
+      "size_bytes": 383608,
+      "sha256": "ea7e1d1855f720d0593cb1683b38e12e215dd26302decb2759aaf7972bc52382",
+      "archive_member": "pgsql/bin/pg_restore.exe"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\psql.exe",
+      "size_bytes": 645752,
+      "sha256": "defe034e42d095afead17d91619e202a851b2e66f2c2fca1eb29123059868197",
+      "archive_member": "pgsql/bin/psql.exe"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\testplug.dll",
+      "size_bytes": 21112,
+      "sha256": "281ab2766b67eebfb27ba2ca9107cb7115b6414334b0f1859d96d956c68fdcf1",
+      "archive_member": "pgsql/bin/testplug.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\wxbase3212u_net_vc_x64_custom.dll",
+      "size_bytes": 267384,
+      "sha256": "8ec34b7e782acfa5fb544babe6db4b8d0cb687c3d0a40c470529c8c71a157104",
+      "archive_member": "pgsql/bin/wxbase3212u_net_vc_x64_custom.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\wxbase3212u_vc_x64_custom.dll",
+      "size_bytes": 2996856,
+      "sha256": "ca9c42393328d4e4c44b8b6b74cd20dc1a66a1f265b3d9cc2cfe8323ff16b39a",
+      "archive_member": "pgsql/bin/wxbase3212u_vc_x64_custom.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\wxbase3212u_xml_vc_x64_custom.dll",
+      "size_bytes": 203384,
+      "sha256": "a1d7fa2402d43ce0538bc3f1c49062108e39856dffff3c1ec16f21e4e621b303",
+      "archive_member": "pgsql/bin/wxbase3212u_xml_vc_x64_custom.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\wxmsw3212u_adv_vc_x64_custom.dll",
+      "size_bytes": 21624,
+      "sha256": "3a1ae0e358289f8527ee4f7abac9e79e4c07d81b638b76413fd45a600622d26a",
+      "archive_member": "pgsql/bin/wxmsw3212u_adv_vc_x64_custom.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\wxmsw3212u_aui_vc_x64_custom.dll",
+      "size_bytes": 605304,
+      "sha256": "1ec642585be215d52b97acac0459ab38dfbb4f58391038b9e7b875e7fab307f1",
+      "archive_member": "pgsql/bin/wxmsw3212u_aui_vc_x64_custom.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\wxmsw3212u_core_vc_x64_custom.dll",
+      "size_bytes": 8364664,
+      "sha256": "ebca85ffe3c8dfbd5a1cc12f00c9b79f794a3929524a111b09405eb480bd8228",
+      "archive_member": "pgsql/bin/wxmsw3212u_core_vc_x64_custom.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\wxmsw3212u_html_vc_x64_custom.dll",
+      "size_bytes": 718456,
+      "sha256": "c6ab1b635d42394ec036a96edaaa558191dd20bca688a0b115b93b849e704010",
+      "archive_member": "pgsql/bin/wxmsw3212u_html_vc_x64_custom.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\wxmsw3212u_xrc_vc_x64_custom.dll",
+      "size_bytes": 897144,
+      "sha256": "004aa6bd22e52422331e7ec56dc4e783e9e7bf2e8ce5337d6cec167573e78bca",
+      "archive_member": "pgsql/bin/wxmsw3212u_xrc_vc_x64_custom.dll"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\bin\\zlib1.dll",
+      "size_bytes": 103544,
+      "sha256": "ea2d0c0c78d0a62333ec616882885d05482ad5fd086c1360bc3611a8c71b992a",
+      "archive_member": "pgsql/bin/zlib1.dll"
+    }
+  ],
+  "image_fixture": {
+    "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\postgres17-b7062ed84b7449febae791095734a6fc\\backup-fixture.png",
+    "size_bytes": 142291,
+    "sha256": "83908015706175d8f3ce9ca43e9dabdb3cca7b42b8c2929e2d95f79c4d556227",
+    "source_archive_sha256": "078c32b1a53465be186610dd3e48dae0f548149bc4d1f1d1fc4ae0ffd1b9b4b1"
+  }
+}

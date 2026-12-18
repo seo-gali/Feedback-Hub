@@ -1,0 +1,3 @@
+docs/results/*.json -text
+docs/results/*.patch -text
+tests/fixtures/*.png binary

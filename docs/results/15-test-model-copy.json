@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "verified": true,
+  "originalPreserved": true,
+  "modelDirectory": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\test-model-c3488dcb-923f-4daa-b5e9-c1dd21cb8416",
+  "model": "qwen2.5-coder:7b",
+  "model_manifest_sha256": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "resources": [
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\test-model-c3488dcb-923f-4daa-b5e9-c1dd21cb8416\\manifests\\registry.ollama.ai\\library\\qwen2.5-coder\\7b",
+      "size_bytes": 858,
+      "sha256": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+      "source_path": "C:\\Users\\user\\.ollama\\models\\manifests\\registry.ollama.ai\\library\\qwen2.5-coder\\7b"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\test-model-c3488dcb-923f-4daa-b5e9-c1dd21cb8416\\blobs\\sha256-d9bb33f2786931fea42f50936a2424818aa2f14500638af2f01861eb2c8fb446",
+      "size_bytes": 487,
+      "sha256": "d9bb33f2786931fea42f50936a2424818aa2f14500638af2f01861eb2c8fb446",
+      "source_path": "C:\\Users\\user\\.ollama\\models\\blobs\\sha256-d9bb33f2786931fea42f50936a2424818aa2f14500638af2f01861eb2c8fb446"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\test-model-c3488dcb-923f-4daa-b5e9-c1dd21cb8416\\blobs\\sha256-60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+      "size_bytes": 4683074048,
+      "sha256": "60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463",
+      "source_path": "C:\\Users\\user\\.ollama\\models\\blobs\\sha256-60e05f2100071479f596b964f89f510f057ce397ea22f2833a0cfe029bfc2463"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\test-model-c3488dcb-923f-4daa-b5e9-c1dd21cb8416\\blobs\\sha256-66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+      "size_bytes": 68,
+      "sha256": "66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e",
+      "source_path": "C:\\Users\\user\\.ollama\\models\\blobs\\sha256-66b9ea09bd5b7099cbb4fc820f31b575c0366fa439b08245566692c6784e281e"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\test-model-c3488dcb-923f-4daa-b5e9-c1dd21cb8416\\blobs\\sha256-1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320",
+      "size_bytes": 1615,
+      "sha256": "1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320",
+      "source_path": "C:\\Users\\user\\.ollama\\models\\blobs\\sha256-1e65450c30670713aa47fe23e8b9662bdf4065e81cc8e3cbfaa98924fcc0d320"
+    },
+    {
+      "path": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\test-model-c3488dcb-923f-4daa-b5e9-c1dd21cb8416\\blobs\\sha256-832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "size_bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "source_path": "C:\\Users\\user\\.ollama\\models\\blobs\\sha256-832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    }
+  ]
+}

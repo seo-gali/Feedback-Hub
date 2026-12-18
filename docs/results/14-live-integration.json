@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "signedJwtVerified": true,
+  "hostLogoutRejectsLiveJwt": true,
+  "directHubFiveMinuteContractPreserved": true,
+  "feedbackId": "e0f2c549-ee86-4518-b89f-744584b2aed4",
+  "snapshots": 1,
+  "evidence": 1,
+  "operationalKafkaOrModelVerified": false
+}

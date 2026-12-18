@@ -1,0 +1,46 @@
+[
+    {
+        "command":  "npm run build",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run test:environment",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run test:comment-policy",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run test:client-env",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run test:client-secrets",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run db:migrate",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run db:check",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run check:client-secrets",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run verify",
+        "exit_code":  0
+    },
+    {
+        "command":  "node --import tsx --test --test-concurrency=1 tests/auth.test.ts tests/comments.test.ts tests/notifications.test.ts tests/workflow.test.ts",
+        "exit_code":  0
+    },
+    {
+        "command":  "tsc --noEmit strict maintenance CLI and changed tests",
+        "exit_code":  0
+    }
+]

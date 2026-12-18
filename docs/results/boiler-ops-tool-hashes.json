@@ -1,0 +1,45 @@
+{
+    "resources":  [
+                      {
+                          "sha256":  "20D0DDE30A65AFB6E5810A883700A94DCD77FBF3B44B32868D45BF7C9B30137C",
+                          "version":  "2.56.0.windows.4",
+                          "source":  "preinstalled local tool; publisher authenticity not newly verified",
+                          "path":  "C:\\Program Files\\Git\\cmd\\git.exe",
+                          "size_bytes":  44888,
+                          "filename":  "git.exe"
+                      },
+                      {
+                          "sha256":  "20D0DDE30A65AFB6E5810A883700A94DCD77FBF3B44B32868D45BF7C9B30137C",
+                          "version":  "2.56.0.windows.4",
+                          "source":  "preinstalled local tool; publisher authenticity not newly verified",
+                          "path":  "C:\\Program Files\\Git\\bin\\git.exe",
+                          "size_bytes":  44888,
+                          "filename":  "git.exe"
+                      },
+                      {
+                          "sha256":  "9C75F3F41EB5686BACDE4B7C4FDFCD7970E8B699EE05C8D7A0CC9C8A7DDAFFE8",
+                          "version":  "2.56.0.windows.4",
+                          "source":  "preinstalled local tool; publisher authenticity not newly verified",
+                          "path":  "C:\\Program Files\\Git\\ucrt64\\bin\\git.exe",
+                          "size_bytes":  4412760,
+                          "filename":  "git.exe"
+                      },
+                      {
+                          "sha256":  "9C75F3F41EB5686BACDE4B7C4FDFCD7970E8B699EE05C8D7A0CC9C8A7DDAFFE8",
+                          "version":  "2.56.0.windows.4",
+                          "source":  "preinstalled local tool; publisher authenticity not newly verified",
+                          "path":  "C:\\Program Files\\Git\\ucrt64\\libexec\\git-core\\git.exe",
+                          "size_bytes":  4412760,
+                          "filename":  "git.exe"
+                      },
+                      {
+                          "sha256":  "8DA6CEDEF60C27AC997EBF400FBFC6D373C5B0A7AE6A299B9D52BE7FE63723FB",
+                          "version":  null,
+                          "source":  "preinstalled local tool; publisher authenticity not newly verified",
+                          "path":  "C:\\Users\\user\\AppData\\Local\\Microsoft\\WinGet\\Packages\\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe\\uv.exe",
+                          "size_bytes":  51103232,
+                          "filename":  "uv.exe"
+                      }
+                  ],
+    "schema_version":  1
+}

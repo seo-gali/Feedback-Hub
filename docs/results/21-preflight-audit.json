@@ -1,0 +1,1116 @@
+{
+  "reports": [
+    {
+      "manifest": "docs/results/02-external-resource-hashes.json",
+      "total": 6395,
+      "matched": 6394,
+      "failures": [
+        {
+          "path": "D:\\Program Files\\DockSlate\\bin\\docker.exe",
+          "reason": "hash_or_size_mismatch",
+          "expectedSha256": "7f57284751503ccb11be770d8f716f6c1bd60d8ad460959bc8bfffe50614a932",
+          "observedSha256": "d5d3baeef0e96be69bd2e3886160591e9621167878dc8880364a04e6ffa829b6",
+          "observedSize": 320000
+        }
+      ]
+    },
+    {
+      "manifest": "docs/results/02-browser-resource-hashes.json",
+      "total": 273,
+      "matched": 3,
+      "failures": [
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome.exe.sig",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\157.0.8103.79.manifest",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome.dll.sig",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_elf.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_pwa_launcher.exe",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_200_percent.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_100_percent.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_wer.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chromecompaneros.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\dxcompiler.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\d3dcompiler_47.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\elevation_service.exe",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\elevated_tracing_service.exe",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\eventlog_provider.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\icudtl.dat",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Extensions\\external_extensions.json",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Installer\\chrmstp.exe",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\IwaKeyDistribution\\iwa-key-distribution.pb",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Installer\\setup.exe",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\IwaKeyDistribution\\manifest.json",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\libLiteRtWebGpuAccelerator.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\af_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\af_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\af.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\af_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\am.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\am_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\am_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\am_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ar_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ar.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ar_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ar_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\bg_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\bg.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\bg_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\bg_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\bn.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\bn_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\bn_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\bn_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ca.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ca_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ca_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ca_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\cs_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\cs.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\cs_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\cs_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\da.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\da_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\da_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\da_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\de.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\de_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\de_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\de_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\el.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\el_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\el_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\el_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\en-GB.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\en-GB_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\en-GB_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\en-US.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\en-GB_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\en-US_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\en-US_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\es.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\en-US_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\es_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\es_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\es-419.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\es_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\es-419_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\es-419_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\et.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\es-419_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\et_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\et_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\et_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fa.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fa_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fa_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fa_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fi.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fi_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fi_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fil.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fi_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fil_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fil_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fil_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fr.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fr_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fr_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\gu.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\fr_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\gu_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\he.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\gu_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\gu_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\he_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\he_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hi.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\he_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hi_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hi_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hi_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hr.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hr_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hr_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hr_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hu.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hu_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hu_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\hu_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\id.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\id_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\id_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\id_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\it.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\it_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ja.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\it_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\it_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ja_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ja_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\kn.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ja_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\kn_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\kn_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\kn_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ko.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ko_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ko_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ko_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\lt.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\lt_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\lt_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\lt_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\lv.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\lv_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\lv_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\lv_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ml.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ml_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ml_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ml_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\mr.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\mr_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\mr_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\mr_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ms.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ms_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ms_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ms_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\nb.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\nb_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\nb_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\nb_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\nl.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\nl_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\nl_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pl.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\nl_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pl_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pl_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pl_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pt-BR.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pt-BR_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pt-BR_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pt-PT.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pt-BR_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pt-PT_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pt-PT_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\pt-PT_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ro.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ro_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ro_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ro_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ru.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ru_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ru_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ru_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sk.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sk_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sk_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sk_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sl.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sl_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sl_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sl_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sr.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sr_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sr_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sr_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sv.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sv_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sv_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sw.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sv_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sw_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ta.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sw_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\sw_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ta_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\te.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ta_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ta_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\te_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\te_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\te_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\th.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\th_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\th_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\th_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\tr.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\tr_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\tr_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\tr_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\uk.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\uk_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\uk_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\uk_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ur.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ur_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ur_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\ur_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\vi.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\vi_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\vi_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\vi_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\zh-CN.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\zh-CN_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\zh-CN_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\zh-CN_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\zh-TW.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\zh-TW_FEMININE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\zh-TW_MASCULINE.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\Locales\\zh-TW_NEUTER.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\MEIPreload\\manifest.json",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\MEIPreload\\preloaded_data.pb",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\notification_helper.exe",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\optimization_guide_internal.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\resources.pak",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\os_update_handler.exe",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\v8_context_snapshot.bin",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\VisualElements\\Logo.png",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\VisualElements\\LogoDev.png",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\VisualElements\\LogoBeta.png",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\VisualElements\\LogoCanary.png",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\VisualElements\\SmallLogo.png",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\VisualElements\\SmallLogoCanary.png",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\VisualElements\\SmallLogoDev.png",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\VisualElements\\SmallLogoBeta.png",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\vk_swiftshader_icd.json",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\vk_swiftshader.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\vulkan-1.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\WidevineCdm\\_platform_specific\\win_x64\\widevinecdm.dll.sig",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\WidevineCdm\\_platform_specific\\win_x64\\widevinecdm.dll",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\WidevineCdm\\LICENSE",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\WidevineCdm\\manifest.json",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\jidecimafobogahglicpmeajcaaaibib\\2026.11.16.0\\_metadata\\verified_contents.json",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\jidecimafobogahglicpmeajcaaaibib\\2026.11.16.0\\arch_x64",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\jidecimafobogahglicpmeajcaaaibib\\2026.11.16.0\\manifest.json",
+          "reason": "ENOENT"
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.VisualElementsManifest.xml",
+          "reason": "hash_or_size_mismatch",
+          "expectedSha256": "18e6e29f9e0e322bbf4f43d90cc4b7ee975d5142e16f54dcfe59d67a85b99000",
+          "observedSha256": "76377bd3f178139ca3be1869e7065a29e0ec9912aaf2d958a9748a639b3f6e63",
+          "observedSize": 410
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+          "reason": "hash_or_size_mismatch",
+          "expectedSha256": "a527591d96df1f30bdabf5599d257b8b80c83d90c405ff997ddbc202ba5e9ada",
+          "observedSha256": "7438b8758a49df9e4c414a252e100069cc9ef8571eff92741d38425e44ea31f8",
+          "observedSize": 4723864
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome_proxy.exe",
+          "reason": "hash_or_size_mismatch",
+          "expectedSha256": "76b2f56ab6b9f91e16baff0e078f92f6b5944f46969f8ebdeb4da1aa9f033d2f",
+          "observedSha256": "e113246d64d02c48fe4889f701d54658bf7a8b4d836ee031b1670d8cdf256a33",
+          "observedSize": 2657944
+        }
+      ]
+    }
+  ],
+  "allPassed": false,
+  "unsafeResourcesExecuted": false
+}

@@ -1,0 +1,14 @@
+export const operationalTestEnv = {
+  RATE_LIMIT_IP_WINDOW_SECONDS: '10',
+  RATE_LIMIT_USER_WINDOW_SECONDS: '10',
+  RATE_LIMIT_IP_MAX: '5',
+  RATE_LIMIT_USER_MAX: '3',
+  PROJECT_STORAGE_LIMIT_BYTES: '1048576'
+};
+
+export const regressionTestEnv = {
+  ...operationalTestEnv,
+  RATE_LIMIT_IP_MAX: '100000',
+  RATE_LIMIT_USER_MAX: '100000',
+  PROJECT_STORAGE_LIMIT_BYTES: '2147483648'
+};

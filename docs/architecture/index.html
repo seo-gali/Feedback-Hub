@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="referrer" content="no-referrer" />
+<link rel="icon" href="data:," />
+<title>Feedback Hub · 한눈에 보는 재설계</title>
+<style>
+:root { --paper:#f7f4eb; --ink:#24231f; --point:#923b2b; --line:color-mix(in srgb,var(--ink) 30%,transparent); }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.7 "Malgun Gothic",sans-serif; word-break:keep-all; overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+main { max-width:1190px; margin:auto; padding:24px 5% 64px }
+header,footer,nav { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap }
+header { padding-bottom:14px; border-bottom:2px solid }
+a { color:inherit; text-underline-offset:5px }
+a:hover,strong,em { color:var(--point) }
+em { font-style:normal }
+h1,h2,h3,header b,.flow b,.vertical { font-family:"NanumMyeongjo","Batang",serif }
+header b { font-size:24px }
+nav,footer,small { font-size:14px }
+h1,h2,h3,p,figure,fieldset { margin:0 }
+h1 { font-size:clamp(34px,5vw,65px); line-height:1.28; letter-spacing:-.055em }
+h2 { font-size:clamp(26px,3.2vw,40px); line-height:1.35; letter-spacing:-.05em }
+h3 { font-size:22px }
+.lead { display:grid; grid-template-columns:1.65fr 1fr; gap:5%; align-items:end; padding:52px 0 38px }
+.lead p { padding-bottom:6px }
+section { border-top:1px solid; padding:36px 0 54px }
+.map { display:grid; grid-template-columns:1fr 5.5fr; gap:3% }
+.vertical { writing-mode:vertical-rl; letter-spacing:.12em; font-size:clamp(25px,3vw,39px); margin:0 auto; color:var(--point); align-self:start }
+fieldset { padding:0; border:0; min-width:0; position:relative }
+legend { padding:0 0 12px; font-weight:bold }
+input { position:absolute; width:1px; height:1px; opacity:0 }
+.choices { display:flex; flex-wrap:wrap; border-block:1px solid var(--line) }
+label { flex:1 0 22%; cursor:pointer; padding:12px 6px; text-align:center; font-weight:bold }
+label:hover { text-decoration:underline; text-underline-offset:5px }
+#web:checked ~ .choices [for=web], #native:checked ~ .choices [for=native],
+#session:checked ~ .choices [for=session], #project:checked ~ .choices [for=project] { background:var(--point); color:var(--paper) }
+input:focus-visible ~ .choices { outline:2px solid; outline-offset:4px }
+.route { display:none }
+#web:checked ~ .web, #native:checked ~ .native, #session:checked ~ .session, #project:checked ~ .project { display:block }
+.flow { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; gap:10px; align-items:center; text-align:center; padding:34px 0 26px }
+.flow b,.flow small { display:block }
+.flow b { font-size:clamp(18px,2vw,25px); line-height:1.4; margin-bottom:6px }
+.arrow { font:30px Georgia,serif; color:var(--point) }
+.icon { width:56px; height:38px; display:block; margin:0 auto 20px; position:relative; border:2px solid; color:var(--ink) }
+.icon::before,.icon::after { content:""; position:absolute; display:block }
+.window::before { inset:6px 0 auto; border-top:2px solid }
+.window::after { width:18px; height:11px; right:5px; bottom:5px; background:var(--point) }
+.gate { width:32px; height:28px; margin-top:10px; color:var(--point) }
+.gate::before { width:16px; height:14px; border:2px solid; border-bottom:0; border-radius:12px 12px 0 0; top:-17px; left:4px }
+.gate::after { left:13px; top:7px; height:10px; border-left:3px solid }
+.board::before { inset:4px 16px; border-inline:2px solid }
+.board::after { top:5px; left:4px; width:8px; height:12px; background:var(--point); box-shadow:18px 9px var(--point),36px 3px var(--point) }
+.route p { border-left:3px solid var(--point); padding-left:16px }
+.spread { display:grid; grid-template-columns:30% 1fr; gap:6% }
+.spread h2 + p { margin-top:16px }
+.server { border-block:2px solid; padding:14px 0; text-align:center }
+.server h3 { color:var(--point) }
+.jobs { display:grid; grid-template-columns:1fr 1fr; text-align:left; margin-top:14px; column-gap:24px }
+.jobs div { border-top:1px solid var(--line); padding:12px 0 }
+.jobs b,.jobs small { display:block }
+.stores { display:grid; grid-template-columns:1fr 1fr; gap:20px; text-align:center }
+.stores span { font-size:24px; color:var(--point); display:block }
+.stores small { display:block }
+figcaption { font-size:14px; margin-top:22px }
+details { border-top:1px solid var(--line); padding:14px 0 }
+summary { cursor:pointer; font-size:18px; font-weight:bold }
+summary::marker { color:var(--point) }
+details p { padding:8px 0 0 20px }
+footer { border-top:1px solid; padding-top:18px }
+@media(max-width:740px) {
+  .lead,.spread,.map { display:block }
+  .lead { padding:32px 0 }
+  .vertical { writing-mode:horizontal-tb; letter-spacing:-.04em; margin:0 0 16px }
+  .lead p,.spread > :last-child { margin-top:20px }
+  label { flex-basis:50% }
+  .flow { grid-template-columns:1fr; text-align:left; padding:22px 0; gap:4px }
+  .flow div { display:grid; grid-template-columns:74px 1fr; align-items:center; column-gap:12px }
+  .flow b { margin:0 }
+  .icon { grid-row:1/3; margin:8px auto }
+  .gate { margin-top:18px }
+  .arrow { justify-self:start; margin-left:24px; transform:rotate(90deg); line-height:1 }
+  section { padding:26px 0 34px }
+  .jobs { column-gap:14px }
+}
+@media print {
+  .choices,nav,legend,footer { display:none }
+  .route,details > p { display:block }
+  .route,figure,details { break-inside:avoid }
+  .flow { padding:20px 0 10px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>Feedback Hub</b><nav><a href="#paths">사용 흐름</a><a href="#inside">내부 구조</a><a href="#changes">바뀌는 점</a></nav></header>
+<div class="lead">
+<h1>여러 곳에서 온 제보를<br /><em>한 보드에서</em> 처리합니다.</h1>
+<p><strong>아키텍처 재설계</strong><br />지금 쓰는 화면과 로그인 방식을 유지하면서 서버 안에서 업무별로 코드를 분리했습니다.</p>
+</div>
+<section class="map" id="paths">
+<h2 class="vertical">사용 흐름</h2>
+<fieldset>
+<legend>어디에서 시작할까요?</legend>
+<input type="radio" name="path" id="web" checked="checked" />
+<input type="radio" name="path" id="native" />
+<input type="radio" name="path" id="session" />
+<input type="radio" name="path" id="project" />
+<div class="choices"><label for="web">웹에서 제보</label><label for="native">프로그램에서 제보</label><label for="session">Codex 연결</label><label for="project">프로젝트 등록</label></div>
+<div class="route web">
+<div class="flow">
+<div><i class="icon window"></i><b>웹 화면</b><small>위젯으로 오류와 화면 접수</small></div><span class="arrow">→</span>
+<div><i class="icon gate"></i><b>접근 확인</b><small>로그인한 사용자와 프로젝트 확인</small></div><span class="arrow">→</span>
+<div><i class="icon board"></i><b>피드백 보드</b><small>담당자 배정과 댓글 작성</small></div>
+</div>
+<p><strong>예시</strong> 웹에서 저장 버튼을 눌러도 반응이 없습니다. 담당자는 제보 당시 화면을 보고 문제를 확인합니다. 저장한 화면에서는 버튼이 실제로 작동하지 않습니다.</p>
+</div>
+<div class="route native">
+<div class="flow">
+<div><i class="icon window"></i><b>데스크톱·CLI</b><small>버전과 실행 환경, 오류 설명</small></div><span class="arrow">→</span>
+<div><i class="icon gate"></i><b>접근 확인</b><small>인증 토큰의 서명·만료·프로젝트 확인</small></div><span class="arrow">→</span>
+<div><i class="icon board"></i><b>같은 피드백 보드</b><small>웹 제보와 함께 상태 관리</small></div>
+</div>
+<p><strong>예시</strong> Rust 프로그램에서 파일 열기가 실패했습니다. 웹 화면 없이 오류 설명을 보내고, 필요하면 민감정보를 확인한 스크린샷이나 로그를 첨부합니다.</p>
+</div>
+<div class="route session">
+<div class="flow">
+<div><i class="icon window"></i><b>Codex 세션 선택</b><small>사용자가 기록 파일을 지정</small></div><span class="arrow">→</span>
+<div><i class="icon gate"></i><b>연결 스크립트</b><small>Hub 로그인과 프로젝트 소속 확인</small></div><span class="arrow">→</span>
+<div><i class="icon board"></i><b>최근 개발 활동</b><small>프로젝트 화면에서 확인</small></div>
+</div>
+<p><strong>기록 범위</strong> 도구명, 세션 ID, 작업 폴더, 활동 시각과 확인된 모델명만 보냅니다. 대화 내용과 소스 코드는 수집하지 않으며, 같은 세션을 다시 연결하면 최신 시각을 유지합니다.</p>
+</div>
+<div class="route project">
+<div class="flow">
+<div><i class="icon window"></i><b>관리 화면</b><small>유형·기술 스택·개발 PC와 폴더 입력</small></div><span class="arrow">→</span>
+<div><i class="icon gate"></i><b>등록 권한 확인</b><small>기존 프로젝트 관리자 여부 확인</small></div><span class="arrow">→</span>
+<div><i class="icon board"></i><b>프로젝트 목록</b><small>검색하고 해당 보드로 이동</small></div>
+</div>
+<p><strong>예시</strong> 한 프로젝트에 회사 PC와 노트북의 작업 폴더를 각각 등록합니다. 프로젝트를 선택하면 그 프로젝트의 최근 활동과 피드백 처리 현황을 볼 수 있습니다.</p>
+</div>
+</fieldset>
+</section>
+<section class="spread" id="inside">
+<div><h2>서버 한 곳에서<br />역할을 나눕니다.</h2><p>예를 들어 댓글에 동료를 언급하면 댓글과 알림을 함께 저장합니다. 도중에 실패하면 둘 다 취소해 한쪽만 남는 일을 막습니다.</p></div>
+<figure>
+<div class="server">
+<h3>Feedback Hub 서버</h3>
+<small>요청량 제한 → 신원 확인 → 작업별 권한 확인</small>
+<div class="jobs">
+<div><b>프로젝트와 개발 활동</b><small>작업 위치와 세션 기록 관리</small></div>
+<div><b>피드백 처리</b><small>접수·담당자·상태 변경</small></div>
+<div><b>댓글과 알림</b><small>대화 저장과 멘션 알림</small></div>
+<div><b>첨부와 화면 자료</b><small>민감정보와 저장 한도 검사</small></div>
+<div><b>접근 권한</b><small>프로젝트 소속과 공개 범위 확인</small></div>
+<div><b>개발자 인수인계</b><small>허용된 자료만 ZIP으로 묶기</small></div>
+</div>
+</div>
+<div class="stores">
+<div><span>↕</span><b>데이터베이스</b><small>프로젝트·제보·댓글·알림·파일 정보</small></div>
+<div><span>↕</span><b>비공개 파일 저장소</b><small>이미지·화면 자료·첨부 원본</small></div>
+</div>
+<figcaption><strong>인수인계 예시</strong> 담당자가 ZIP을 요청하면 서버가 열람 권한과 파일 무결성을 확인합니다. 내부 메모와 내부 첨부는 제외합니다. 외부로 자동 전송하지 않습니다.</figcaption>
+</figure>
+</section>
+<section class="spread" id="changes">
+<div><h2>무엇이 바뀌나요?</h2><p>네 가지 변경을 코드에 적용했습니다. 항목을 열면 이전 구조와 변경 이유를 볼 수 있습니다.</p></div>
+<div>
+<details open="open"><summary>프로젝트 목록 조회를 한곳으로</summary><p>이전에는 기본 목록과 검색 결과를 서로 다른 곳에서 처리했습니다. 두 경로를 한곳에 모아 로그인 직후와 검색할 때 같은 소속 기준을 적용합니다.</p></details>
+<details><summary>피드백 접근 규칙을 한곳으로</summary><p>이전에는 댓글과 첨부 기능이 피드백 접수·조회 코드에서 권한 검사 함수를 가져왔습니다. 이 함수를 독립시켜 공통 규칙을 관리하고 내부 메모처럼 더 엄격한 자료는 추가로 확인합니다.</p></details>
+<details><summary>다운로드와 ZIP에 같은 파일 검사 적용</summary><p>이전에는 ZIP 기능이 업로드 처리 코드에 있는 파일 읽기 함수를 사용했습니다. 이 함수를 분리해 두 기능이 파일 경로와 크기, 내용의 변조 여부를 같은 방식으로 검사하도록 합니다.</p></details>
+<details><summary>알림 기록과 받은 알림 조회 분리</summary><p>이전에는 댓글과 재요청 기능이 알림 조회 코드에 있는 기록 함수를 호출했습니다. 기록 기능을 따로 관리해 알림 화면을 고칠 때 댓글 저장에 미치는 영향을 줄입니다.</p></details>
+</div>
+</section>
+<footer><a href="../overview.html">기존 피드백 업무 흐름 보기</a><a href="system.md">개발자용 설계 문서 열기</a><a href="../results/27-api-architecture.md">검증 결과와 남은 항목</a></footer>
+</main>
+</body>
+</html>

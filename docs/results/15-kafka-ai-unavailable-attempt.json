@@ -1,0 +1,26 @@
+{
+  "passed": false,
+  "stage": "real model uses real Kafka observation",
+  "error_type": "AssertionError",
+  "checks": [
+    {
+      "name": "SASL broker, new single-partition topic and topic-only ACLs",
+      "passed": true
+    },
+    {
+      "name": "Actual consumer connected; anonymous and viewer AI denied",
+      "passed": true
+    },
+    {
+      "name": "All 16 actual CSV rows match Kafka HTTP/WebSocket timestamps, tags, raw values and numbers",
+      "passed": true
+    },
+    {
+      "name": "Consumer cannot write; duplicate/reversed/unknown-tag events rejected; valid sequence 17 recovers",
+      "passed": true
+    }
+  ],
+  "test_topic_created": true,
+  "retained_test_topic": "boiler.feedback-verify.5f289051b97c46beac7680a790de0f7d",
+  "credential_values_printed": false
+}

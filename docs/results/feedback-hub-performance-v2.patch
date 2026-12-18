@@ -1,0 +1,195 @@
+diff --git a/apps/api/src/rate-limit.ts b/apps/api/src/rate-limit.ts
+index 610bfe853daeec28c014387c22378b9a98674ff9..bf2bfccc6bfa6e1f7c2876a33abebdc31bab012b 100644
+--- a/apps/api/src/rate-limit.ts
++++ b/apps/api/src/rate-limit.ts
+@@ -4,19 +4,26 @@ import { HttpError } from './http.js';
+ export function requestRateLimit(max: number, windowMs: number, key: (req: Request) => string[]): RequestHandler {
+   const entries = new Map<string, { count: number; expires: number }>();
+   return (req, res, next) => {
+-    const now = performance.now(), ids = [...new Set(key(req))];
+-    if (entries.size + ids.length > 1024) for (const [name, value] of entries) if (value.expires <= now) entries.delete(name);
+-    const blocked = ids.map(id => entries.get(id)).filter(entry => entry && entry.expires > now && entry.count >= max);
+-    const saturated = entries.size + ids.filter(id => !entries.has(id)).length > 1024;
+-    if (blocked.length || saturated) {
+-      const expires = blocked.length ? Math.max(...blocked.map(entry => entry!.expires)) : entries.size ? Math.min(...[...entries.values()].map(entry => entry.expires)) : now + windowMs;
++    const now = performance.now(), ids = new Set(key(req));
++    for (const [id, entry] of entries) {
++      if (entry.expires > now) break;
++      entries.delete(id);
++    }
++    let size = entries.size, blockedUntil = now;
++    for (const id of ids) {
++      const entry = entries.get(id);
++      if (!entry) size++;
++      else if (entry.count >= max) blockedUntil = Math.max(blockedUntil, entry.expires);
++    }
++    if (blockedUntil > now || size > 1024) {
++      const expires = blockedUntil > now ? blockedUntil : entries.values().next().value?.expires ?? now + windowMs;
+       res.set('Retry-After', String(Math.max(1, Math.ceil((expires - now) / 1000))));
+       return next(new HttpError(429, 'RATE_LIMITED', '요청이 많습니다. 잠시 후 다시 시도해 주세요.'));
+     }
+     for (const id of ids) {
+-      let entry = entries.get(id);
+-      if (!entry || entry.expires <= now) { entry = { count: 0, expires: now + windowMs }; entries.set(id, entry); }
+-      entry.count++;
++      const entry = entries.get(id);
++      if (entry) entry.count++;
++      else entries.set(id, { count: 1, expires: now + windowMs });
+     }
+     next();
+   };
+diff --git a/scripts/tests-not-implemented.mjs b/scripts/tests-not-implemented.mjs
+deleted file mode 100644
+index 23fca839a6b7bfdebe62df9e19021332c024c522..0000000000000000000000000000000000000000
+--- a/scripts/tests-not-implemented.mjs
++++ /dev/null
+@@ -1,2 +0,0 @@
+-console.error('기능 테스트 미구현: Codex가 API·SDK·Admin 통합 테스트를 작성한 뒤 이 명령을 교체해야 합니다.');
+-process.exitCode = 1;
+diff --git a/tests/rate-limit.test.ts b/tests/rate-limit.test.ts
+index c9f821bfdf1eb84c5a3a78d46bbafbacd7812d33..b262be2603024ee308e6b5accec98203c6dcbf16 100644
+--- a/tests/rate-limit.test.ts
++++ b/tests/rate-limit.test.ts
+@@ -3,6 +3,7 @@ import { once } from 'node:events';
+ import { setTimeout } from 'node:timers/promises';
+ import { test } from 'node:test';
+ import express from 'express';
++import { HttpError } from '../apps/api/src/http.js';
+ import { readOperationalLimits } from '../apps/api/src/config.js';
+ import { requestRateLimit } from '../apps/api/src/rate-limit.js';
+ import { operationalTestEnv } from './helpers/operational-env.js';
+@@ -42,3 +43,72 @@ test('요청 한도와 만료 복구·활성 키 추방을 통한 우회 거부'
+   assert.equal(oversized.status, 429);
+   assert.ok(Number(oversized.headers.get('retry-after')) >= 1 && Number(oversized.headers.get('retry-after')) <= 60);
+ });
++
++test('요청량 제한 상태와 독립 시간창 모델의 일치', t => {
++  const windowMs = 2500;
++  const keys = Array.from({ length: 1025 }, (_, index) => 'key-' + index);
++  let now = 0;
++  t.mock.method(performance, 'now', () => now);
++  for (const max of [1, 2, 5]) {
++    const model = new Map<string, { start: number; count: number }>();
++    let requested: string[] = [], retryAfter: string | undefined;
++    const limiter = requestRateLimit(max, windowMs, () => requested);
++    const res = {
++      set(name: string, value: string) {
++        assert.equal(name, 'Retry-After');
++        retryAfter = value;
++      }
++    } as unknown as express.Response;
++
++    let step = 0;
++    const compare = (time: number, ids: string[]) => {
++      now = time;
++      requested = ids;
++      retryAfter = undefined;
++      const unique = [...new Set(ids)];
++      const live = [...model].filter(([, value]) => time < value.start + windowMs);
++      const exceeded = live.filter(([id, value]) => unique.includes(id) && value.count === max);
++      const full = new Set([...live.map(([id]) => id), ...unique]).size > 1024;
++      const deadline = exceeded.length ? Math.max(...exceeded.map(([, value]) => value.start + windowMs))
++        : full ? Math.min(time + windowMs, ...live.map(([, value]) => value.start + windowMs)) : undefined;
++      const expected = deadline === undefined ? undefined : String(Math.max(1, Math.ceil((deadline - time) / 1000)));
++      let status: number | undefined, errorCode: string | undefined, calls = 0;
++      limiter({} as express.Request, res, (error?: unknown) => {
++        calls++;
++        assert.ok(error === undefined || error instanceof HttpError);
++        status = error?.status;
++        errorCode = error?.code;
++      });
++      step++;
++      assert.deepEqual([calls, status, errorCode, retryAfter],
++        [1, expected === undefined ? undefined : 429, expected === undefined ? undefined : 'RATE_LIMITED', expected],
++        'max=' + max + ' step=' + step + ' time=' + time);
++      if (expected === undefined) {
++        for (const id of unique) {
++          const previous = model.get(id);
++          const sameWindow = previous && time < previous.start + windowMs;
++          model.set(id, sameWindow ? { ...previous, count: previous.count + 1 } : { start: time, count: 1 });
++        }
++      }
++    };
++
++    compare(0, keys);
++    compare(0, keys.slice(0, 512));
++    compare(900, keys.slice(512, 1024));
++    compare(900, [keys[1024]]);
++    for (let count = 0; count < max; count++) compare(1000, [keys[512], keys[512]]);
++    compare(2499, [keys[0], keys[512], keys[1024]]);
++    compare(2500, [keys[0], keys[1024]]);
++    compare(3399, [keys[512]]);
++    compare(3400, keys.slice(1, 1023));
++    compare(4999, [keys[1023]]);
++    compare(5000, [keys[1023]]);
++    let seed = 0x8f19a5c3;
++    const sample = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0);
++    for (let index = 0; index < 300; index++) {
++      const gap = [0, 1, 2499, 2500][sample() >>> 30];
++      const ids = Array.from({ length: sample() >>> 28 }, () => keys[sample() % keys.length]);
++      compare(now + gap, ids);
++    }
++  }
++});
+diff --git a/tests/snapshot.test.ts b/tests/snapshot.test.ts
+index 322c7e983340010697aab4cf67a4dfa6d1c33038..98b13af9846c482185f4b66407e7fd812b885986 100644
+--- a/tests/snapshot.test.ts
++++ b/tests/snapshot.test.ts
+@@ -23,3 +23,33 @@ test('잘못된 DOM·과도한 깊이·과도한 텍스트 거부', () => {
+   for (let depth = 0; depth < 65; depth++) tree = { type: 2, tagName: 'div', childNodes: [tree] };
+   assert.throws(() => sanitizeSnapshot({ type: 0, childNodes: [tree] }));
+ });
++
++test('허용 길이의 정적 DOM은 중첩·태그·속성 조합에서 정규형 유지', () => {
++  const selections: { tag: string; attributes: Record<string, string>; keep: boolean }[] = [
++    { tag: 'DIV', attributes: {}, keep: true },
++    { tag: 'p', attributes: { style: 'COLOR:#123456; width:200px', 'data-note': '제외 표식' }, keep: true },
++    { tag: 'span', attributes: { hidden: '' }, keep: false },
++    { tag: 'div', attributes: { 'data-feedback-private': '' }, keep: false },
++    { tag: 'section', attributes: { style: ' DISPLAY : NONE ; margin:3px' }, keep: false },
++    { tag: 'input', attributes: { value: '제외 표식' }, keep: false }
++  ];
++  const samples = [
++    { input: '화면 < & >', text: '화면 < & >', html: '화면 &lt; &amp; &gt;' },
++    { input: 'qa@example.test', text: '[이메일 제외]', html: '[이메일 제외]' },
++    { input: '표시 문장', text: '표시 문장', html: '표시 문장' }
++  ];
++  for (const depth of [0, 1, 4, 12]) {
++    for (const { tag, attributes, keep } of selections) {
++      for (const sample of samples) {
++        let node = { type: 2, tagName: tag, attributes, childNodes: [{ type: 3, textContent: sample.input }] } as unknown;
++        for (let index = 0; index < depth; index++) node = { type: 2, tagName: 'article', childNodes: [node] };
++        const safe = sanitizeSnapshot({ type: 0, childNodes: [node] });
++        assert.deepEqual(sanitizeSnapshot(safe), safe);
++        const json = JSON.stringify(safe), html = snapshotHtml(safe);
++        assert.equal(json.includes(sample.text), keep);
++        assert.equal(html.includes(sample.html), keep);
++        assert.ok(!json.includes('제외 표식') && !html.includes('제외 표식') && !html.includes('qa@example.test'));
++      }
++    }
++  }
++});
+diff --git a/tests/zip.test.ts b/tests/zip.test.ts
+index bcedaae3f595288f0249dc7cd255f95af172b45d..5d5a3c7bc232668e968a97a6b79cd0372c6e098f 100644
+--- a/tests/zip.test.ts
++++ b/tests/zip.test.ts
+@@ -23,9 +23,16 @@ test('ZIP 경로 이탈·중복·파일명/크기/개수 제한', () => {
+ });
+ test('인수인계 마스킹·알려진 비밀값 표현·사내 경로·URL 쿼리 제외', () => {
+   const fake = 'test-only-key-abcd1234', redactor = secretRedactor({ FEEDBACK_INTEGRATION_SECRET_TEST: fake });
+-  for (const form of [fake, encodeURIComponent(fake), Buffer.from(fake).toString('base64')]) {
+-    assert.equal(redactor.contains(Buffer.from(form)), true);
+-    assert.equal(redactor.contains(Buffer.from(redactor.text(form))), false);
++  for (const prefix of [fake, '합성 검증 문자열', 'space and symbols', 'quoted "value" with \\ slash']) {
++    for (const suffix of ['', '%', '?#', ' 한글']) {
++      const value = prefix + suffix;
++      const current = secretRedactor({ FEEDBACK_INTEGRATION_SECRET_TEST: value });
++      const forms = new Set([value, JSON.stringify(value).slice(1, -1), encodeURIComponent(value), Buffer.from(value).toString('base64')]);
++      for (const form of forms) {
++        assert.equal(current.contains(Buffer.from(form)), true);
++        assert.equal(current.contains(Buffer.from(current.text('[' + form + ']'))), false);
++      }
++    }
+   }
+   const masked = redactor.text('C:\\private\\test /home/test/secrets https://example.test/path?private=ignored#fragment someone@example.test');
+   assert.ok(!masked.includes('private') && !masked.includes('/home/') && !masked.includes('?') && !masked.includes('someone@'));

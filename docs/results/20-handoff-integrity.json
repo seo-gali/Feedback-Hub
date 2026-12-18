@@ -1,0 +1,13 @@
+{
+    "source":  "localhost isolated Hub browser download",
+    "schema_version":  1,
+    "internal_canary_absent":  true,
+    "asset_hashes_verified":  true,
+    "passed":  true,
+    "retry_comment_count":  1,
+    "assets":  3,
+    "sha256":  "9bc9a7cc7aa2b38a2b87904cc28e0a6c2da5001a9d2dd27415c191f37eb32655",
+    "public_comments":  3,
+    "size_bytes":  83950,
+    "file":  ".playwright-mcp/20-final-handoff.zip"
+}

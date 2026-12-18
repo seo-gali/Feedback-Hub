@@ -1,0 +1,16 @@
+{
+  "tcp_connected": false,
+  "endpoint": null,
+  "checked_endpoints": [
+    "127.0.0.1:9092",
+    "127.0.0.1:19092"
+  ],
+  "protocol": "SASL_PLAINTEXT",
+  "credential_presence": {
+    "KAFKA_ADMIN_PASSWORD": true,
+    "KAFKA_PRODUCER_PASSWORD": true,
+    "KAFKA_CONSUMER_PASSWORD": true
+  },
+  "credential_values_printed": false,
+  "container_state_checked": false
+}

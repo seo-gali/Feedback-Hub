@@ -1,0 +1,25 @@
+{
+  "verified": true,
+  "verification_scope": "File sizes and SHA-256 only; v1 patch application failed in later verification",
+  "superseding_patch": "boiler-ops-feedback-integration-v2.patch",
+  "application_verification": "14-patch-delivery.json",
+  "original_preserved": true,
+  "deleted": [],
+  "resources": [
+    {
+      "file": "docs\\results\\boiler-ops-agent-feedback-integration.zip",
+      "size_bytes": 5161266,
+      "sha256": "81ffeedb5f4c92b8007a2f7eb138108de7a2ddc35b79650212b131e9694c77b4"
+    },
+    {
+      "file": "docs\\results\\boiler-ops-feedback-integration.patch",
+      "size_bytes": 2912947,
+      "sha256": "007fc8111b6a4a92a6979907f21a357d15da07baccf02a8c6ba49263e85e9008"
+    },
+    {
+      "file": "docs\\results\\12-delivery-source-hashes.json",
+      "size_bytes": 61507,
+      "sha256": "c347620c863fff6ba56815af19c51e6e141b20e1860d5b0e794e553e675d872f"
+    }
+  ]
+}

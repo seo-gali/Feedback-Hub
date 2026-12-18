@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "patchSha256": "b0b816424a36452c8f1814f4ddf7a64bac167ec472fb1e10b93bd5d790af521d",
+  "patchSizeBytes": 135440,
+  "patchedFilesVerified": 238,
+  "originalFilesUnchanged": 231,
+  "originalHeadUnchanged": "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+  "baselineManifestsPreserved": true,
+  "sdkSha256AndSriMatched": true,
+  "documentLinksChecked": 20,
+  "fullNpmTestPassed": false,
+  "originalApplied": false,
+  "gitPush": false,
+  "deployment": false,
+  "backupsExpanded": false
+}

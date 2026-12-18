@@ -1,0 +1,12 @@
+{
+    "source":  "localhost isolated Hub browser download",
+    "schema_version":  1,
+    "internal_canary_absent":  true,
+    "asset_hashes_verified":  true,
+    "passed":  true,
+    "assets":  3,
+    "sha256":  "078c32b1a53465be186610dd3e48dae0f548149bc4d1f1d1fc4ae0ffd1b9b4b1",
+    "public_comments":  2,
+    "size_bytes":  187448,
+    "file":  ".playwright-mcp/boiler-reverify-handoff.zip"
+}

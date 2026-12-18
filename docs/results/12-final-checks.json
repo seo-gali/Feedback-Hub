@@ -1,0 +1,35 @@
+{
+  "environment_and_structure": {
+    "chunk_id": "47f78b",
+    "wall_time_seconds": 7.9348193,
+    "exit_code": 0,
+    "original_token_count": 376,
+    "output": "External hashes verified: 6392 files; unused DockSlate excluded: 3\nExternal hashes verified: 273 files; unused DockSlate excluded: 0\n{\"passed\":true,\"filesVerified\":242,\"textFiles\":205,\"knownServerSecretMatches\":[],\"disallowedOwnedLanguageFiles\":[],\"existingVendorLocalizedWarningFiles\":[\"frontend/public/feedback-hub/widget.iife.js\"],\"valuesPrinted\":false,\"scope\":\"All staged bytes and known server secrets; language check distinguishes pinned SDK PostCSS warning from owned UI/source\"}\n\n> feedback-hub@0.1.0 check:language\n> node scripts/check-source-language.mjs\n\n표기 검사 통과: 116개 파일, 자체 검사 4개\n\n> feedback-hub@0.1.0 test:environment\n> node --test tests/environment.test.mjs tests/setup.test.mjs\n\n✔ DB 설정 누락 시 pg의 기본 데이터베이스로 연결하지 않음 (1.9226ms)\n✔ 설정 오류 메시지에 접속 비밀값을 포함하지 않음 (0.3461ms)\n✔ API 기본 주소와 허용 출처 설정 (0.7504ms)\n✔ 외부 바인딩 및 잘못된 포트 거부 (0.2495ms)\n✔ 출처에 경로·자격 증명·쿼리·해시 및 비 HTTP 스킴 거부 (0.1991ms)\n✔ Windows PowerShell에서 Docker 확인 실패 시 .env 생성 전 중단 (661.1469ms)\nℹ tests 6\nℹ suites 0\nℹ pass 6\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 762.5181\n\n> feedback-hub@0.1.0 verify\n> node scripts/verify-scaffold.mjs\n\n프로젝트 구조 검증 완료: 필수 파일 27 개 확인\n주의: 기능 테스트나 빌드 통과를 뜻하지 않습니다.\n"
+  },
+  "final_read_only_checks": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "bd25e4",
+        "wall_time_seconds": 0.8323667,
+        "exit_code": 0,
+        "original_token_count": 47,
+        "output": "표기 검사 통과: 119개 파일, 자체 검사 4개\n프로젝트 구조 검증 완료: 필수 파일 27 개 확인\n주의: 기능 테스트나 빌드 통과를 뜻하지 않습니다.\n"
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "chunk_id": "315522",
+        "wall_time_seconds": 0.8140872,
+        "exit_code": 0,
+        "original_token_count": 34,
+        "output": "External resource hashes verified: 5 files\r\nOriginal repository tracked files unchanged; original ZIP and 3 delivery hashes verified.\r\n"
+      }
+    }
+  ],
+  "client_source_hashes": "docs/results/12-delivery-source-check.json",
+  "browser": "docs/results/12-browser-integration.json",
+  "live": "docs/results/12-live-integration.json",
+  "productionReady": false
+}

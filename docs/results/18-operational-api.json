@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "database": "feedback_restore_d939ff766965_2",
+  "checks": [
+    "IP 5/10: anonymous, authenticated, health, OPTIONS, spoofed headers, case variants and oversized bodies",
+    "Project+user 3/10: independent projects/users, aggregate queries charged to all projects, cookie/JWT refresh cannot reset",
+    "Response destroyed after DB commit: retry 200, one comment/mention/notification, conflicts 409 and cross-user/object isolation",
+    "Two real pools/servers, 12 concurrent comments: 1 created + 11 reused, one notification and normalized mention IDs",
+    "One notification fault injected before SQL send on a real runtime transaction: comment/key/mentions/notifications rolled back, retry creates once",
+    "1MiB UTF-8 feedback/comment storage: exact boundary, internal text, failed create rollback, re-request rollback and separate project unaffected",
+    "Two real pools: concurrent internal image writes yield 201/413, exact bytes, duplicate reuse and retained download SHA-256",
+    "DOM and generated HTML both counted: exact fit succeeds, HTML overflow rolls back DOM metadata and only new files",
+    "Concurrent file versus feedback/comment writes share one DB project lock and cannot exceed 1MiB",
+    "Anonymous 401, CSRF 403, invalid mentions 400, other project 404 and revoked cookie 401"
+  ],
+  "roles": [
+    {
+      "role": "feedback_hub_app",
+      "superuser": false,
+      "create_database": false,
+      "create_role": false,
+      "replication": false,
+      "bypass_rls": false,
+      "schema_create": false,
+      "database_create": false,
+      "database_owner": false,
+      "table_owner": false,
+      "privileged_membership": false
+    },
+    {
+      "role": "feedback_hub_app",
+      "superuser": false,
+      "create_database": false,
+      "create_role": false,
+      "replication": false,
+      "bypass_rls": false,
+      "schema_create": false,
+      "database_create": false,
+      "database_owner": false,
+      "table_owner": false,
+      "privileged_membership": false
+    }
+  ],
+  "differentBackendConnections": true,
+  "backendConnections": 2,
+  "fixtureStorage": ".local/operational-storage-b76d8582-0fc6-4d45-8824-a6ed9cfa67ec",
+  "retainedFixtures": true,
+  "sourceBusinessDataChanged": false,
+  "valuesPrinted": false
+}

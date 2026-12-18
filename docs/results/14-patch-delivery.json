@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "original_preserved": true,
+  "applied_matches_zip_and_source": true,
+  "files": 242,
+  "commands": [
+    {
+      "command": "git -c core.autocrlf=false apply --check --no-index v2.patch",
+      "exit_code": 0
+    },
+    {
+      "command": "git -c core.autocrlf=false apply --no-index v2.patch",
+      "exit_code": 0
+    }
+  ],
+  "patch": {
+    "file": "boiler-ops-feedback-integration-v2.patch",
+    "size_bytes": 2906550,
+    "sha256": "c3bc97cc82a5aadd0ab9291c4a6a721db3cb782157a650e3a276239cb56c3076"
+  },
+  "fixture": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\patch-verify-d98f6ngf"
+}

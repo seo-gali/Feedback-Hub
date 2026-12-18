@@ -1,0 +1,180 @@
+{
+  "scope": "Selected local functional tests, fresh browser flow and patch delivery",
+  "complete": false,
+  "productionReady": false,
+  "npmTest": {
+    "exit_code": 1,
+    "reason": "DockSlate external resource hash mismatch before functional runner"
+  },
+  "selectedCommands": [
+    {
+      "name": "hub-build",
+      "exit_code": 0
+    },
+    {
+      "name": "hub-api",
+      "exit_code": 0
+    },
+    {
+      "name": "environment",
+      "exit_code": 0
+    },
+    {
+      "name": "structure",
+      "exit_code": 0
+    },
+    {
+      "name": "boiler-feedback",
+      "exit_code": 0
+    },
+    {
+      "name": "boiler-security",
+      "exit_code": 0
+    },
+    {
+      "name": "boiler-api-performance",
+      "exit_code": 0
+    },
+    {
+      "name": "boiler-operational-reliability",
+      "exit_code": 0
+    },
+    {
+      "name": "boiler-resource-integrity",
+      "exit_code": 0
+    },
+    {
+      "name": "boiler-types",
+      "exit_code": 0
+    },
+    {
+      "name": "boiler-client-env",
+      "exit_code": 0
+    },
+    {
+      "name": "boiler-build",
+      "exit_code": 0
+    }
+  ],
+  "hubApiTests": 31,
+  "environmentTests": 6,
+  "boilerExistingChecks": 170,
+  "actualJwtCheckGroups": 5,
+  "liveIntegrationExitCode": 0,
+  "originalPatchCheckExitCode": 128,
+  "correctedPatchForwardByteComparisonExitCode": 0,
+  "correctedPatchFileCount": 242,
+  "databaseLeastPrivilege": false,
+  "securityAuditExitCode": 1,
+  "knownSecretsInLogsOrCorrectedPatch": [],
+  "valuesPrinted": false,
+  "omitted": [
+    "Real Kafka/model/operational dataset regression",
+    "Remote GitHub full history",
+    "Backup restore and deployment rollback"
+  ],
+  "resources": [
+    {
+      "file": "14-boiler-api-performance.log",
+      "size_bytes": 18628,
+      "algorithm": "SHA-256",
+      "sha256": "5d3d36ee50b33a091a9759be104cc16d2d9f116904f4e90f3bb05803234c61ac"
+    },
+    {
+      "file": "14-boiler-build.log",
+      "size_bytes": 2170,
+      "algorithm": "SHA-256",
+      "sha256": "bee1eb92a36537a74e86e3ee92259b4406427b308fca6486ffbdae88a3acfab9"
+    },
+    {
+      "file": "14-boiler-client-env.log",
+      "size_bytes": 898,
+      "algorithm": "SHA-256",
+      "sha256": "e9f3d7a0825ddb847a566df1f0a70d97efc1a0343b279a13bb86bfe09646b6da"
+    },
+    {
+      "file": "14-boiler-feedback.log",
+      "size_bytes": 6086,
+      "algorithm": "SHA-256",
+      "sha256": "8fdbcc153b513ee119f10c42aa3db61d08d08c774743546cbb60caf615f21ef0"
+    },
+    {
+      "file": "14-boiler-operational-reliability.log",
+      "size_bytes": 4544,
+      "algorithm": "SHA-256",
+      "sha256": "ecde6bec0cd04e69f32f459bbd20952b26d0bc81c4b47ad84bc941060460aa77"
+    },
+    {
+      "file": "14-boiler-resource-integrity.log",
+      "size_bytes": 2680,
+      "algorithm": "SHA-256",
+      "sha256": "304f893f724a8ac67d545eafdc2da3c77e86f192ceba5ec0be962d9a1f5df568"
+    },
+    {
+      "file": "14-boiler-security.log",
+      "size_bytes": 98,
+      "algorithm": "SHA-256",
+      "sha256": "eaab070088e94f319439c375b7df03f9e7a715593eb8488984e6a54bfe408481"
+    },
+    {
+      "file": "14-boiler-types.log",
+      "size_bytes": 0,
+      "algorithm": "SHA-256",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "14-environment.log",
+      "size_bytes": 962,
+      "algorithm": "SHA-256",
+      "sha256": "1e9cdb5dfbfc772f764ca700ca0eb428571428d759bdca7dd7d92519968c5ad1"
+    },
+    {
+      "file": "14-hub-api.log",
+      "size_bytes": 3654,
+      "algorithm": "SHA-256",
+      "sha256": "3db218c9d145fb682ffbd664c08ccc74ddab629e95df9fd59f18b277a02a4882"
+    },
+    {
+      "file": "14-hub-build.log",
+      "size_bytes": 2454,
+      "algorithm": "SHA-256",
+      "sha256": "2127b07934aa74bf278f146f59195b319a85498768a817238d2a8b8472f9a1c0"
+    },
+    {
+      "file": "14-live-validation.log",
+      "size_bytes": 5122,
+      "algorithm": "SHA-256",
+      "sha256": "f6e166c04b54b0f9432cff84b93c019e868ec8df0eec7c983b5bc3feae816f39"
+    },
+    {
+      "file": "14-lock.log",
+      "size_bytes": 734,
+      "algorithm": "SHA-256",
+      "sha256": "351eb8bcf2955ebbf3dd60b03fff04cbb97b74fcba8c37bb07fa8d4e02095f7c"
+    },
+    {
+      "file": "14-npm-test.log",
+      "size_bytes": 1946,
+      "algorithm": "SHA-256",
+      "sha256": "94694e5c41c511df9ebffa72f6e4ea4f192e643498576ff17e364202ff4de06d"
+    },
+    {
+      "file": "14-pip-check.log",
+      "size_bytes": 812,
+      "algorithm": "SHA-256",
+      "sha256": "2cf27468396bcf09af7337ebb347a23dad7ccbc9108fe203f9bbfcfe0cfd4c5d"
+    },
+    {
+      "file": "14-structure.log",
+      "size_bytes": 260,
+      "algorithm": "SHA-256",
+      "sha256": "d76664cfaa469b2d9759461d576224fa67cebeb96a59f9847cf8a7aa368e037a"
+    },
+    {
+      "file": "boiler-ops-feedback-integration-v2.patch",
+      "size_bytes": 2906550,
+      "algorithm": "SHA-256",
+      "sha256": "c3bc97cc82a5aadd0ab9291c4a6a721db3cb782157a650e3a276239cb56c3076"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+    {
+        "command":  "npm run build",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run test:environment",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run test:comment-policy",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run test:client-env",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run test:client-secrets",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run test:operational",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run db:check",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run check:client-secrets",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run verify",
+        "exit_code":  0
+    },
+    {
+        "command":  "node --import tsx --test --test-concurrency=1 tests/auth.test.ts tests/comments.test.ts tests/notifications.test.ts tests/workflow.test.ts tests/snapshot.test.ts tests/zip.test.ts",
+        "exit_code":  0
+    },
+    {
+        "command":  "node --import tsx --test --test-skip-pattern \"?\u317c\uc823 \u91c9\ub6ae\uc52a?\uacd7? ?\uae45\uc909\" tests/feedback.test.ts",
+        "exit_code":  1
+    },
+    {
+        "command":  "tsc --noEmit strict changed tests and fixtures",
+        "exit_code":  0
+    }
+]

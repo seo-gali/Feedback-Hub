@@ -1,0 +1,45 @@
+﻿{
+    "ProcessIdentity":  "DESKTOP-GKPC8P9\\CodexSandboxOffline",
+    "ProcessSid":  "S-1-5-21-1314793369-3957084476-1388555053-1004",
+    "RepositoryOwner":  "DESKTOP-GKPC8P9\\user",
+    "RepositoryOwnerSid":  "S-1-5-21-1314793369-3957084476-1388555053-1001",
+    "GitDirectoryOwner":  "DESKTOP-GKPC8P9\\user",
+    "GitDirectoryOwnerSid":  "S-1-5-21-1314793369-3957084476-1388555053-1001",
+    "EffectiveExecutionPolicy":  "Restricted",
+    "GitFiles":  [
+                     {
+                         "Path":  "C:/Program Files/Git/cmd/git.exe",
+                         "Sha256":  "177BC8A9AF84FA3A400C694C975FDA731D048279C074E1A93947CE8B067EBB48",
+                         "Size":  44872,
+                         "Version":  "2.56.1.windows.1",
+                         "SignatureStatus":  "Valid",
+                         "Signer":  "CN=Johannes Schindelin, O=Johannes Schindelin, L=Bruehl, C=DE"
+                     },
+                     {
+                         "Path":  "C:/Program Files/Git/bin/git.exe",
+                         "Sha256":  "177BC8A9AF84FA3A400C694C975FDA731D048279C074E1A93947CE8B067EBB48",
+                         "Size":  44872,
+                         "Version":  "2.56.1.windows.1",
+                         "SignatureStatus":  "Valid",
+                         "Signer":  "CN=Johannes Schindelin, O=Johannes Schindelin, L=Bruehl, C=DE"
+                     },
+                     {
+                         "Path":  "C:/Program Files/Git/ucrt64/bin/git.exe",
+                         "Sha256":  "9BF8EE81D79F38A11EAF7799499A634C46A718E009A4A9B2B20B115804643302",
+                         "Size":  4414792,
+                         "Version":  "2.56.1.windows.1",
+                         "SignatureStatus":  "Valid",
+                         "Signer":  "CN=Johannes Schindelin, O=Johannes Schindelin, L=Bruehl, C=DE"
+                     },
+                     {
+                         "Path":  "C:/Program Files/Git/ucrt64/libexec/git-core/git.exe",
+                         "Sha256":  "9BF8EE81D79F38A11EAF7799499A634C46A718E009A4A9B2B20B115804643302",
+                         "Size":  4414792,
+                         "Version":  "2.56.1.windows.1",
+                         "SignatureStatus":  "Valid",
+                         "Signer":  "CN=Johannes Schindelin, O=Johannes Schindelin, L=Bruehl, C=DE"
+                     }
+                 ],
+    "OwnershipChanged":  false,
+    "TrustExceptionAdded":  false
+}

@@ -1,0 +1,21 @@
+{
+    "command":  "npm run lint",
+    "exit_code":  0,
+    "applied_migrations":  [
+                               {
+                                   "file":  "apps/api/sql/001_init.sql",
+                                   "sha256":  "DEBEEA44C88CAA316604BEA6527460B8FF6C13D76D8690D7AC44EA6629BFC796",
+                                   "unchanged":  true
+                               },
+                               {
+                                   "file":  "apps/api/sql/002_feedback_workflow.sql",
+                                   "sha256":  "DA0DD491FFAFB09294CD2995B30D59F6C0705773AC0DB53017FADEE09EADF38C",
+                                   "unchanged":  true
+                               },
+                               {
+                                   "file":  "apps/api/sql/003_architecture.sql",
+                                   "sha256":  "468FDEA132B65E2D5F7695DD2D52DCFA448D5EDB62BB84B5A04AB4BDCBBD4F2B",
+                                   "unchanged":  true
+                               }
+                           ]
+}

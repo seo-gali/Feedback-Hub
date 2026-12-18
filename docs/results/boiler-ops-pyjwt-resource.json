@@ -1,0 +1,9 @@
+{
+    "sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193",
+    "version":  "2.15.1",
+    "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\artifacts\\feedback-integration\\resources\\pyjwt-2.15.1-py3-none-any.whl",
+    "source_url":  "https://files.pythonhosted.org/packages/50/ca/44de4e75f8aadc457f0634be3b542815078ded46dca30efb960edeecad6e/pyjwt-2.15.1-py3-none-any.whl",
+    "filename":  "pyjwt-2.15.1-py3-none-any.whl",
+    "size_bytes":  33860,
+    "checksum_source":  "https://pypi.org/project/PyJWT/2.15.1/#files"
+}

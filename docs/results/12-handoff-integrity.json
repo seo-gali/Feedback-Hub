@@ -1,0 +1,12 @@
+{
+    "source":  "localhost isolated Hub browser download",
+    "schema_version":  1,
+    "internal_canary_absent":  true,
+    "asset_hashes_verified":  true,
+    "passed":  true,
+    "assets":  3,
+    "sha256":  "98609fd84b5b24039e6cb4198b98232564b04203eebb1390728322c8454b08fe",
+    "public_comments":  2,
+    "size_bytes":  124943,
+    "file":  ".playwright-mcp/boiler-live-final-handoff.zip"
+}

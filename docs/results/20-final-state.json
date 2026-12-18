@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "currentCandidateMatchesHubSdk": true,
+  "originalApplied": false,
+  "oldDeliveryArchivesUpdated": false,
+  "backupExternalDirUnset": true,
+  "backupScheduleDisabled": true,
+  "backupDeletionDisabled": true,
+  "newBackupsCreatedByThisTask": false,
+  "existingDataDeleted": false,
+  "relativeDocumentLinksChecked": 98,
+  "originalWorkingTreeStatusVerified": false,
+  "gitExecuted": false
+}

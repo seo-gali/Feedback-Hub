@@ -1,0 +1,99 @@
+{
+    "observed_git_head":  "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+    "source":  "local working tree",
+    "schema_version":  1,
+    "resources":  [
+                      {
+                          "sha256":  "5A26F4CC87ADCAF37EF548AFA1FB730BD444F5AD62275271C76F199E65C228C5",
+                          "observed_git_head":  "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+                          "path":  "D:\\01_Programming\\08_AI\\Agent\\boiler-ops-agent\\AGENTS.md",
+                          "size_bytes":  2104,
+                          "filename":  "AGENTS.md",
+                          "algorithm":  "SHA-256",
+                          "source_url":  "https://github.com/seo-gali/boiler-ops-agent/blob/36186b58e965cff0bae0e8cbb6191433bcba2cc0/AGENTS.md"
+                      },
+                      {
+                          "sha256":  "6AB8CF77CCC42BA39EFD7E553DD511A9EDCEDCD2D09123879C8FBA3D48ECC872",
+                          "observed_git_head":  "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+                          "path":  "D:\\01_Programming\\08_AI\\Agent\\boiler-ops-agent\\CODING_STANDARDS.md",
+                          "size_bytes":  10893,
+                          "filename":  "CODING_STANDARDS.md",
+                          "algorithm":  "SHA-256",
+                          "source_url":  "https://github.com/seo-gali/boiler-ops-agent/blob/36186b58e965cff0bae0e8cbb6191433bcba2cc0/CODING_STANDARDS.md"
+                      },
+                      {
+                          "sha256":  "F8D616DA1D324E7E0206D22A9DCCDA212B33AA0F0039988FC64778F02F1D27FC",
+                          "observed_git_head":  "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+                          "path":  "D:\\01_Programming\\08_AI\\Agent\\boiler-ops-agent\\README.md",
+                          "size_bytes":  5336,
+                          "filename":  "README.md",
+                          "algorithm":  "SHA-256",
+                          "source_url":  "https://github.com/seo-gali/boiler-ops-agent/blob/36186b58e965cff0bae0e8cbb6191433bcba2cc0/README.md"
+                      },
+                      {
+                          "sha256":  "02FFC9F658BD715279AE2B97E7299BE3CD3C1199A728C8C08B4A895F04E33EE0",
+                          "observed_git_head":  "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+                          "path":  "D:\\01_Programming\\08_AI\\Agent\\boiler-ops-agent\\pyproject.toml",
+                          "size_bytes":  351,
+                          "filename":  "pyproject.toml",
+                          "algorithm":  "SHA-256",
+                          "source_url":  "https://github.com/seo-gali/boiler-ops-agent/blob/36186b58e965cff0bae0e8cbb6191433bcba2cc0/pyproject.toml"
+                      },
+                      {
+                          "sha256":  "D9D638D11FEA45AB3DFAA82DB3DC244C7B269DC7F5397746AADA18DB33495262",
+                          "observed_git_head":  "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+                          "path":  "D:\\01_Programming\\08_AI\\Agent\\boiler-ops-agent\\frontend\\src\\session.tsx",
+                          "size_bytes":  4041,
+                          "filename":  "frontend/src/session.tsx",
+                          "algorithm":  "SHA-256",
+                          "source_url":  "https://github.com/seo-gali/boiler-ops-agent/blob/36186b58e965cff0bae0e8cbb6191433bcba2cc0/frontend/src/session.tsx"
+                      },
+                      {
+                          "sha256":  "D7694ED539A1AA9772C335233838CCD2F9C15DB53D8BF184AB522C1994A230E6",
+                          "observed_git_head":  "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+                          "path":  "D:\\01_Programming\\08_AI\\Agent\\boiler-ops-agent\\frontend\\src\\main.tsx",
+                          "size_bytes":  581,
+                          "filename":  "frontend/src/main.tsx",
+                          "algorithm":  "SHA-256",
+                          "source_url":  "https://github.com/seo-gali/boiler-ops-agent/blob/36186b58e965cff0bae0e8cbb6191433bcba2cc0/frontend/src/main.tsx"
+                      },
+                      {
+                          "sha256":  "E8C6B3912C07852AA5B92B25D8F4547B35A04ACE3948B6C0E529F8DD0B1CEDEA",
+                          "observed_git_head":  "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+                          "path":  "D:\\01_Programming\\08_AI\\Agent\\boiler-ops-agent\\frontend\\vite.config.ts",
+                          "size_bytes":  1637,
+                          "filename":  "frontend/vite.config.ts",
+                          "algorithm":  "SHA-256",
+                          "source_url":  "https://github.com/seo-gali/boiler-ops-agent/blob/36186b58e965cff0bae0e8cbb6191433bcba2cc0/frontend/vite.config.ts"
+                      },
+                      {
+                          "sha256":  "2358ED98817B418355CF1E1F2A1D7F98A425EEA9D97D35449FF338DB87126A21",
+                          "observed_git_head":  "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+                          "path":  "D:\\01_Programming\\08_AI\\Agent\\boiler-ops-agent\\backend\\app\\main.py",
+                          "size_bytes":  13366,
+                          "filename":  "backend/app/main.py",
+                          "algorithm":  "SHA-256",
+                          "source_url":  "https://github.com/seo-gali/boiler-ops-agent/blob/36186b58e965cff0bae0e8cbb6191433bcba2cc0/backend/app/main.py"
+                      },
+                      {
+                          "sha256":  "F84542686C11CFEEDDE243F3ADCBA0C57674425940BB7CF5E79065D7375DE72A",
+                          "observed_git_head":  "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+                          "path":  "D:\\01_Programming\\08_AI\\Agent\\boiler-ops-agent\\backend\\app\\security.py",
+                          "size_bytes":  10722,
+                          "filename":  "backend/app/security.py",
+                          "algorithm":  "SHA-256",
+                          "source_url":  "https://github.com/seo-gali/boiler-ops-agent/blob/36186b58e965cff0bae0e8cbb6191433bcba2cc0/backend/app/security.py"
+                      },
+                      {
+                          "sha256":  "AEB6B9C222CBA2207199312252B1635537342E603CF5AA3A60201123C13A63E1",
+                          "observed_git_head":  "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+                          "path":  "D:\\01_Programming\\08_AI\\Agent\\boiler-ops-agent\\scripts\\frontend-integrity.mjs",
+                          "size_bytes":  5146,
+                          "filename":  "scripts/frontend-integrity.mjs",
+                          "algorithm":  "SHA-256",
+                          "source_url":  "https://github.com/seo-gali/boiler-ops-agent/blob/36186b58e965cff0bae0e8cbb6191433bcba2cc0/scripts/frontend-integrity.mjs"
+                      }
+                  ],
+    "working_tree_matches_commit_verified":  false,
+    "authenticity_verified":  false
+}

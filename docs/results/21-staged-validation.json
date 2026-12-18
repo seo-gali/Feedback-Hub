@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "label": "staged-host-feedback",
+      "command": "verified existing Python",
+      "arguments": [
+        "-X",
+        "utf8",
+        "scripts/check-feedback.py"
+      ],
+      "cwd": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\original-apply-21-f89822be6fa1\\applied",
+      "exitCode": 0
+    },
+    {
+      "label": "staged-host-security",
+      "command": "verified existing Python",
+      "arguments": [
+        "-X",
+        "utf8",
+        "scripts/check-security.py"
+      ],
+      "cwd": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\original-apply-21-f89822be6fa1\\applied",
+      "exitCode": 0
+    },
+    {
+      "label": "staged-host-types",
+      "command": "verified existing Node",
+      "arguments": [
+        "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\node_modules\\typescript\\bin\\tsc",
+        "--noEmit",
+        "-p",
+        "tsconfig.json"
+      ],
+      "cwd": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\original-apply-21-f89822be6fa1\\applied\\frontend",
+      "exitCode": 0
+    },
+    {
+      "label": "staged-host-build",
+      "command": "verified existing Node",
+      "arguments": [
+        "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\node_modules\\vite\\bin\\vite.js",
+        "build"
+      ],
+      "cwd": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\original-apply-21-f89822be6fa1\\applied\\frontend",
+      "exitCode": 0
+    }
+  ],
+  "verifiedDependencyDirectoryReused": true,
+  "dependenciesInstalled": false,
+  "originalUnchanged": true,
+  "patchedFilesUnchangedAfterChecks": true
+}

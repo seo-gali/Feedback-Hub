@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "real_kafka": true,
+  "real_model": "qwen2.5-coder:7b",
+  "model_manifest_sha256": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "model_seconds": 121.86,
+  "checks": [
+    {
+      "name": "SASL broker, new single-partition topic and topic-only ACLs",
+      "passed": true
+    },
+    {
+      "name": "Actual consumer connected; anonymous and viewer AI denied",
+      "passed": true
+    },
+    {
+      "name": "All 16 actual CSV rows match Kafka HTTP/WebSocket timestamps, tags, raw values and numbers",
+      "passed": true
+    },
+    {
+      "name": "Consumer cannot write; duplicate/reversed/unknown-tag events rejected; valid sequence 17 recovers",
+      "passed": true
+    },
+    {
+      "name": "Real Ollama answer cites Kafka row 17; Trace owner enforced; no control/audit write",
+      "passed": true
+    },
+    {
+      "name": "Owned API restart reconsumes isolated topic, preserves Trace/SQLite, rejects old sessions and logout replay",
+      "passed": true
+    }
+  ],
+  "csv_rows_verified": 16,
+  "recovered_sequence": 17,
+  "malformed_events_rejected": 3,
+  "unauthorized_kafka_writes": 0,
+  "input_dataset_sha256": "fb995b76ab26e11f2c66226c9b2aa54388e0c04e41d6ce3a8106cef804cd2419",
+  "retained_test_topic": "boiler.feedback-verify.c5c4d6a4c7684c19865c5c79099f6f6f",
+  "new_topic_acl_count": 4,
+  "cluster_acl_modified": false,
+  "existing_topics_modified": false,
+  "existing_container_lifecycle_changed": false,
+  "broker_restart_tested": false,
+  "browser_rendering_tested": false,
+  "credential_values_printed": false
+}

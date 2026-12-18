@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { randomUUID } from 'node:crypto';
+import { notifyComment, notifyReRequested } from '../apps/api/src/notification-writes.js';
+import { isolatedApi } from './helpers/isolated-api.js';
+
+test('작업 7 실제 알림 생성·원자성·수신자 격리', async (t) => {
+  const f = await isolatedApi(t);
+  const auth = { Authorization: `Bearer ${await f.bearer()}` };
+  const adminSession = await f.login(), memberSession = await f.login(f.member), outsiderSession = await f.login(f.outsider);
+  const headers = (session: typeof adminSession) => ({ Cookie: session.cookie, Origin: f.origin, 'X-CSRF-Token': session.csrf });
+  const admin = headers(adminSession), member = headers(memberSession), outsider = headers(outsiderSession);
+  const post = (path: string, body: unknown, credential: Record<string, string> = admin, method = 'POST') => f.request(path, { method, headers: { ...credential, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const create = async (credential: Record<string, string> = auth) => {
+    const result = await post('/feedback', { project_key: f.a.key, kind: 'bug', title: 'notification test', content: 'test-only', context: { path: '/notifications' }, client_submission_id: randomUUID() }, credential);
+    assert.equal(result.response.status, 201); return result.body.data;
+  };
+  const record = await create();
+  const list = (credential: Record<string, string>, query = '') => f.request(`/notifications?${query}`, { headers: credential });
+  let memberNotification = '';
+  await t.test('담당자 지정·멘션 우선순위·자기 알림 제외·중복 방지', async () => {
+    assert.equal((await post(`/feedback/${record.id}`, { expected_version: 1, assignee_id: f.member.id }, admin, 'PATCH')).response.status, 200);
+    const comment = await post(`/feedback/${record.id}/comments`, { content: 'public reply', mentioned_user_ids: [f.member.id, f.member.id] });
+    assert.equal(comment.response.status, 201);
+    const memberItems = (await list(member)).body.data.items;
+    assert.equal(memberItems.filter((item: any) => item.type === 'assigned').length, 1);
+    assert.equal(memberItems.filter((item: any) => item.comment_id === comment.body.data.id).length, 1);
+    assert.equal(memberItems.find((item: any) => item.comment_id === comment.body.data.id).type, 'mention');
+    memberNotification = memberItems[0].id;
+    const requesterItems = (await list(auth)).body.data.items;
+    assert.equal(requesterItems.find((item: any) => item.comment_id === comment.body.data.id).type, 'reply');
+    assert.equal((await list(admin)).body.data.total, 0);
+    await notifyComment(f.client, { ...record, assignee_id: f.member.id }, { id: comment.body.data.id, author_id: f.admin.id, visibility: 'public' }, [f.member.id]);
+    assert.equal((await list(member)).body.data.items.filter((item: any) => item.comment_id === comment.body.data.id).length, 1);
+    const before = (await list(member)).body.data.total;
+    assert.equal((await post(`/feedback/${record.id}/comments`, { content: 'self mention excluded', mentioned_user_ids: [f.member.id] }, member)).response.status, 201);
+    assert.equal((await list(member)).body.data.total, before);
+  });
+  await t.test('내부 본문·다른 수신자 차단·필터·본인 읽음 처리', async () => {
+    assert.equal((await post(`/feedback/${record.id}/comments`, { content: 'private-notification-canary', visibility: 'internal', mentioned_user_ids: [f.member.id] })).response.status, 201);
+    assert.ok(!JSON.stringify((await list(auth)).body).includes('private-notification-canary'));
+    assert.equal((await list(outsider, `recipient_id=${f.member.id}`)).body.data.total, 0);
+    assert.equal((await post(`/notifications/${memberNotification}/read`, {}, admin, 'PATCH')).response.status, 404);
+    const before = await f.request('/notifications/unread-count', { headers: member }); assert.ok(before.body.data.count > 0);
+    assert.equal((await post(`/notifications/${memberNotification}/read`, {}, member, 'PATCH')).response.status, 200);
+    assert.equal((await post(`/notifications/${memberNotification}/read`, {}, member, 'PATCH')).response.status, 200);
+    assert.equal((await f.request('/notifications/unread-count', { headers: member })).body.data.count, before.body.data.count - 1);
+    assert.ok((await list(member, 'filter=mentions')).body.data.items.every((item: any) => item.type === 'mention'));
+    assert.ok((await list(member, 'filter=unread')).body.data.items.every((item: any) => item.read_at === null));
+    assert.equal((await post('/notifications/read-all', {}, member, 'PATCH')).response.status, 200);
+    assert.equal((await f.request('/notifications/unread-count', { headers: member })).body.data.count, 0);
+    assert.ok((await f.request('/notifications/unread-count', { headers: auth })).body.data.count > 0);
+    assert.equal((await list(member, 'filter=invalid')).response.status, 400);
+    assert.equal((await list(member, 'limit=101')).response.status, 400);
+    assert.equal((await f.request('/notifications')).response.status, 401);
+  });
+  await t.test('알림 저장 장애 시 댓글·멘션 및 담당 변경·이력 롤백', async () => {
+    const failed = await create();
+    f.failNextNotification();
+    assert.equal((await post(`/feedback/${failed.id}`, { expected_version: 1, assignee_id: f.member.id }, admin, 'PATCH')).response.status, 500);
+    const after = (await f.request(`/feedback/${failed.id}`, { headers: admin })).body.data;
+    assert.equal(after.version, 1); assert.equal(after.assignee_id, null);
+    assert.equal((await f.client.query('SELECT count(*)::int AS total FROM feedback_events WHERE feedback_id=$1', [failed.id])).rows[0].total, 1);
+    f.failNextNotification();
+    assert.equal((await post(`/feedback/${failed.id}/comments`, { content: 'rollback-comment', mentioned_user_ids: [f.member.id] })).response.status, 500);
+    assert.equal((await f.client.query('SELECT count(*)::int AS total FROM feedback_comments WHERE feedback_id=$1', [failed.id])).rows[0].total, 0);
+    assert.equal((await f.client.query('SELECT count(*)::int AS total FROM notifications WHERE feedback_id=$1', [failed.id])).rows[0].total, 0);
+    assert.equal((await post(`/feedback/${failed.id}`, { expected_version: 1, assignee_id: f.member.id }, admin, 'PATCH')).response.status, 200);
+  });
+  await t.test('멘션 > 답변 > 담당 댓글 우선순위 및 연결된 관리자 JWT의 내부 알림 차단', async () => {
+    const localOwned = await create(admin);
+    assert.equal((await post(`/feedback/${localOwned.id}`, { expected_version: 1, assignee_id: f.admin.id }, admin, 'PATCH')).response.status, 200);
+    const reply = await post(`/feedback/${localOwned.id}/comments`, { content: 'priority test', mentioned_user_ids: [f.admin.id] }, member);
+    const items = (await list(admin)).body.data.items.filter((item: any) => item.comment_id === reply.body.data.id);
+    assert.equal(items.length, 1); assert.equal(items[0].type, 'mention');
+    await f.client.query('INSERT INTO user_identities(provider,external_subject,user_id) VALUES($1,$2,$3)', [f.a.key, 'linked-notification-admin', f.admin.id]);
+    assert.equal((await post(`/feedback/${localOwned.id}/comments`, { content: 'linked-private-canary', visibility: 'internal', mentioned_user_ids: [f.admin.id] }, member)).response.status, 201);
+    const linked = { Authorization: `Bearer ${await f.bearer(f.a, { sub: 'linked-notification-admin' })}` };
+    assert.ok(JSON.stringify((await list(admin)).body).includes('linked-private-canary'));
+    assert.ok(!JSON.stringify((await list(linked)).body).includes('linked-private-canary'));
+  });
+  await t.test('재요청 수신 규칙: 담당자 또는 미배정 프로젝트 관리자', async () => {
+    const assigned = await create(), unassigned = await create();
+    await notifyReRequested(f.client, { ...assigned, assignee_id: f.member.id }, assigned.requester_id);
+    await notifyReRequested(f.client, unassigned, unassigned.requester_id);
+    const rows = (await f.client.query("SELECT feedback_id,recipient_id FROM notifications WHERE feedback_id=ANY($1::uuid[]) AND type='re_requested'", [[assigned.id, unassigned.id]])).rows;
+    assert.deepEqual(rows.filter((row) => row.feedback_id === assigned.id).map((row) => row.recipient_id), [f.member.id]);
+    assert.deepEqual(rows.filter((row) => row.feedback_id === unassigned.id).map((row) => row.recipient_id), [f.admin.id]);
+  });
+});

@@ -1,0 +1,11 @@
+{
+    "expected_sha256":  "7f57284751503ccb11be770d8f716f6c1bd60d8ad460959bc8bfffe50614a932",
+    "executed_after_mismatch":  false,
+    "path":  "D:\\Program Files\\DockSlate\\bin\\docker.exe",
+    "cause_verified":  false,
+    "observed_sha256":  "D5D3BAEEF0E96BE69BD2E3886160591E9621167878DC8880364A04E6FFA829B6",
+    "last_write_utc":  "2026-11-22T21:11:54.0000000Z",
+    "expected_size_bytes":  320000,
+    "observed_size_bytes":  320000,
+    "observed_product_version":  "0.1.13"
+}

@@ -1,0 +1,26 @@
+{
+  "clientSecrets": {
+    "verified": true,
+    "checkedNames": [
+      "DATABASE_URL",
+      "POSTGRES_PASSWORD",
+      "FEEDBACK_INTEGRATION_SECRET_BOILEROPS",
+      "ADMIN_PW",
+      "MAINTENANCE_DATABASE_URL"
+    ],
+    "artifactCount": 17,
+    "matchingFiles": [],
+    "valuesPrinted": false
+  },
+  "database": {
+    "verified": true,
+    "superuser": false,
+    "create_database": false,
+    "create_role": false,
+    "replication": false,
+    "bypass_rls": false,
+    "public_schema_create": false,
+    "leastPrivilege": true
+  },
+  "productionReady": false
+}

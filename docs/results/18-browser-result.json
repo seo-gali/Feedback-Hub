@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "runner": "managed Playwright MCP",
+  "exitCode": null,
+  "databaseRole": "feedback_hub_app",
+  "database": "feedback_restore_d939ff766965_2",
+  "admin": {
+    "requestStatuses": [201, 200],
+    "firstResponseAbortedAfterCommit": true,
+    "sameRetryKey": true,
+    "visibleComments": 1
+  },
+  "widget": {
+    "requestStatuses": [201, 200],
+    "firstResponseAbortedAfterCommit": true,
+    "sameRetryKey": true,
+    "visibleComments": 1
+  },
+  "databaseEvidence": "18-browser-database.json",
+  "productionCredentialsUsed": false,
+  "operatingSecretsOrTokensPrinted": false,
+  "testOnlyBrowserLoginCredentialsUsed": true,
+  "legacyFullBrowserSuitePassed": false
+}

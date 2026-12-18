@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "expectedBackupExit": 1,
+  "actualBackupExit": 1,
+  "errorCode": "ENOENT",
+  "stage": "assets",
+  "sourceWasIsolatedRestoredDatabase": true,
+  "missingFileWasTestConfiguration": true,
+  "existingFileDeleted": false,
+  "secretsPrinted": false
+}

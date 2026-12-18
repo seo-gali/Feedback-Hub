@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "runner": "managed Playwright MCP",
+  "testOnly": true,
+  "operatingCredentialsPrinted": false,
+  "phases": {
+    "A": {
+      "passed": true,
+      "feedbackId": "238b9096-7ff3-4503-90d1-b42aea5bbb62",
+      "sdkPath": "/feedback-hub/widget-eeb2851d5be0.iife.js",
+      "mobilePanel": {
+        "x": 12,
+        "y": 26,
+        "width": 280.8000183105469,
+        "height": 560
+      },
+      "created": 201,
+      "retryStatuses": [
+        201,
+        200
+      ],
+      "sameRetryKey": true,
+      "visibleRetryComments": 1
+    },
+    "B": {
+      "passed": true,
+      "reviewVersion": 2,
+      "progressVersion": 3,
+      "doneVersion": 4,
+      "assigneeSelected": true,
+      "mentionSaved": true,
+      "internalMemoSaved": true
+    },
+    "C": {
+      "passed": true,
+      "publicReplyVisible": true,
+      "internalMemoHidden": true,
+      "reRequest": 200,
+      "version": 5
+    },
+    "D": {
+      "passed": true,
+      "reviewVersion": 6,
+      "evidence": 201,
+      "zip": 200,
+      "zipSha256": "9bc9a7cc7aa2b38a2b87904cc28e0a6c2da5001a9d2dd27415c191f37eb32655",
+      "savedFile": "20-final-handoff.zip"
+    },
+    "E": {
+      "passed": true,
+      "hostHealth": 200,
+      "notificationsVisible": true,
+      "internalNotificationHidden": true,
+      "widgetAfterLogout": 0,
+      "sessionAfterLogout": 401
+    }
+  },
+  "actualKafkaOrAIReexecuted": false,
+  "sourceOriginalChanged": false
+}

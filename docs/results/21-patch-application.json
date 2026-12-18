@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "arguments": [
+        "apply",
+        "--check",
+        "--no-index",
+        "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\docs\\results\\boiler-ops-feedback-integration-v3.patch"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "apply",
+        "--no-index",
+        "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\docs\\results\\boiler-ops-feedback-integration-v3.patch"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "apply",
+        "--reverse",
+        "--check",
+        "--no-index",
+        "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\docs\\results\\boiler-ops-feedback-integration-v3.patch"
+      ],
+      "exitCode": 0,
+      "stderr": ""
+    }
+  ],
+  "filesVerified": 238,
+  "changedFiles": 15,
+  "originalFilesRechecked": 231,
+  "originalUnchanged": true,
+  "gitOwnershipExceptionAdded": false,
+  "verificationDirectory": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\original-apply-21-f89822be6fa1\\applied",
+  "patchSha256": "b0b816424a36452c8f1814f4ddf7a64bac167ec472fb1e10b93bd5d790af521d"
+}

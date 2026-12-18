@@ -1,0 +1,11 @@
+{
+    "passed":  false,
+    "testRunnerExitCode":  1,
+    "priorHarnessClaimWasIncorrect":  true,
+    "retainedFixture":  {
+                            "project":  "permission-09a3428e-795f-48cb-a8bf-67d29e553c5c",
+                            "users":  3,
+                            "storage":  ".local/permission-storage-09a3428e-795f-48cb-a8bf-67d29e553c5c"
+                        },
+    "sourceDataChanged":  false
+}

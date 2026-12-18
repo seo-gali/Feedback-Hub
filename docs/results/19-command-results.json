@@ -1,0 +1,79 @@
+{
+  "records": [
+    {
+      "command": "npm run backup:create",
+      "exit_code": 0,
+      "log": "19-source-backup.log"
+    },
+    {
+      "command": "npm run backup:plan",
+      "exit_code": 0,
+      "log": "19-backup-plan.log"
+    },
+    {
+      "command": "npm run test:backup",
+      "exit_code": 0,
+      "tests": 3,
+      "pass": 3,
+      "log": "19-backup-unit-final.log"
+    },
+    {
+      "command": "npm run test:backup:integration",
+      "environment": {
+        "BACKUP_INTEGRATION_TEST": "true"
+      },
+      "exit_code": 0,
+      "tests": 8,
+      "pass": 8,
+      "log": "19-backup-integration.log"
+    },
+    {
+      "command": "node scripts/backup.mjs verify <validated-directory> <recorded-sha256>",
+      "arguments": [
+        "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\backup-integration-dbd7a246-49bb-45e5-aa8a-5f9e45e8fa18\\backups\\20261126T103549186Z_708369aaaf46",
+        "ff0a2ce85332df7b043b69cc99b5a3c6b6a44cd3fa830fae690ad35313ae15c5"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/backup.mjs restore <validated-directory> <recorded-sha256>",
+      "arguments": [
+        "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\backup-integration-dbd7a246-49bb-45e5-aa8a-5f9e45e8fa18\\backups\\20261126T103549186Z_708369aaaf46",
+        "ff0a2ce85332df7b043b69cc99b5a3c6b6a44cd3fa830fae690ad35313ae15c5"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": "node scripts/backup.mjs create",
+      "environmentScope": "isolated restored DB and missing test storage",
+      "exit_code": 1,
+      "expected": true,
+      "log": "19-failure-cli.log"
+    },
+    {
+      "command": "npm run build",
+      "exit_code": 0,
+      "log": "19-build.log"
+    },
+    {
+      "command": "npm run test:environment",
+      "exit_code": 0,
+      "tests": 7,
+      "pass": 7,
+      "log": "19-environment.log"
+    },
+    {
+      "command": "npm run db:check",
+      "exit_code": 0,
+      "log": "19-db-check.log"
+    },
+    {
+      "command": "node .local/backup-final-state.mjs",
+      "exit_code": 0,
+      "result": "19-backup-final-state.json"
+    }
+  ],
+  "wholeSuiteRerun": false,
+  "realExternalDestinationVerified": false,
+  "scheduleRegistered": false
+}

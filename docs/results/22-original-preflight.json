@@ -1,0 +1,157 @@
+{
+  "date": "2026-11-27",
+  "original": "D:/01_Programming/08_AI/Agent/boiler-ops-agent",
+  "patchPath": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\docs\\results\\boiler-ops-feedback-integration-v3.patch",
+  "patchSha256": "b0b816424a36452c8f1814f4ddf7a64bac167ec472fb1e10b93bd5d790af521d",
+  "patchBytes": 135440,
+  "commands": [
+    {
+      "label": "status",
+      "arguments": [
+        "-C",
+        "D:/01_Programming/08_AI/Agent/boiler-ops-agent",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exitCode": 128,
+      "ownershipBlocked": true,
+      "log": "docs/results/22-original-status.log"
+    },
+    {
+      "label": "apply-check",
+      "arguments": [
+        "-C",
+        "D:/01_Programming/08_AI/Agent/boiler-ops-agent",
+        "apply",
+        "--check",
+        "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\docs\\results\\boiler-ops-feedback-integration-v3.patch"
+      ],
+      "exitCode": 0,
+      "ownershipBlocked": false,
+      "log": "docs/results/22-original-apply-check.log"
+    }
+  ],
+  "headReference": "ref: refs/heads/main",
+  "head": "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+  "headMatchesBaseline": true,
+  "gitMetadataUnchanged": true,
+  "publicBaselineFiles": 231,
+  "publicBaselineMatched": 231,
+  "publicBaselineDifferences": [],
+  "patchTargets": [
+    {
+      "path": ".env.example",
+      "change": "modified",
+      "exists": true,
+      "preimageMatched": true,
+      "newPathCollision": null
+    },
+    {
+      "path": "backend/app/feedback.py",
+      "change": "added",
+      "exists": false,
+      "preimageMatched": null,
+      "newPathCollision": false
+    },
+    {
+      "path": "backend/app/main.py",
+      "change": "modified",
+      "exists": true,
+      "preimageMatched": true,
+      "newPathCollision": null
+    },
+    {
+      "path": "backend/app/security.py",
+      "change": "modified",
+      "exists": true,
+      "preimageMatched": true,
+      "newPathCollision": null
+    },
+    {
+      "path": "frontend/feedback-proxy.ts",
+      "change": "added",
+      "exists": false,
+      "preimageMatched": null,
+      "newPathCollision": false
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "change": "modified",
+      "exists": true,
+      "preimageMatched": true,
+      "newPathCollision": null
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "change": "modified",
+      "exists": true,
+      "preimageMatched": true,
+      "newPathCollision": null
+    },
+    {
+      "path": "frontend/src/FeedbackWidget.tsx",
+      "change": "added",
+      "exists": false,
+      "preimageMatched": null,
+      "newPathCollision": false
+    },
+    {
+      "path": "frontend/src/feedback-widget.integrity.json",
+      "change": "added",
+      "exists": false,
+      "preimageMatched": null,
+      "newPathCollision": false
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "change": "modified",
+      "exists": true,
+      "preimageMatched": true,
+      "newPathCollision": null
+    },
+    {
+      "path": "frontend/public/feedback-hub/widget-eeb2851d5be0.iife.js",
+      "change": "added",
+      "exists": false,
+      "preimageMatched": null,
+      "newPathCollision": false
+    },
+    {
+      "path": "pyproject.toml",
+      "change": "modified",
+      "exists": true,
+      "preimageMatched": true,
+      "newPathCollision": null
+    },
+    {
+      "path": "uv.lock",
+      "change": "modified",
+      "exists": true,
+      "preimageMatched": true,
+      "newPathCollision": null
+    },
+    {
+      "path": "scripts/check-feedback.py",
+      "change": "added",
+      "exists": false,
+      "preimageMatched": null,
+      "newPathCollision": false
+    },
+    {
+      "path": "scripts/feedback_browser_fixture.py",
+      "change": "added",
+      "exists": false,
+      "preimageMatched": null,
+      "newPathCollision": false
+    }
+  ],
+  "trackedChangesKnown": false,
+  "untrackedFilesKnown": false,
+  "originalApplyCheckPassed": true,
+  "originalApplied": false,
+  "ownershipBypassed": false,
+  "originalPublicContentMatchesPreviousEvidence": true,
+  "gitPush": false,
+  "deployment": false
+}

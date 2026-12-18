@@ -1,0 +1,80 @@
+[
+    {
+        "file":  "apps/api/sql/001_init.sql",
+        "sha256":  "05c4c89be2e1f61a8c2b2ffba5c858c30840b7cefb258f9d274fce2fd7c33b42",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/001_init.sql",
+        "sha256":  "06c3b394c34aba8a10fb47055d7145dc43addf30acea372547c205b20aef43d2",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/002_feedback_workflow.sql",
+        "sha256":  "a86564cffce1fcdd82b232d9cea8da4c6d1266548f97cc6e4282ec6de7d9434f",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/002_feedback_workflow.sql",
+        "sha256":  "f3fc73fafa4aab60843583529aec978378234a832563ea06a93adda36f3df65f",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/002_feedback_workflow.sql",
+        "sha256":  "f50909d0912a908a803068a955ab72e9c302b34fc5cd6c02805812a08bca5a02",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/003_architecture.sql",
+        "sha256":  "db884980bc620ba16587ea9d535437dc5ceae2182b72e5c1067c49756d99326f",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/003_architecture.sql",
+        "sha256":  "66d6dbe639f42ab963aff0b0c15cfb065bc2354d2a20f86258c8e55b1c731198",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/003_architecture.sql",
+        "sha256":  "520a765f8bda9b2ff2d55086df9cb3dd72e712fefd6ca6ae6d8af8ac7279564e",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/003_architecture.sql",
+        "sha256":  "af1b16a0748e7b7a4b43bb3c0872d0872f915e9845f7487d662bef8a2bafa1f8",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/003_architecture.sql",
+        "sha256":  "5ba6e76dce1022223bf18919573684b77959578ec14b634e0be82d62d8d598b7",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/003_architecture.sql",
+        "sha256":  "b3129721c17dfdd180319281d22283699a7167e6829e59317bce705b6404c64a",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/003_architecture.sql",
+        "sha256":  "454b20cf4f9e419841e9f343641c90e15598ca1a2cd4bc5c0e86e77ea23d97f2",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    },
+    {
+        "file":  "apps/api/sql/003_architecture.sql",
+        "sha256":  "babdfe2fb84ac6d8170afbb6930c078cddd6778ff951db92411bad7be7c7b6d4",
+        "count":  1,
+        "reason":  "Applied SQL migration; preserve existing bytes"
+    }
+]

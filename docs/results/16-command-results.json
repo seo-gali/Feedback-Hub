@@ -1,0 +1,22 @@
+[
+    {
+        "command":  "npm run test:comment-policy",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run test:environment",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run build",
+        "exit_code":  0
+    },
+    {
+        "command":  "npm run verify",
+        "exit_code":  0
+    },
+    {
+        "command":  "node scripts/check-comments.mjs --inventory",
+        "exit_code":  0
+    }
+]

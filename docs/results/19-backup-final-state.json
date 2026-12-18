@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "plan": {
+    "frequency": "daily",
+    "time": "03:00",
+    "timeZone": "Asia/Seoul",
+    "retentionDays": 30,
+    "externalConfigured": false,
+    "externalVerified": false,
+    "scheduleEnabled": false,
+    "readyForSchedulerRegistration": false,
+    "schedulerRegistered": false,
+    "automaticDeletion": false
+  },
+  "sourceRows": {
+    "feedback": 0,
+    "comments": 0,
+    "assets": 0
+  },
+  "verifiedSourceBackups": [
+    {
+      "backupId": "20261126T103216831Z_849d385411b8",
+      "manifestSha256": "24d77fa2065b40188818ea278b48a773604f8de9db9a78856aadec06e06c66ba",
+      "dump": {
+        "path": "database.dump",
+        "sizeBytes": 43095,
+        "sha256": "b73de5a3f2e6770d1476cc05652bd4f6ca73d4964a8d37c80783a6d8a8353467"
+      },
+      "assets": 0
+    }
+  ],
+  "retainedRestoreDatabases": [
+    "feedback_backup_restore_143611dc34034421",
+    "feedback_backup_restore_1e350505f119447a",
+    "feedback_backup_restore_285dfc8643784a2c",
+    "feedback_backup_restore_439b8a7e68ab4d08",
+    "feedback_backup_restore_8066805586f742c0"
+  ],
+  "existingDataDeleted": false,
+  "operatingSecretsPrinted": false
+}

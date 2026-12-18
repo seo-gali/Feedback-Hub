@@ -1,0 +1,1858 @@
+{
+    "schema_version":  1,
+    "archive_sha256":  "EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+    "excluded_files":  [
+
+                       ],
+    "source":  "user-provided archive",
+    "resources":  [
+                      {
+                          "sha256":  "25D954660CCC57C519ECF08075662F96AC0C161AD2ECA2CD9A2B96B46F0FEF97",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/.env.example",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.env.example",
+                          "size_bytes":  1050,
+                          "filename":  ".env.example"
+                      },
+                      {
+                          "sha256":  "6A1492B238CE37E5BCBED7E4089A7030A1F7CE39F743A02B75FA52D8A41D6260",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/.gitattributes",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.gitattributes",
+                          "size_bytes":  72,
+                          "filename":  ".gitattributes"
+                      },
+                      {
+                          "sha256":  "C94766166AC0FF3DAD674F9C38F2BB18F5F86991C9728810BE61D7E534013DC2",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/.gitignore",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.gitignore",
+                          "size_bytes":  644,
+                          "filename":  ".gitignore"
+                      },
+                      {
+                          "sha256":  "490D9FD9CC8B95CCE13926E6F81DB45BA8828552D3921ABE3C6B5F68198F38E6",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/.project/plan.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.project\\plan.md",
+                          "size_bytes":  12746,
+                          "filename":  ".project/plan.md"
+                      },
+                      {
+                          "sha256":  "23C960E690F90C0BD0CCCD4DD8851E05EAB3666AEB6F311B9F1E44B27539F52A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/AGENTS.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\AGENTS.md",
+                          "size_bytes":  2085,
+                          "filename":  "AGENTS.md"
+                      },
+                      {
+                          "sha256":  "85227A2A89B34928614F67BA8B6015D7EE49456166209CF478D27B4D4C2E4A32",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/CODING_STANDARDS.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\CODING_STANDARDS.md",
+                          "size_bytes":  10804,
+                          "filename":  "CODING_STANDARDS.md"
+                      },
+                      {
+                          "sha256":  "0FCFF9F4E7E7B361FF900A618BFBEE8ABD011F00ADE8E4094D649DF38CEBF56F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/DESIGN.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\DESIGN.md",
+                          "size_bytes":  12477,
+                          "filename":  "DESIGN.md"
+                      },
+                      {
+                          "sha256":  "47966D1D502603CEE7854390B0A15586C51C824FBD311D0EAFB37CF718635F0D",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/README.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\README.md",
+                          "size_bytes":  5335,
+                          "filename":  "README.md"
+                      },
+                      {
+                          "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/__init__.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\__init__.py",
+                          "size_bytes":  0,
+                          "filename":  "backend/__init__.py"
+                      },
+                      {
+                          "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/__init__.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\__init__.py",
+                          "size_bytes":  0,
+                          "filename":  "backend/app/__init__.py"
+                      },
+                      {
+                          "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/agent/__init__.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\agent\\__init__.py",
+                          "size_bytes":  0,
+                          "filename":  "backend/app/agent/__init__.py"
+                      },
+                      {
+                          "sha256":  "9B330E6BC4E04FD1EB419B099AE1B3A690293ECE018657422EB77A3451AEC56E",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/agent/answers.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\agent\\answers.py",
+                          "size_bytes":  12012,
+                          "filename":  "backend/app/agent/answers.py"
+                      },
+                      {
+                          "sha256":  "8B37C70A738979B1FCEEEE0BCA18C82366697BC8018A825EB27F27BE500B7EEA",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/agent/service.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\agent\\service.py",
+                          "size_bytes":  6943,
+                          "filename":  "backend/app/agent/service.py"
+                      },
+                      {
+                          "sha256":  "8F7074ECC2799F82FB6B7E9625ACB5A2170F86FFF19B91EF08DBD8D7C13F544B",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/agent/tools.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\agent\\tools.py",
+                          "size_bytes":  3481,
+                          "filename":  "backend/app/agent/tools.py"
+                      },
+                      {
+                          "sha256":  "007366314726DFD6D94494D41A2C8931A56857FD44C25B0B0BB6CACED2B83CB2",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/agent/traces.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\agent\\traces.py",
+                          "size_bytes":  2056,
+                          "filename":  "backend/app/agent/traces.py"
+                      },
+                      {
+                          "sha256":  "FC441234F55B93FA96D0F21D3EFB45B512093882B6427DAA9962A0C118701D22",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/config.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\config.py",
+                          "size_bytes":  1619,
+                          "filename":  "backend/app/config.py"
+                      },
+                      {
+                          "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/domain/__init__.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\domain\\__init__.py",
+                          "size_bytes":  0,
+                          "filename":  "backend/app/domain/__init__.py"
+                      },
+                      {
+                          "sha256":  "9920127B94BF35465CC8592ACF723F2DE81F180B596C5DB5F570DE87180744D5",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/domain/analysis.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\domain\\analysis.py",
+                          "size_bytes":  2843,
+                          "filename":  "backend/app/domain/analysis.py"
+                      },
+                      {
+                          "sha256":  "7059A2C86D9A07B49629E69E19267FEB62376C039C9B5842CE4387B681145C83",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/domain/history.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\domain\\history.py",
+                          "size_bytes":  4747,
+                          "filename":  "backend/app/domain/history.py"
+                      },
+                      {
+                          "sha256":  "2B9DFD7580A0758AD52C9B9452310AFFBCB3DFE0FB9101DD98A0D7290366A72B",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/domain/registry.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\domain\\registry.py",
+                          "size_bytes":  6137,
+                          "filename":  "backend/app/domain/registry.py"
+                      },
+                      {
+                          "sha256":  "64872315EEFBBF211EBA8CA9A5597F7F3879EBBEDA8D9D6B2415AE2EC679E672",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/domain/sensor_definitions.json",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\domain\\sensor_definitions.json",
+                          "size_bytes":  32711,
+                          "filename":  "backend/app/domain/sensor_definitions.json"
+                      },
+                      {
+                          "sha256":  "450877DA4BE8760B4603210220A258EFB6A4172232386449DBA2A58BDC0154AE",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/domain/state.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\domain\\state.py",
+                          "size_bytes":  4172,
+                          "filename":  "backend/app/domain/state.py"
+                      },
+                      {
+                          "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/forecast/__init__.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\forecast\\__init__.py",
+                          "size_bytes":  0,
+                          "filename":  "backend/app/forecast/__init__.py"
+                      },
+                      {
+                          "sha256":  "A41528B70E58CBB8EDE7577F5AF766E6A89A3494580741A9AA33F09EDB2B13F2",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/forecast/service.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\forecast\\service.py",
+                          "size_bytes":  2393,
+                          "filename":  "backend/app/forecast/service.py"
+                      },
+                      {
+                          "sha256":  "C1AF335FBF46E03F1B01F3103A7DEA63FFF674DFD8157D19DDC37DDC1E337144",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/forecast/train.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\forecast\\train.py",
+                          "size_bytes":  3457,
+                          "filename":  "backend/app/forecast/train.py"
+                      },
+                      {
+                          "sha256":  "BE966529B16897CD5CBE321DE4CF23AFC91532AC475487BAA5A583ACFA18CD3F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/integrity.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\integrity.py",
+                          "size_bytes":  3503,
+                          "filename":  "backend/app/integrity.py"
+                      },
+                      {
+                          "sha256":  "ADD43734CD5729C7B54150FCCBCB141B1F0025492DB767CBD4AC0A31893309BB",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/main.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\main.py",
+                          "size_bytes":  13056,
+                          "filename":  "backend/app/main.py"
+                      },
+                      {
+                          "sha256":  "74565C9F4DC724C3598344E03A89D1F9BE94F013CE39270A2015A26FA5ECC900",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/model_client.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\model_client.py",
+                          "size_bytes":  1924,
+                          "filename":  "backend/app/model_client.py"
+                      },
+                      {
+                          "sha256":  "561636DD5A040F758B00712EAF722D402A8DE241A76684C3C528F5F3FB3CA421",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/observability.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\observability.py",
+                          "size_bytes":  4119,
+                          "filename":  "backend/app/observability.py"
+                      },
+                      {
+                          "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/replay/__init__.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\replay\\__init__.py",
+                          "size_bytes":  0,
+                          "filename":  "backend/app/replay/__init__.py"
+                      },
+                      {
+                          "sha256":  "A44BC6D4E7D08CDD6D0F53174A9F6A9CAB7F80A14D6A0200A3E72ECAA006801F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/replay/csv_source.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\replay\\csv_source.py",
+                          "size_bytes":  1982,
+                          "filename":  "backend/app/replay/csv_source.py"
+                      },
+                      {
+                          "sha256":  "F21F1151A999EFA5A7F1BC9E797B8E83AE94D8912635F3C968D7E4169728F3F3",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/replay/producer.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\replay\\producer.py",
+                          "size_bytes":  2005,
+                          "filename":  "backend/app/replay/producer.py"
+                      },
+                      {
+                          "sha256":  "F84542686C11CFEEDDE243F3ADCBA0C57674425940BB7CF5E79065D7375DE72A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/security.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\security.py",
+                          "size_bytes":  10722,
+                          "filename":  "backend/app/security.py"
+                      },
+                      {
+                          "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/simulator/__init__.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\simulator\\__init__.py",
+                          "size_bytes":  0,
+                          "filename":  "backend/app/simulator/__init__.py"
+                      },
+                      {
+                          "sha256":  "67036FE5942D0B52A78783741F35DBAD4685B8B18019CC4F0C7F876A8C78AC7E",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/simulator/service.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\simulator\\service.py",
+                          "size_bytes":  10731,
+                          "filename":  "backend/app/simulator/service.py"
+                      },
+                      {
+                          "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/streaming/__init__.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\streaming\\__init__.py",
+                          "size_bytes":  0,
+                          "filename":  "backend/app/streaming/__init__.py"
+                      },
+                      {
+                          "sha256":  "3DCA37B53DD56EFC778CB0B5BE0873C2EE35883C97D34DCEBE023CFE56FB097C",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/streaming/consumer.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\streaming\\consumer.py",
+                          "size_bytes":  3354,
+                          "filename":  "backend/app/streaming/consumer.py"
+                      },
+                      {
+                          "sha256":  "749EFFDDEFE8007863DDAB5E6022D20AF94CE9A9CEA55638252E5D10EBBB56B4",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/streaming/security.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\streaming\\security.py",
+                          "size_bytes":  1038,
+                          "filename":  "backend/app/streaming/security.py"
+                      },
+                      {
+                          "sha256":  "40687E72D4C20E175ACBB6A571656125DA87248B25732F632EC6F47891DDE0B7",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/streaming/topic.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\streaming\\topic.py",
+                          "size_bytes":  650,
+                          "filename":  "backend/app/streaming/topic.py"
+                      },
+                      {
+                          "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/websocket/__init__.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\websocket\\__init__.py",
+                          "size_bytes":  0,
+                          "filename":  "backend/app/websocket/__init__.py"
+                      },
+                      {
+                          "sha256":  "E7A9EEB1E2532911264C16923D001BEE234B847830BE88ED2629817564C81B9D",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/backend/app/websocket/hub.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\backend\\app\\websocket\\hub.py",
+                          "size_bytes":  637,
+                          "filename":  "backend/app/websocket/hub.py"
+                      },
+                      {
+                          "sha256":  "BF3C809DF8E7B7972D6D55FD64AE6D9E0BA499D36883D03E16D572F5BB95000D",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docker-compose.yml",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docker-compose.yml",
+                          "size_bytes":  2296,
+                          "filename":  "docker-compose.yml"
+                      },
+                      {
+                          "sha256":  "DA9D46F1D849B1CC815442804CD30BB3015A6058636093C1A5371E5B53B448E0",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/404.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\404.html",
+                          "size_bytes":  1173,
+                          "filename":  "docs/404.html"
+                      },
+                      {
+                          "sha256":  "91973F0F9A691911F4BAEEA0B399AF5C272CC1A5290497309EB9448050B029F7",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/README.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\README.md",
+                          "size_bytes":  6964,
+                          "filename":  "docs/README.md"
+                      },
+                      {
+                          "sha256":  "AE995423C8F6D51387133496CD693164E5282982C8B3A2D690A0B027A3A0180E",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/brand.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\brand.css",
+                          "size_bytes":  1533,
+                          "filename":  "docs/brand.css"
+                      },
+                      {
+                          "sha256":  "36E32550940FE0B06D56F1161D97FAEF9774F85CD2058D51EFD25C15CABA8351",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/favicon.svg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\favicon.svg",
+                          "size_bytes":  250,
+                          "filename":  "docs/favicon.svg"
+                      },
+                      {
+                          "sha256":  "B91F881D160E961C3901AD5E934818911199BEFCC29B0544996BDA3BC0D0B2D4",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/feature-data.json",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\feature-data.json",
+                          "size_bytes":  9880,
+                          "filename":  "docs/feature-data.json"
+                      },
+                      {
+                          "sha256":  "85FCE85E25260B03777BF10373D3BD9363B9DA96D9E0CA86A280DD37ED7667A0",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/fonts/OFL.txt",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\fonts\\OFL.txt",
+                          "size_bytes":  4418,
+                          "filename":  "docs/fonts/OFL.txt"
+                      },
+                      {
+                          "sha256":  "9599F12FD42FC0BCE1CD50B47A0C022E108D7AA64DD0D1BB0ED44F3282D900B4",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/fonts/PretendardVariable.woff2",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\fonts\\PretendardVariable.woff2",
+                          "size_bytes":  2057688,
+                          "filename":  "docs/fonts/PretendardVariable.woff2"
+                      },
+                      {
+                          "sha256":  "AEFC967DD369C87864843052513719DBA082B9948BE4817A31344923EE205B3D",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/fonts/README.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\fonts\\README.md",
+                          "size_bytes":  959,
+                          "filename":  "docs/fonts/README.md"
+                      },
+                      {
+                          "sha256":  "0FEB65D04E0C7172A86F2653E0699DA99C5E75FBDC24EB7E244D829C1244C0D0",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/fonts/pretendard.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\fonts\\pretendard.css",
+                          "size_bytes":  198,
+                          "filename":  "docs/fonts/pretendard.css"
+                      },
+                      {
+                          "sha256":  "6A81719D77C6F3A313A1656C40040917715D9680A69421C48F47334FB907A3E1",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/guide.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\guide.css",
+                          "size_bytes":  12208,
+                          "filename":  "docs/guide.css"
+                      },
+                      {
+                          "sha256":  "AA74EC426B689811144DE5B0C61E077A6C42C84C4B96DA769551FEAE6875BE8A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/agent-answer.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\agent-answer.jpg",
+                          "size_bytes":  58208,
+                          "filename":  "docs/images/agent-answer.jpg"
+                      },
+                      {
+                          "sha256":  "5410F1403191FED5C9503A25403C5C41E86C0EA0FE47ABEF003F272FB6D7E8E4",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/ai-drawer.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\ai-drawer.jpg",
+                          "size_bytes":  160603,
+                          "filename":  "docs/images/ai-drawer.jpg"
+                      },
+                      {
+                          "sha256":  "B8A5842F6197523937ED67067A80E79615582AE4591C1ABFEEBE4E1769468BA6",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/approval-audit.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\approval-audit.jpg",
+                          "size_bytes":  72610,
+                          "filename":  "docs/images/approval-audit.jpg"
+                      },
+                      {
+                          "sha256":  "B5051E2337A272FE7C4C692849E4224DEA0E32BC132EEB7BDD08FA54E9999EAB",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/approval-workspace.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\approval-workspace.jpg",
+                          "size_bytes":  78261,
+                          "filename":  "docs/images/approval-workspace.jpg"
+                      },
+                      {
+                          "sha256":  "664EA90AF2E0DDBACEE8DF0EE1F709FD6C5F0441006E821F7D17BA019EA6EF9E",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/audit-drawer.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\audit-drawer.jpg",
+                          "size_bytes":  138924,
+                          "filename":  "docs/images/audit-drawer.jpg"
+                      },
+                      {
+                          "sha256":  "0A38A9F902D23B17F983FC7642C0CEC100CBC3B81C6DACDEE30635423F2B910E",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/chat-history.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\chat-history.jpg",
+                          "size_bytes":  167036,
+                          "filename":  "docs/images/chat-history.jpg"
+                      },
+                      {
+                          "sha256":  "29C590CDE37622B71BD565324F76972DD78C11C19FBA1D14C94FAC3C7FD440AB",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/compare-history.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\compare-history.jpg",
+                          "size_bytes":  233356,
+                          "filename":  "docs/images/compare-history.jpg"
+                      },
+                      {
+                          "sha256":  "87FBBD44B8C8A6FB8C8D55C068C0243C1FA311E3C99FDE65766EC3B283825980",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/dashboard.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\dashboard.jpg",
+                          "size_bytes":  112195,
+                          "filename":  "docs/images/dashboard.jpg"
+                      },
+                      {
+                          "sha256":  "4F6C613C00B09542CD9669EDA7118F99E80FF4C33EEAFFBA40EE3409896076E6",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/equipment-sensors.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\equipment-sensors.jpg",
+                          "size_bytes":  32359,
+                          "filename":  "docs/images/equipment-sensors.jpg"
+                      },
+                      {
+                          "sha256":  "67106AA5202F8456F37A1A7D9E70AC938418A4C8BB7EA1E655FC0DA5151F8960",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/fixed-chat-mobile.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\fixed-chat-mobile.jpg",
+                          "size_bytes":  39676,
+                          "filename":  "docs/images/fixed-chat-mobile.jpg"
+                      },
+                      {
+                          "sha256":  "6BE1C6F88C99B81C39F5774339AA43F81ECB8A03CA20A0E8129C6EBA674FC98A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/fixed-chat.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\fixed-chat.jpg",
+                          "size_bytes":  176715,
+                          "filename":  "docs/images/fixed-chat.jpg"
+                      },
+                      {
+                          "sha256":  "88C7204520C0CAD0F62E741F93908CB690F38E5980743F7547F4F69FFD7DBB3A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/game-ai-drawer.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\game-ai-drawer.jpg",
+                          "size_bytes":  173952,
+                          "filename":  "docs/images/game-ai-drawer.jpg"
+                      },
+                      {
+                          "sha256":  "5B5BA289B01D660962138D14E984C6874E1B6F595318526680CBEBF8177E7FE9",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/game-audit-drawer.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\game-audit-drawer.jpg",
+                          "size_bytes":  152507,
+                          "filename":  "docs/images/game-audit-drawer.jpg"
+                      },
+                      {
+                          "sha256":  "933169B02443B0923B6D997F876635204837C7114C7D9BA542B111B994A8416A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/game-simulator-drawer.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\game-simulator-drawer.jpg",
+                          "size_bytes":  161272,
+                          "filename":  "docs/images/game-simulator-drawer.jpg"
+                      },
+                      {
+                          "sha256":  "94490C95946C5ABEEAFFC92C41AD43736297EBCCBF497733941688C51F3D6CDA",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/game-workspace-mobile.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\game-workspace-mobile.jpg",
+                          "size_bytes":  34128,
+                          "filename":  "docs/images/game-workspace-mobile.jpg"
+                      },
+                      {
+                          "sha256":  "8D12CFEA43433688701837E82A649BB87795F73A88413A9A015C60C781527901",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/game-workspace.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\game-workspace.jpg",
+                          "size_bytes":  163287,
+                          "filename":  "docs/images/game-workspace.jpg"
+                      },
+                      {
+                          "sha256":  "901A7E658C28B1C32AD5692442E261CE6ABC6F49667269094A3205D9F556CE29",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/login.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\login.jpg",
+                          "size_bytes":  34390,
+                          "filename":  "docs/images/login.jpg"
+                      },
+                      {
+                          "sha256":  "FA54FDBBE2643ED45E8E50D2E033C6F4138CD40C82E27A2AFF4F07E754151B3B",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/period-history.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\period-history.jpg",
+                          "size_bytes":  100287,
+                          "filename":  "docs/images/period-history.jpg"
+                      },
+                      {
+                          "sha256":  "50BA405BA01C3A706F48113D153E419F8FD76FBBC1E3BAF9F76BC0017BFCC11E",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/select-equipment-sensors.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\select-equipment-sensors.jpg",
+                          "size_bytes":  31739,
+                          "filename":  "docs/images/select-equipment-sensors.jpg"
+                      },
+                      {
+                          "sha256":  "2111930F93310339431944472DB44F0632CEDCF3E936F74F62B522C17055183B",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/select-workspace-mobile.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\select-workspace-mobile.jpg",
+                          "size_bytes":  37486,
+                          "filename":  "docs/images/select-workspace-mobile.jpg"
+                      },
+                      {
+                          "sha256":  "8AA83A2AA838069B8C77BE8A914586ADBC2B7FBE706153DD629A10DFFD39ADFF",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/select-workspace.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\select-workspace.jpg",
+                          "size_bytes":  163582,
+                          "filename":  "docs/images/select-workspace.jpg"
+                      },
+                      {
+                          "sha256":  "D35E5459B2162E5B8FB73EC9064F1554FA76CAEC0D696D777407E489672C9277",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/sensor-catalog.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\sensor-catalog.jpg",
+                          "size_bytes":  180730,
+                          "filename":  "docs/images/sensor-catalog.jpg"
+                      },
+                      {
+                          "sha256":  "FEC43ADE6ABD9D385F7FEF93D12485F3F9072C33BE4C27BB8477B6B5F6E02D70",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/simulator-drawer.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\simulator-drawer.jpg",
+                          "size_bytes":  152281,
+                          "filename":  "docs/images/simulator-drawer.jpg"
+                      },
+                      {
+                          "sha256":  "F52E9577B4B6FF5191B76F5A10081850BBC20E710082F91795DA29A8E8793061",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/simulator.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\simulator.jpg",
+                          "size_bytes":  46148,
+                          "filename":  "docs/images/simulator.jpg"
+                      },
+                      {
+                          "sha256":  "44FC8CCB88AE672781DEAFAB0B0F1602016F26D4BA4DCB3D27B90C00887D9292",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/workspace-mobile.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\workspace-mobile.jpg",
+                          "size_bytes":  34367,
+                          "filename":  "docs/images/workspace-mobile.jpg"
+                      },
+                      {
+                          "sha256":  "F2088D1CF0DCFE5F4E23C7B78C8BE97E27132EF45344C2756A7871A7D70931BC",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/images/workspace.jpg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\images\\workspace.jpg",
+                          "size_bytes":  155335,
+                          "filename":  "docs/images/workspace.jpg"
+                      },
+                      {
+                          "sha256":  "EEF3FFB5AFD300CAF22BB7062CAD1B97FD99F7DC18D5A4D25CF745236CDDAEB6",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/index.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\index.html",
+                          "size_bytes":  915955,
+                          "filename":  "docs/index.html"
+                      },
+                      {
+                          "sha256":  "3C6813C7EED146A9804BBCA72047A7C89DA04564022A270E2436EEFA13F36E4F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/instructions/phase1-realtime-monitoring.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\instructions\\phase1-realtime-monitoring.md",
+                          "size_bytes":  2267,
+                          "filename":  "docs/instructions/phase1-realtime-monitoring.md"
+                      },
+                      {
+                          "sha256":  "67B8DF783BB8AC675A41274F68AE28AFE0780FB5F3C8689FBA9A973371EB8A0C",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/instructions/phase2-domain-mapping.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\instructions\\phase2-domain-mapping.md",
+                          "size_bytes":  1389,
+                          "filename":  "docs/instructions/phase2-domain-mapping.md"
+                      },
+                      {
+                          "sha256":  "9F81022C7343CDBC01453D40A39802294BCAE991E2120E68E69167482A2AFAE1",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/instructions/phase3-operational-monitoring.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\instructions\\phase3-operational-monitoring.md",
+                          "size_bytes":  1600,
+                          "filename":  "docs/instructions/phase3-operational-monitoring.md"
+                      },
+                      {
+                          "sha256":  "C0930711456F9637E41D0FB6489F72EE975D4A8F3308A9F672E5EF2CFD77911A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/instructions/phase4-read-agent.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\instructions\\phase4-read-agent.md",
+                          "size_bytes":  1533,
+                          "filename":  "docs/instructions/phase4-read-agent.md"
+                      },
+                      {
+                          "sha256":  "430906DFBBF57929DA8C8E62A9540EED2D84D8F4A2216239EDA18EB8C302098A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/instructions/phase5-temperature-forecast.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\instructions\\phase5-temperature-forecast.md",
+                          "size_bytes":  1742,
+                          "filename":  "docs/instructions/phase5-temperature-forecast.md"
+                      },
+                      {
+                          "sha256":  "4C9EF3C8F19CBBBE1635B3DF535DCBB1E0C41B52EA8FA2FD284E7DB330D8347F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/instructions/phase6-controlled-simulator.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\instructions\\phase6-controlled-simulator.md",
+                          "size_bytes":  1936,
+                          "filename":  "docs/instructions/phase6-controlled-simulator.md"
+                      },
+                      {
+                          "sha256":  "E2A41717293EF7D6469B64568375EAA099BFAC35C8A00707CAB0B8E5EECAB8FD",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/instructions/phase7-agent-answers.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\instructions\\phase7-agent-answers.md",
+                          "size_bytes":  6175,
+                          "filename":  "docs/instructions/phase7-agent-answers.md"
+                      },
+                      {
+                          "sha256":  "1D1844701E8E2DE035AA557F88553B59E62DEAD8D71640BDBF0D7386820D10F0",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/instructions/phase7-integrated-validation.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\instructions\\phase7-integrated-validation.md",
+                          "size_bytes":  1195,
+                          "filename":  "docs/instructions/phase7-integrated-validation.md"
+                      },
+                      {
+                          "sha256":  "D12592448DD97DE96DC57488116FC407E79C92EEB86FE3AC303F5496C75C9748",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/instructions/phase7-local-start.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\instructions\\phase7-local-start.md",
+                          "size_bytes":  7201,
+                          "filename":  "docs/instructions/phase7-local-start.md"
+                      },
+                      {
+                          "sha256":  "D5CFCF3BD6DE6F07FB9E339D96454F9E3AC1B11C65A2A547A518B02927947591",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/instructions/phase7-security-hardening.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\instructions\\phase7-security-hardening.md",
+                          "size_bytes":  8518,
+                          "filename":  "docs/instructions/phase7-security-hardening.md"
+                      },
+                      {
+                          "sha256":  "6A8FF9F823DB380FE84C1D03C029E6B60537A7398F47CD79B0ACFAFF79333AA7",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/instructions/phase7-workspace.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\instructions\\phase7-workspace.md",
+                          "size_bytes":  20648,
+                          "filename":  "docs/instructions/phase7-workspace.md"
+                      },
+                      {
+                          "sha256":  "AEA723EC7530B38E87A2D0E7D1B017F30FF132816EFD8D83D4A8C41540B5535F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/local-development.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\local-development.md",
+                          "size_bytes":  30734,
+                          "filename":  "docs/local-development.md"
+                      },
+                      {
+                          "sha256":  "8E1270A7569E53D359703CE21ECCDE10C12995942B42499CFFD6863CA60BB614",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/agents.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\agents.html",
+                          "size_bytes":  3437,
+                          "filename":  "docs/read/agents.html"
+                      },
+                      {
+                          "sha256":  "92C6B41E4FB128E5A31873DE5C13D8CD164DA0919D32F9CEB4C0F1EDD650A9D8",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/coding-standards.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\coding-standards.html",
+                          "size_bytes":  13015,
+                          "filename":  "docs/read/coding-standards.html"
+                      },
+                      {
+                          "sha256":  "F0C59A445231C4E32DDFBE16F0A6D53EB8A5B37E5B483BA7BC3FBEF7CF2B7296",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/design.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\design.html",
+                          "size_bytes":  14459,
+                          "filename":  "docs/read/design.html"
+                      },
+                      {
+                          "sha256":  "315E4014754617C1D99E7F50C05C6E18E58129DD2D7B7A44C3CA2909637E0349",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-fonts-readme.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-fonts-readme.html",
+                          "size_bytes":  2402,
+                          "filename":  "docs/read/docs-fonts-readme.html"
+                      },
+                      {
+                          "sha256":  "027EC104E742326B8FA85AF704A98C64A989E0B49081513382A8A36D66746DA7",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-instructions-phase1-realtime-monitoring.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-instructions-phase1-realtime-monitoring.html",
+                          "size_bytes":  3817,
+                          "filename":  "docs/read/docs-instructions-phase1-realtime-monitoring.html"
+                      },
+                      {
+                          "sha256":  "B303285ABCADE975765515F72CD88B0170C991B7C9C4FCAAC69D356995CE9EAA",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-instructions-phase2-domain-mapping.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-instructions-phase2-domain-mapping.html",
+                          "size_bytes":  2986,
+                          "filename":  "docs/read/docs-instructions-phase2-domain-mapping.html"
+                      },
+                      {
+                          "sha256":  "5881D228C8FCD16E997014B338E970CF6A6C545BAAAEC5D91A20100C107E7C45",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-instructions-phase3-operational-monitoring.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-instructions-phase3-operational-monitoring.html",
+                          "size_bytes":  3147,
+                          "filename":  "docs/read/docs-instructions-phase3-operational-monitoring.html"
+                      },
+                      {
+                          "sha256":  "01EE3BC196F57FA97631C12CC2D215D0471302253E43E1A93F97FE11D23FE8BB",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-instructions-phase4-read-agent.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-instructions-phase4-read-agent.html",
+                          "size_bytes":  2977,
+                          "filename":  "docs/read/docs-instructions-phase4-read-agent.html"
+                      },
+                      {
+                          "sha256":  "829CB11311CA4EF7219164856C8FA408E11D557BCE1E40FF7D3B6E04E147DA47",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-instructions-phase5-temperature-forecast.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-instructions-phase5-temperature-forecast.html",
+                          "size_bytes":  3219,
+                          "filename":  "docs/read/docs-instructions-phase5-temperature-forecast.html"
+                      },
+                      {
+                          "sha256":  "B79C73D92B1215D47EADE732C7987C50331E3A29C2F29ABA1F61AC9DD643AA83",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-instructions-phase6-controlled-simulator.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-instructions-phase6-controlled-simulator.html",
+                          "size_bytes":  3452,
+                          "filename":  "docs/read/docs-instructions-phase6-controlled-simulator.html"
+                      },
+                      {
+                          "sha256":  "5FA619D52F19D34A713DC1564BF148EC1A926B161D2580EE6295DEA870757A36",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-instructions-phase7-agent-answers.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-instructions-phase7-agent-answers.html",
+                          "size_bytes":  8346,
+                          "filename":  "docs/read/docs-instructions-phase7-agent-answers.html"
+                      },
+                      {
+                          "sha256":  "477D7AA25ADAD2DA37001EFC1486E9E892D16E0ED19F762C21BFBCAA1A6EDEAA",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-instructions-phase7-integrated-validation.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-instructions-phase7-integrated-validation.html",
+                          "size_bytes":  2629,
+                          "filename":  "docs/read/docs-instructions-phase7-integrated-validation.html"
+                      },
+                      {
+                          "sha256":  "BBBECB725ABF04D3CC82EE68F51EDD1D99AC1B67233BCB6D8AEA00F36F39D55A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-instructions-phase7-local-start.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-instructions-phase7-local-start.html",
+                          "size_bytes":  9352,
+                          "filename":  "docs/read/docs-instructions-phase7-local-start.html"
+                      },
+                      {
+                          "sha256":  "05606793DBA311FE9C515E17746D56C137BBF745C5B9B141E155CBD27E0D31F6",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-instructions-phase7-security-hardening.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-instructions-phase7-security-hardening.html",
+                          "size_bytes":  10244,
+                          "filename":  "docs/read/docs-instructions-phase7-security-hardening.html"
+                      },
+                      {
+                          "sha256":  "373E8DF47DEFBD13951E280A058C744F5076D2A90D652557C257D9CC6A348AEB",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-instructions-phase7-workspace.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-instructions-phase7-workspace.html",
+                          "size_bytes":  23364,
+                          "filename":  "docs/read/docs-instructions-phase7-workspace.html"
+                      },
+                      {
+                          "sha256":  "F786448986A7521E74A63406B3B20EEC89DCC0941374B089A6F34F088E152DC6",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-local-development.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-local-development.html",
+                          "size_bytes":  36168,
+                          "filename":  "docs/read/docs-local-development.html"
+                      },
+                      {
+                          "sha256":  "6A668894E079BFADF742F0EC0F82A7F5AED07BFE7D7F6853287DE877937ED890",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-readme.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-readme.html",
+                          "size_bytes":  10375,
+                          "filename":  "docs/read/docs-readme.html"
+                      },
+                      {
+                          "sha256":  "CF8860CFDCBA4194562A04C4DC29B07BB5ADCE290C44C92AFD8766DDF3947AC2",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase1-realtime-monitoring.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase1-realtime-monitoring.html",
+                          "size_bytes":  2368,
+                          "filename":  "docs/read/docs-results-phase1-realtime-monitoring.html"
+                      },
+                      {
+                          "sha256":  "DA8B8FFE251AC25C75A9E3A77788C9A0404BAB41AC8D71674A119651BE307483",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase2-domain-mapping.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase2-domain-mapping.html",
+                          "size_bytes":  1813,
+                          "filename":  "docs/read/docs-results-phase2-domain-mapping.html"
+                      },
+                      {
+                          "sha256":  "721C4CEE0A3625B3B16F92369CA43A4A0F0D8DA73357A14CEA688DB2F73D27FC",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase3-operational-monitoring.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase3-operational-monitoring.html",
+                          "size_bytes":  2051,
+                          "filename":  "docs/read/docs-results-phase3-operational-monitoring.html"
+                      },
+                      {
+                          "sha256":  "EECBB634390303659541B7BE9F4CDE3B0D4B5CEBBE577537D87EAF8E024CFD22",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase4-read-agent.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase4-read-agent.html",
+                          "size_bytes":  2244,
+                          "filename":  "docs/read/docs-results-phase4-read-agent.html"
+                      },
+                      {
+                          "sha256":  "C34C6BF57CB635834D09B05BBC87AE3EB9EEDA43C29E5977B218697B3B30A777",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase5-temperature-forecast.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase5-temperature-forecast.html",
+                          "size_bytes":  2638,
+                          "filename":  "docs/read/docs-results-phase5-temperature-forecast.html"
+                      },
+                      {
+                          "sha256":  "02EB79E87A96FB875B2853E25B48AE687C59E2A9AB72CA26CA6C41567546CFCD",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase6-controlled-simulator.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase6-controlled-simulator.html",
+                          "size_bytes":  2453,
+                          "filename":  "docs/read/docs-results-phase6-controlled-simulator.html"
+                      },
+                      {
+                          "sha256":  "0AFF1ABC61746ED43373D337E2D2D98C26E03FBA9B1A0963E5E8241CA62C12A5",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-agent-answers.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-agent-answers.html",
+                          "size_bytes":  10486,
+                          "filename":  "docs/read/docs-results-phase7-agent-answers.html"
+                      },
+                      {
+                          "sha256":  "A70E0C56A11C5430F1784A27EF5D3AF50B987D21FC138647AB0AAD7062E5AE23",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-data-oriented.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-data-oriented.html",
+                          "size_bytes":  11140,
+                          "filename":  "docs/read/docs-results-phase7-data-oriented.html"
+                      },
+                      {
+                          "sha256":  "4FDEA396D5025B9B4FFC45144F31004A12569389BB5C877C9347F1ECF8A7BD03",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-game-chat-history.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-game-chat-history.html",
+                          "size_bytes":  13476,
+                          "filename":  "docs/read/docs-results-phase7-game-chat-history.html"
+                      },
+                      {
+                          "sha256":  "C2D510F38AFAEF3AD8247D8661C401A7775B11F97BBCADA790C936382C01688F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-integrated-validation.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-integrated-validation.html",
+                          "size_bytes":  6149,
+                          "filename":  "docs/read/docs-results-phase7-integrated-validation.html"
+                      },
+                      {
+                          "sha256":  "549869433A5695DD1B7B2633B5A7532C86510E257185848064FED9912A227EBB",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-local-start.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-local-start.html",
+                          "size_bytes":  10155,
+                          "filename":  "docs/read/docs-results-phase7-local-start.html"
+                      },
+                      {
+                          "sha256":  "3B4CD06AC305204A986F449EDD1C8593A0C7005798E781288C6DE8A6FD842837",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-operational-reliability.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-operational-reliability.html",
+                          "size_bytes":  6452,
+                          "filename":  "docs/read/docs-results-phase7-operational-reliability.html"
+                      },
+                      {
+                          "sha256":  "1F2C83E430DCB06041DE28FCA84AC9EAE722DA4DEAE4AC4F0C1D857807F056A6",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-performance.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-performance.html",
+                          "size_bytes":  12941,
+                          "filename":  "docs/read/docs-results-phase7-performance.html"
+                      },
+                      {
+                          "sha256":  "A42A181A1B2A92AE7523721F2296570DB11C57D0764EB92B7DCD683F2BE6E6A4",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-resource-integrity.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-resource-integrity.html",
+                          "size_bytes":  8130,
+                          "filename":  "docs/read/docs-results-phase7-resource-integrity.html"
+                      },
+                      {
+                          "sha256":  "BFF357D5427526426FE284E1B850B53A41F3B96DBD6859D4E850A7077C15C325",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-security-audit.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-security-audit.html",
+                          "size_bytes":  30833,
+                          "filename":  "docs/read/docs-results-phase7-security-audit.html"
+                      },
+                      {
+                          "sha256":  "B393671E365E6AE7B5487E50CBB942ADC8D17993CAF21DE8B8FEFABBFE7B88A6",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-security-hardening.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-security-hardening.html",
+                          "size_bytes":  12380,
+                          "filename":  "docs/read/docs-results-phase7-security-hardening.html"
+                      },
+                      {
+                          "sha256":  "F81BCB2D9221862E5420FCB2B800A4D89E161D3D8C93F0EE13A67D1B8BF7C526",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-select-chat-compare.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-select-chat-compare.html",
+                          "size_bytes":  17131,
+                          "filename":  "docs/read/docs-results-phase7-select-chat-compare.html"
+                      },
+                      {
+                          "sha256":  "3C05D773BDE11DE17A4C8B2C62139B003F1F6F2A55A303FB2C32AFC57C1BEC9F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-ui-accessibility-review.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-ui-accessibility-review.html",
+                          "size_bytes":  8350,
+                          "filename":  "docs/read/docs-results-phase7-ui-accessibility-review.html"
+                      },
+                      {
+                          "sha256":  "DFE4143E367D508B6FF455AFB9B8877556759F892474D21D506339D8D4982BC9",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-phase7-workspace.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-phase7-workspace.html",
+                          "size_bytes":  20722,
+                          "filename":  "docs/read/docs-results-phase7-workspace.html"
+                      },
+                      {
+                          "sha256":  "F1A7C330FDD94338051E16F8F5866F50E88CA1A59BFC7EE6742243C3D04DF31A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-results-release-security-review.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-results-release-security-review.html",
+                          "size_bytes":  25540,
+                          "filename":  "docs/read/docs-results-release-security-review.html"
+                      },
+                      {
+                          "sha256":  "E15E538FC36B4BD6FF4DB430E598ED198ACF786CEA70F344624E70C5D6414D46",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-system-design-review.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-system-design-review.html",
+                          "size_bytes":  31766,
+                          "filename":  "docs/read/docs-system-design-review.html"
+                      },
+                      {
+                          "sha256":  "C1A61E7D828698081E56F54C35320227FC6F6A43BD7FC3658D869B9C21D64ED3",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/docs-user-guide-scenario.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\docs-user-guide-scenario.html",
+                          "size_bytes":  7888,
+                          "filename":  "docs/read/docs-user-guide-scenario.html"
+                      },
+                      {
+                          "sha256":  "6794CD74397E32E897E0FC18113BE0600746C866E1C443EDFE42571842373FBF",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/project-plan.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\project-plan.html",
+                          "size_bytes":  16366,
+                          "filename":  "docs/read/project-plan.html"
+                      },
+                      {
+                          "sha256":  "31F9C7171D9A36586B82E55E3A99900F086ED4008FC38B38675028DD46422950",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/read/readme.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\read\\readme.html",
+                          "size_bytes":  7850,
+                          "filename":  "docs/read/readme.html"
+                      },
+                      {
+                          "sha256":  "7FD4789F8F86E626C1A8B1E9E2277E18466ABD49B82E9E549D2F2D96E27DE3CE",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase1-realtime-monitoring.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase1-realtime-monitoring.md",
+                          "size_bytes":  1040,
+                          "filename":  "docs/results/phase1-realtime-monitoring.md"
+                      },
+                      {
+                          "sha256":  "203C2580045194DA53EDD3356F9F044139B88F0B54152AEB1F2CA73C594D5A2E",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase2-domain-mapping.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase2-domain-mapping.md",
+                          "size_bytes":  528,
+                          "filename":  "docs/results/phase2-domain-mapping.md"
+                      },
+                      {
+                          "sha256":  "C84E11D84998B716F5C62C4868F5AD9B5E445C51C6673F6A7747D711625D0E46",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase3-operational-monitoring.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase3-operational-monitoring.md",
+                          "size_bytes":  643,
+                          "filename":  "docs/results/phase3-operational-monitoring.md"
+                      },
+                      {
+                          "sha256":  "3B19F51755660064D7885CEEDA6394ACE4EFC0DB37083A4E08AEC2EE01784BCA",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase4-read-agent.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase4-read-agent.md",
+                          "size_bytes":  869,
+                          "filename":  "docs/results/phase4-read-agent.md"
+                      },
+                      {
+                          "sha256":  "848368E0E4BE52E87A66FF7A3DB5CE42513A25D4499D318CE9F60CF6DBCD7941",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase5-temperature-forecast.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase5-temperature-forecast.md",
+                          "size_bytes":  1159,
+                          "filename":  "docs/results/phase5-temperature-forecast.md"
+                      },
+                      {
+                          "sha256":  "D0C7736F72F9F155C0DD5B56C8F96646E8C9DF9DC9F051B11BDB9C06676370B7",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase6-controlled-simulator.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase6-controlled-simulator.md",
+                          "size_bytes":  1033,
+                          "filename":  "docs/results/phase6-controlled-simulator.md"
+                      },
+                      {
+                          "sha256":  "A67C09656F03FA8207D037A7A82B99E1452218D47F83DAE0F71C4AC83B40F357",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-agent-answers.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-agent-answers.md",
+                          "size_bytes":  7737,
+                          "filename":  "docs/results/phase7-agent-answers.md"
+                      },
+                      {
+                          "sha256":  "74098BB57ABD288C3586EB5FFF86EDFDC6B0994439A59798614815268352649B",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-data-oriented.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-data-oriented.md",
+                          "size_bytes":  8312,
+                          "filename":  "docs/results/phase7-data-oriented.md"
+                      },
+                      {
+                          "sha256":  "8E6E19F67D31E2BFC53A1826A523FF02C009ACD85E0595D9DB03822F190D7BF9",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-game-chat-history.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-game-chat-history.md",
+                          "size_bytes":  10214,
+                          "filename":  "docs/results/phase7-game-chat-history.md"
+                      },
+                      {
+                          "sha256":  "9A78D38B1D83784022DCAE99B78244C7F7D6912A8A3E2F70A869A05CBD439F8E",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-integrated-validation.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-integrated-validation.md",
+                          "size_bytes":  4055,
+                          "filename":  "docs/results/phase7-integrated-validation.md"
+                      },
+                      {
+                          "sha256":  "527B8383888D0CD535CAF3A0BCB8EDC92390454B4D69F4D6B566E01E1BD48E38",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-local-start.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-local-start.md",
+                          "size_bytes":  7875,
+                          "filename":  "docs/results/phase7-local-start.md"
+                      },
+                      {
+                          "sha256":  "5C91BDC4B6FBA5AAA6F26D6013BBF1C17333D26F27E7F2261EE878172D87E7B3",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-operational-reliability.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-operational-reliability.md",
+                          "size_bytes":  4531,
+                          "filename":  "docs/results/phase7-operational-reliability.md"
+                      },
+                      {
+                          "sha256":  "B227207D6B821323D96DD17C75456134C98757A4866D5288F66AB9BDAEAF5088",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-performance.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-performance.md",
+                          "size_bytes":  9749,
+                          "filename":  "docs/results/phase7-performance.md"
+                      },
+                      {
+                          "sha256":  "71EAF326CEE950382310BAC76E5B3935AD00D71148D5AB93511D45527F684747",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-resource-integrity.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-resource-integrity.md",
+                          "size_bytes":  6215,
+                          "filename":  "docs/results/phase7-resource-integrity.md"
+                      },
+                      {
+                          "sha256":  "08FC93AED39F212253B921ED2E0EF0BC713767D71CEAFD7BBDD2F2096A80450F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-security-audit.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-security-audit.md",
+                          "size_bytes":  25771,
+                          "filename":  "docs/results/phase7-security-audit.md"
+                      },
+                      {
+                          "sha256":  "CC54D86F33A92734408719DD2B36D0C5388C7359ED68583EF8B08431C9B6B488",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-security-hardening.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-security-hardening.md",
+                          "size_bytes":  9716,
+                          "filename":  "docs/results/phase7-security-hardening.md"
+                      },
+                      {
+                          "sha256":  "FDDB21FC0350DD71F918EB1F12F1B939DA8154AC9B37A7219617CC55E63A9BD7",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-select-chat-compare.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-select-chat-compare.md",
+                          "size_bytes":  12871,
+                          "filename":  "docs/results/phase7-select-chat-compare.md"
+                      },
+                      {
+                          "sha256":  "52147BE3E5AC0246EFD3A0F50BD2B2A0C30313F6F31FAAA68DFFA24A3FD055F7",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-ui-accessibility-review.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-ui-accessibility-review.md",
+                          "size_bytes":  6327,
+                          "filename":  "docs/results/phase7-ui-accessibility-review.md"
+                      },
+                      {
+                          "sha256":  "0FEE064DA0EA3EDB7ED5620053E5DA127849C86D1D584C5A85E9693F2D3DE016",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/phase7-workspace.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\phase7-workspace.md",
+                          "size_bytes":  16608,
+                          "filename":  "docs/results/phase7-workspace.md"
+                      },
+                      {
+                          "sha256":  "816F4DBECC4102D2F4515644AD775E04FBECB33973D07F141FB635B13E3D2CDC",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/results/release-security-review.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\results\\release-security-review.md",
+                          "size_bytes":  22195,
+                          "filename":  "docs/results/release-security-review.md"
+                      },
+                      {
+                          "sha256":  "F9BB151D3547E34FC94785B3A2F66E988A87E1DD06CE67FB11B66C1403CBB7D5",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/robots.txt",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\robots.txt",
+                          "size_bytes":  161,
+                          "filename":  "docs/robots.txt"
+                      },
+                      {
+                          "sha256":  "4B18ED4F03CC90B4E5574A2F2CF791CA4D80EC49B876ED182F9FFB0337BF144B",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/sitemap.xml",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\sitemap.xml",
+                          "size_bytes":  5081,
+                          "filename":  "docs/sitemap.xml"
+                      },
+                      {
+                          "sha256":  "107AA74C35BA0A68830494571FF41253112628A32D9FE029DCA687117F86E95A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/system-design-review.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\system-design-review.md",
+                          "size_bytes":  26718,
+                          "filename":  "docs/system-design-review.md"
+                      },
+                      {
+                          "sha256":  "64CDCBF5DDF53FEC15621CED90197907FF71549DC37E4CA8C16B99AED26610C8",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/docs/user-guide-scenario.md",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\docs\\user-guide-scenario.md",
+                          "size_bytes":  5634,
+                          "filename":  "docs/user-guide-scenario.md"
+                      },
+                      {
+                          "sha256":  "9909731970F8C703EF8C46E6CCEAA2ECD79AB6AFEA88F907CEAC08D0702665F1",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/index.html",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\index.html",
+                          "size_bytes":  585,
+                          "filename":  "frontend/index.html"
+                      },
+                      {
+                          "sha256":  "00C37BC7162E2B5556EADE0043837BA188A11F595B030307330AD55129F24C36",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/package-lock.json",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\package-lock.json",
+                          "size_bytes":  72472,
+                          "filename":  "frontend/package-lock.json"
+                      },
+                      {
+                          "sha256":  "6B06C44D1D8EE47D9E373C8A669705D701D92A5E8FC06D169553A690F202056D",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/package.json",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\package.json",
+                          "size_bytes":  852,
+                          "filename":  "frontend/package.json"
+                      },
+                      {
+                          "sha256":  "36E32550940FE0B06D56F1161D97FAEF9774F85CD2058D51EFD25C15CABA8351",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/public/favicon.svg",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\public\\favicon.svg",
+                          "size_bytes":  250,
+                          "filename":  "frontend/public/favicon.svg"
+                      },
+                      {
+                          "sha256":  "A1D9E2D7015BC98F771CFB57FD62236881DC3203ADB6C66165E051E969048E0E",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/AgentPanel.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\AgentPanel.tsx",
+                          "size_bytes":  14378,
+                          "filename":  "frontend/src/AgentPanel.tsx"
+                      },
+                      {
+                          "sha256":  "7C044A687F3F6C0750D132A2CB7C2BF904F775DDFC094F244C140073249C2B74",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/App.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\App.tsx",
+                          "size_bytes":  13163,
+                          "filename":  "frontend/src/App.tsx"
+                      },
+                      {
+                          "sha256":  "1AD5A6AB69CDB83E13916C29878E02446884EC5E3AA787CFEA156DA4E7670CF0",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/BoilerScene.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\BoilerScene.tsx",
+                          "size_bytes":  29506,
+                          "filename":  "frontend/src/BoilerScene.tsx"
+                      },
+                      {
+                          "sha256":  "448EFCAC69FA51303AD176F9EB09E9AF7BEAE2293B34344EE73207A8B9C34D81",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/ChatExplorer.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\ChatExplorer.tsx",
+                          "size_bytes":  5600,
+                          "filename":  "frontend/src/ChatExplorer.tsx"
+                      },
+                      {
+                          "sha256":  "91B130C9FE9A8EA73C1A6F03884819794146AE287CB1ED33BE22D4E978715448",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/EquipmentSensors.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\EquipmentSensors.tsx",
+                          "size_bytes":  5432,
+                          "filename":  "frontend/src/EquipmentSensors.tsx"
+                      },
+                      {
+                          "sha256":  "C7E793795BBDF2821014C200C508595901EDB6D11331517DE61E3633580DF4B8",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/ForecastPanel.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\ForecastPanel.tsx",
+                          "size_bytes":  3931,
+                          "filename":  "frontend/src/ForecastPanel.tsx"
+                      },
+                      {
+                          "sha256":  "BA4888FF10BFD1CC9330125442A86E8275D84E7F80FA559631784FEA3B4596B7",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/NotFound.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\NotFound.tsx",
+                          "size_bytes":  688,
+                          "filename":  "frontend/src/NotFound.tsx"
+                      },
+                      {
+                          "sha256":  "614298756633BB11E086826DA30C20BA7F3174C12262476538F609E871EABA90",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/OperationsAnalysis.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\OperationsAnalysis.tsx",
+                          "size_bytes":  22338,
+                          "filename":  "frontend/src/OperationsAnalysis.tsx"
+                      },
+                      {
+                          "sha256":  "6A306DDE5CFBD28D732642931FE18D553952649BE2847B0FAC51C080F3D4F866",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/RecordsPanel.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\RecordsPanel.tsx",
+                          "size_bytes":  9312,
+                          "filename":  "frontend/src/RecordsPanel.tsx"
+                      },
+                      {
+                          "sha256":  "98F3138DF360F0E16F38D5C553E106F264F10DBA07EBAAEC1B1F6028240725E9",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/SensorInspector.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\SensorInspector.tsx",
+                          "size_bytes":  2704,
+                          "filename":  "frontend/src/SensorInspector.tsx"
+                      },
+                      {
+                          "sha256":  "68662CF866C1C15FC1CC69EF5940DEFEB66151CD9FC0708C9D224FD42F332BF7",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/SensorPicker.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\SensorPicker.tsx",
+                          "size_bytes":  3499,
+                          "filename":  "frontend/src/SensorPicker.tsx"
+                      },
+                      {
+                          "sha256":  "A600A346F58ABF11BF3F711ECFD6B72F86A9C73AF2630AAA2413576B31621875",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/SensorTrend.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\SensorTrend.tsx",
+                          "size_bytes":  4447,
+                          "filename":  "frontend/src/SensorTrend.tsx"
+                      },
+                      {
+                          "sha256":  "D554BA32BEF112D467767CC7D40DDD32E5663DED631D56E7B1D3059C2C1B432C",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/SimulatorPanel.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\SimulatorPanel.tsx",
+                          "size_bytes":  7733,
+                          "filename":  "frontend/src/SimulatorPanel.tsx"
+                      },
+                      {
+                          "sha256":  "EBE073BC754B484821832318CCC52FBBC169232DA83075A5D793B69E5D0043AD",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/Skeleton.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\Skeleton.tsx",
+                          "size_bytes":  431,
+                          "filename":  "frontend/src/Skeleton.tsx"
+                      },
+                      {
+                          "sha256":  "768C7E3C3389FDB21A5FACE60E97FDB2D356BC9E867DCDD3FFFE3C0D6BC3D538",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/WorkspacePanel.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\WorkspacePanel.tsx",
+                          "size_bytes":  4974,
+                          "filename":  "frontend/src/WorkspacePanel.tsx"
+                      },
+                      {
+                          "sha256":  "82449DA73ABF00A6600DED06AEE6ABE6EF24EC51A14261B5AD81979C0ABF88EA",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/accessibility.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\accessibility.css",
+                          "size_bytes":  7928,
+                          "filename":  "frontend/src/accessibility.css"
+                      },
+                      {
+                          "sha256":  "039275E21610F9934C6123D39C59E73CBB80E2AC4419FD26DABD90A698EF4328",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/chat.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\chat.css",
+                          "size_bytes":  7560,
+                          "filename":  "frontend/src/chat.css"
+                      },
+                      {
+                          "sha256":  "3D9B81503F1304842F57AED00A11421D026714D379A50A0234AF8D07D664EC29",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/equipment-sensors.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\equipment-sensors.css",
+                          "size_bytes":  4584,
+                          "filename":  "frontend/src/equipment-sensors.css"
+                      },
+                      {
+                          "sha256":  "E0D239D9C86CA73B1EDABFCD4AB42F9A0939876908EAB4D991A929EF19EDFC21",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/game-scene.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\game-scene.css",
+                          "size_bytes":  6298,
+                          "filename":  "frontend/src/game-scene.css"
+                      },
+                      {
+                          "sha256":  "ED476A665EF90FDDB0F42DBB2A4C8F8C14A2E762D3C2AC16289DAC277FCB5B04",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/history.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\history.css",
+                          "size_bytes":  9682,
+                          "filename":  "frontend/src/history.css"
+                      },
+                      {
+                          "sha256":  "89AA95E0452D52F5935715F8D6788AA0EBC0380A6FBC407F4AF485372060E079",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/main.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\main.tsx",
+                          "size_bytes":  568,
+                          "filename":  "frontend/src/main.tsx"
+                      },
+                      {
+                          "sha256":  "953B0CCEA35C4FEDE6D48A5B665CFC813FD15872920746A3FD7870157192FB87",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/registry.ts",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\registry.ts",
+                          "size_bytes":  1552,
+                          "filename":  "frontend/src/registry.ts"
+                      },
+                      {
+                          "sha256":  "61404B68D36EE62974B1E05B54C2F6F6E6F12FD50096CBDE4B40CEC7A70207CD",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/scene-layout.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\scene-layout.css",
+                          "size_bytes":  6462,
+                          "filename":  "frontend/src/scene-layout.css"
+                      },
+                      {
+                          "sha256":  "93A97C6F34294C10A96E883E412E127F137D9DEC76946F44FF171B242AF9A545",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/sensor-catalog.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\sensor-catalog.css",
+                          "size_bytes":  1785,
+                          "filename":  "frontend/src/sensor-catalog.css"
+                      },
+                      {
+                          "sha256":  "3BEF1260CB9F3E025B8A4D7B01FFAC78A46B23E80B35FB7DB5D4333C0E37CEB3",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/sensor-catalog.ts",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\sensor-catalog.ts",
+                          "size_bytes":  3822,
+                          "filename":  "frontend/src/sensor-catalog.ts"
+                      },
+                      {
+                          "sha256":  "020C748009DEE208828146B9513DA1A64579BA89D8E60B10D0BBB5D837F3A95F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/sensor-trend.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\sensor-trend.css",
+                          "size_bytes":  1452,
+                          "filename":  "frontend/src/sensor-trend.css"
+                      },
+                      {
+                          "sha256":  "D9D638D11FEA45AB3DFAA82DB3DC244C7B269DC7F5397746AADA18DB33495262",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/session.tsx",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\session.tsx",
+                          "size_bytes":  4041,
+                          "filename":  "frontend/src/session.tsx"
+                      },
+                      {
+                          "sha256":  "069F2D6B97ACC4FB69435C8A94072D453A293B273727E61F1FEF6B41B96405E3",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/styles.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\styles.css",
+                          "size_bytes":  11208,
+                          "filename":  "frontend/src/styles.css"
+                      },
+                      {
+                          "sha256":  "6B3C23B0C5C0E4939818DA8224E0DFB4DA403587436485240CF09C9E85D12EC8",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/telemetry.ts",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\telemetry.ts",
+                          "size_bytes":  4411,
+                          "filename":  "frontend/src/telemetry.ts"
+                      },
+                      {
+                          "sha256":  "6A6E3A74C34258E4A6D5230666EE8B41E9459197ACBB6B0981510D174A67E0CD",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/types.ts",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\types.ts",
+                          "size_bytes":  1215,
+                          "filename":  "frontend/src/types.ts"
+                      },
+                      {
+                          "sha256":  "931DB8420F96613DAFADBBD86C45F29ED9C258752BBA2A5BB3578CF6C8DAC586",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/src/workspace.css",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\src\\workspace.css",
+                          "size_bytes":  16443,
+                          "filename":  "frontend/src/workspace.css"
+                      },
+                      {
+                          "sha256":  "6F87DD385617D09AB50E5A0BB4F124AE016BDB911CE43C2DB5E5B06EB9A78298",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/tsconfig.json",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\tsconfig.json",
+                          "size_bytes":  350,
+                          "filename":  "frontend/tsconfig.json"
+                      },
+                      {
+                          "sha256":  "A33071AFC72269C4268659749D6AB972A97E9A22534482003F2D70A092E8CFB3",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/frontend/vite.config.ts",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\frontend\\vite.config.ts",
+                          "size_bytes":  1612,
+                          "filename":  "frontend/vite.config.ts"
+                      },
+                      {
+                          "sha256":  "9F5A3663C86D34754FEDF5355E034317E58AEC81A4B6BBD9D4286F002EA1AE11",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/infra/Caddyfile",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\infra\\Caddyfile",
+                          "size_bytes":  893,
+                          "filename":  "infra/Caddyfile"
+                      },
+                      {
+                          "sha256":  "CF7E8F0060C11EA7E2CB3146F6E268D14F179820156042DC4F1CCB7950873DC1",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/infra/kafka/admin.sh",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\infra\\kafka\\admin.sh",
+                          "size_bytes":  1613,
+                          "filename":  "infra/kafka/admin.sh"
+                      },
+                      {
+                          "sha256":  "C891A1A9CDB6B32E4844783C10F06E0A718E22F6220460AA157C71A4A82723A7",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/infra/resource-integrity.json",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\infra\\resource-integrity.json",
+                          "size_bytes":  3176,
+                          "filename":  "infra/resource-integrity.json"
+                      },
+                      {
+                          "sha256":  "C7750A106A9FF917C6B818E2788DCD2E915BB5F8A7684840FAEEB20EADFB890A",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/package.json",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\package.json",
+                          "size_bytes":  171,
+                          "filename":  "package.json"
+                      },
+                      {
+                          "sha256":  "02FFC9F658BD715279AE2B97E7299BE3CD3C1199A728C8C08B4A895F04E33EE0",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/pyproject.toml",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\pyproject.toml",
+                          "size_bytes":  351,
+                          "filename":  "pyproject.toml"
+                      },
+                      {
+                          "sha256":  "BD50F3473720955403BEFFA3B01E171ACB9029EC3102EE047496E9241BC75000",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/audit-dependencies.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\audit-dependencies.py",
+                          "size_bytes":  1458,
+                          "filename":  "scripts/audit-dependencies.py"
+                      },
+                      {
+                          "sha256":  "AE4AA859AEEF81D17F641AD4874C4CE5AD0A4090A9793D5D07295EEB9F62A881",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/build-guide.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\build-guide.py",
+                          "size_bytes":  15271,
+                          "filename":  "scripts/build-guide.py"
+                      },
+                      {
+                          "sha256":  "0A973E8B78DE11A9EF683AB6C96E20567B7FAB29CDE7EBD3CFBF00AE0AFDBECF",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-api-performance.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-api-performance.py",
+                          "size_bytes":  29949,
+                          "filename":  "scripts/check-api-performance.py"
+                      },
+                      {
+                          "sha256":  "AB928416E7A2142FBC30EBDA884DABCAC4CBD0AE90680330E7C721C590C9E523",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-bundle-performance.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-bundle-performance.mjs",
+                          "size_bytes":  36713,
+                          "filename":  "scripts/check-bundle-performance.mjs"
+                      },
+                      {
+                          "sha256":  "B7A599031318D562CDF1394E4CB198FA40AA236A2BE3250EF72E87427859F9EE",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-client-env.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-client-env.mjs",
+                          "size_bytes":  3759,
+                          "filename":  "scripts/check-client-env.mjs"
+                      },
+                      {
+                          "sha256":  "9CF7C3B1D8BE60B7A5BA3727DB682DE24E6E25C35963515ACF6296E4142CC573",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-console.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-console.py",
+                          "size_bytes":  5264,
+                          "filename":  "scripts/check-console.py"
+                      },
+                      {
+                          "sha256":  "8B6E7571BA61F9AF6B9C74A92A0598907538191179171C2A3B1C39610C464F08",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-frontend-integrity.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-frontend-integrity.mjs",
+                          "size_bytes":  6003,
+                          "filename":  "scripts/check-frontend-integrity.mjs"
+                      },
+                      {
+                          "sha256":  "6D296EAEF2FC434592C669D184540ED41DB424DCB16AD31B97119A4819C42769",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-https-security.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-https-security.mjs",
+                          "size_bytes":  11891,
+                          "filename":  "scripts/check-https-security.mjs"
+                      },
+                      {
+                          "sha256":  "27EC3B8CBDBECCF0313BF136966071D96BD4B45E8D49B029668F39E2C3974E34",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-operational-reliability.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-operational-reliability.py",
+                          "size_bytes":  9701,
+                          "filename":  "scripts/check-operational-reliability.py"
+                      },
+                      {
+                          "sha256":  "F179504B418960CEA19F47C37FE776262C3AEB9BCD67B4A2E43637B605E18FB1",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-pages-seo.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-pages-seo.py",
+                          "size_bytes":  4772,
+                          "filename":  "scripts/check-pages-seo.py"
+                      },
+                      {
+                          "sha256":  "55EF47FE085F913771EF1EF2FAED0C0D4C5568371BC20EEE4FC442820E8F89C2",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-resource-integrity.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-resource-integrity.py",
+                          "size_bytes":  7450,
+                          "filename":  "scripts/check-resource-integrity.py"
+                      },
+                      {
+                          "sha256":  "557855D27D379A672E4D03E9F6FE0802BF4189BE21450A77BA5018968B10D793",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-security.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-security.py",
+                          "size_bytes":  17243,
+                          "filename":  "scripts/check-security.py"
+                      },
+                      {
+                          "sha256":  "5BAE0DA557A07BD3A3DC254EF371C701C88F21BA2D1CA53BF31B00D4088C69C2",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-start.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-start.mjs",
+                          "size_bytes":  15223,
+                          "filename":  "scripts/check-start.mjs"
+                      },
+                      {
+                          "sha256":  "9A11A34FF41C20017653266113EFFD32849416BAB3D8C9C0E263EF2B4BD9F4A9",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/check-telemetry-performance.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\check-telemetry-performance.mjs",
+                          "size_bytes":  9442,
+                          "filename":  "scripts/check-telemetry-performance.mjs"
+                      },
+                      {
+                          "sha256":  "8C2848BE40929276256F2FEE37A7E5EE2B58ABB922797D8D8AE7B5CF00DA5973",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/dataset_path.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\dataset_path.py",
+                          "size_bytes":  819,
+                          "filename":  "scripts/dataset_path.py"
+                      },
+                      {
+                          "sha256":  "E7DBF7A884B9BE2ECD92214D16CD6F9A409C359EA58A571B97D8A2949F6CD5C2",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/dataset_profile.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\dataset_profile.py",
+                          "size_bytes":  1427,
+                          "filename":  "scripts/dataset_profile.py"
+                      },
+                      {
+                          "sha256":  "83C62D81A1D393B7FFAA9BB8314EB3B7E9299FDEA535516937958F6908546390",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/e2e.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\e2e.mjs",
+                          "size_bytes":  31381,
+                          "filename":  "scripts/e2e.mjs"
+                      },
+                      {
+                          "sha256":  "B3F204D35FEB3F18CFF19F27EED7B2CE682E85A8BE9F800AEF614E4773E9E782",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/frontend-integrity.d.mts",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\frontend-integrity.d.mts",
+                          "size_bytes":  370,
+                          "filename":  "scripts/frontend-integrity.d.mts"
+                      },
+                      {
+                          "sha256":  "AEB6B9C222CBA2207199312252B1635537342E603CF5AA3A60201123C13A63E1",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/frontend-integrity.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\frontend-integrity.mjs",
+                          "size_bytes":  5146,
+                          "filename":  "scripts/frontend-integrity.mjs"
+                      },
+                      {
+                          "sha256":  "B029FD3F98C8BED1EAC24776ED788B9C0DBFA0A3BC17596DFF04FF8B30BDC412",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/import-sensor-definitions.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\import-sensor-definitions.py",
+                          "size_bytes":  3477,
+                          "filename":  "scripts/import-sensor-definitions.py"
+                      },
+                      {
+                          "sha256":  "F57B84B21F26B5FBFEE9E9DCFC6EA5E45ED79C452CAC6E3CC668AF1E11AD891B",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/inject_fault.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\inject_fault.py",
+                          "size_bytes":  3108,
+                          "filename":  "scripts/inject_fault.py"
+                      },
+                      {
+                          "sha256":  "A4DD00C1470037C1F67DF649E30F83DE5A98FBA386DE00E7B97BC5CA2B0B819E",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/phase7.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\phase7.mjs",
+                          "size_bytes":  12526,
+                          "filename":  "scripts/phase7.mjs"
+                      },
+                      {
+                          "sha256":  "F8EECD588BDC379A191EE6C90EBF11ECD270F41B3632063449F4B169B3F5DABF",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/probe-kafka-security.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\probe-kafka-security.py",
+                          "size_bytes":  2388,
+                          "filename":  "scripts/probe-kafka-security.py"
+                      },
+                      {
+                          "sha256":  "E42A8AFE9F58A292049DA64B37EEC5FFD634FAAF8A467248BD2E67E0FB835F82",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/record-user-guide.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\record-user-guide.mjs",
+                          "size_bytes":  33232,
+                          "filename":  "scripts/record-user-guide.mjs"
+                      },
+                      {
+                          "sha256":  "72FDEA983ED3B7798084EBE63B2CD76134CEB86C88971B48B2F0745131CD7084",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/review-agent.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\review-agent.mjs",
+                          "size_bytes":  15479,
+                          "filename":  "scripts/review-agent.mjs"
+                      },
+                      {
+                          "sha256":  "EDCCC32B072F87C45B299593665C8BC54D8C3E04543D0D01B869087F30A53D95",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/review-ui.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\review-ui.mjs",
+                          "size_bytes":  23427,
+                          "filename":  "scripts/review-ui.mjs"
+                      },
+                      {
+                          "sha256":  "BFC7C46305992E508B15D673CA74F985C7E101274D578D3844A3B7D0190E8F68",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/review-workspace.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\review-workspace.mjs",
+                          "size_bytes":  38460,
+                          "filename":  "scripts/review-workspace.mjs"
+                      },
+                      {
+                          "sha256":  "6A83FE6C5DC84511C0AA269FF6FE3777D48CFD845C6F9ACE9264D06553CF416F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/security-review.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\security-review.mjs",
+                          "size_bytes":  12260,
+                          "filename":  "scripts/security-review.mjs"
+                      },
+                      {
+                          "sha256":  "1706E7C336307EA7BE0F5DFEE6A5CB3B8303FB96D1BCB66CC43ED374817A2FA0",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/setup-security.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\setup-security.py",
+                          "size_bytes":  4134,
+                          "filename":  "scripts/setup-security.py"
+                      },
+                      {
+                          "sha256":  "7A8303F8C46B04D0BF91FC8A5D2ED44D7EB934589B40143910E05509F2DDA60C",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/start.mjs",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\start.mjs",
+                          "size_bytes":  1187,
+                          "filename":  "scripts/start.mjs"
+                      },
+                      {
+                          "sha256":  "1C5C9911E18A70878297844770765857A368253DED7A27EACE7C4F570BFF38AE",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/start.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\start.py",
+                          "size_bytes":  17339,
+                          "filename":  "scripts/start.py"
+                      },
+                      {
+                          "sha256":  "B86F92F0541BB3E120096D99D1C784F46E9566B5B0185EAD47366233D71058FE",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/scripts/verify-resources.py",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\scripts\\verify-resources.py",
+                          "size_bytes":  2833,
+                          "filename":  "scripts/verify-resources.py"
+                      },
+                      {
+                          "sha256":  "749F22C1DEC6FE80406ABE443A73A28F337E502DEC61EF5DB6A79D1166C29C4F",
+                          "source_version":  "archive-sha256:EA3AB0C845E6743FCE9AA2E7F543A14193142DF2CC1586664A1EF158DE180074",
+                          "source_archive_entry":  "boiler-ops-agent-main/uv.lock",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\uv.lock",
+                          "size_bytes":  41669,
+                          "filename":  "uv.lock"
+                      }
+                  ]
+}

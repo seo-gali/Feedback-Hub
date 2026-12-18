@@ -1,0 +1,1375 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-18T11:00:12.318Z",
+  "source": "Existing local Google Chrome installation; https://www.google.com/chrome/",
+  "version": "159.0.8154.59",
+  "entrypoint": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "provenance": "Google LLC Authenticode valid for chrome.exe, chrome_proxy.exe and chrome.dll, installed files SHA-256",
+  "resources": [
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\159.0.8154.59.manifest",
+      "size_bytes": 226,
+      "sha256": "589e97a2e26b22a035881c53c2026d3f81ae763afcfd876e303bb0b60050265e"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Extensions\\external_extensions.json",
+      "size_bytes": 99,
+      "sha256": "a68cafd7d78d5c671c2560656653f2a4d83ab66d87a8728356a88fb1f477b3e6"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Installer\\chrmstp.exe",
+      "size_bytes": 8298648,
+      "sha256": "9fbf3f99782141301fd92faa4023fb9ef018ce47d5eb62aaa4b59636f218274b"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Installer\\setup.exe",
+      "size_bytes": 8298648,
+      "sha256": "9fbf3f99782141301fd92faa4023fb9ef018ce47d5eb62aaa4b59636f218274b"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\IwaKeyDistribution\\iwa-key-distribution.pb",
+      "size_bytes": 3917,
+      "sha256": "274f2cc20e5627c35d54cef0b5798f0a43bbc560fd52aa61a044a518c881a7d6"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\IwaKeyDistribution\\manifest.json",
+      "size_bytes": 115,
+      "sha256": "313d7ea9fb517aea7819f0f70ad56a26a7410cae164433ce80f9e88c5be4379c"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\af.pak",
+      "size_bytes": 590730,
+      "sha256": "7143d76150437bc5834143cfaa1e9b3f8537ba454598e4dc0336e41d97b66fc7"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\af_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\af_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\af_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\am.pak",
+      "size_bytes": 955948,
+      "sha256": "92b979aca22362c8f2e0bf11599a93fedbd79b31994892e24dfec2f333075de2"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\am_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\am_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\am_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ar.pak",
+      "size_bytes": 1074002,
+      "sha256": "636edba5dcf5d9fb3b3617df6d8886e13d40a989e9fd83181f1ff6bc4b69da1d"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ar_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ar_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ar_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\bg.pak",
+      "size_bytes": 1095917,
+      "sha256": "b242dc773e5904896fa5ccf26b819de2a86eca7def4ada511ee55092c6c24804"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\bg_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\bg_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\bg_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\bn.pak",
+      "size_bytes": 1394433,
+      "sha256": "57fd91b7151fe6d311c297785306c7f921eea5beef6beb764f71e0120ffa5946"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\bn_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\bn_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\bn_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ca.pak",
+      "size_bytes": 671434,
+      "sha256": "f2f2992297ef1986ddaaaa62c79114584cda81e5e9fbea79171571c8908d580a"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ca_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ca_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ca_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\cs.pak",
+      "size_bytes": 690923,
+      "sha256": "6ab7572a99f2ffbd1096c3d579edf8f08c4e3c5cbe78cc7edbf41cdb744888c6"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\cs_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\cs_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\cs_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\da.pak",
+      "size_bytes": 624795,
+      "sha256": "7e32169f850b7f8b7bc163e96c2b1dffbfed3f09737d58f6426dad1090d56407"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\da_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\da_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\da_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\de.pak",
+      "size_bytes": 676943,
+      "sha256": "6236c5022f6b40e09f75358e648cee109e9df5ec11af6b8f98cd74c0bc3f9bcb"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\de_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\de_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\de_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\el.pak",
+      "size_bytes": 1202146,
+      "sha256": "91b1e84822a0cc9563f152aaeeb9e99aaf447ff80552bcfacb59701f6762b7c3"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\el_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\el_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\el_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\en-GB.pak",
+      "size_bytes": 536684,
+      "sha256": "10d52cc0692fd62363763bbf48dff38aa1e309a9370bd034d44023d0772f856b"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\en-GB_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\en-GB_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\en-GB_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\en-US.pak",
+      "size_bytes": 543003,
+      "sha256": "1f862129c470c52487f42b8103c56a3608ea435babea57d9511d1405004c75d6"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\en-US_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\en-US_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\en-US_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\es-419.pak",
+      "size_bytes": 658719,
+      "sha256": "7b12cff05ce813b50dbd448e3abfaad13b747ed2c96772d1b0179bc0d9a61a9a"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\es-419_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\es-419_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\es-419_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\es.pak",
+      "size_bytes": 653803,
+      "sha256": "94371e3a546c6bbdc306f197f61099e99288b5687193bb018b539b6a2e3960d7"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\es_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\es_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\es_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\et.pak",
+      "size_bytes": 600251,
+      "sha256": "0acca2d28a987370a7b02c65e9a02e0be0996aa2ce8b4048b70b5b4cccbcf2a7"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\et_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\et_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\et_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fa.pak",
+      "size_bytes": 992820,
+      "sha256": "75ff4f9e8490d098dbbf6bc280571c01d63d2068c8fdca6a3e5ecc7bfb11678f"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fa_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fa_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fa_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fi.pak",
+      "size_bytes": 609734,
+      "sha256": "1943fb349fdb2937f552d2b658ae2d714ba54ffd629714c5f96345722f7987c5"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fi_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fi_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fi_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fil.pak",
+      "size_bytes": 688413,
+      "sha256": "0d23ce206dd76b251fb26e4b15e2549aa112ac1fbb3a52c6f1914dd1728f7592"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fil_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fil_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fil_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fr.pak",
+      "size_bytes": 717325,
+      "sha256": "f11d491887629f07a1af590720889f694c012f3395e440b1b1df4156f7072a45"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fr_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fr_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\fr_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\gu.pak",
+      "size_bytes": 1383199,
+      "sha256": "3fbdb99bbc88d52589ec71d433f922dcf4f50d2b6172705838ad4341d50a9e41"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\gu_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\gu_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\gu_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\he.pak",
+      "size_bytes": 870397,
+      "sha256": "fe54398509284bb8c53d621333ac67656bd2eb9206397320ae40b5195d7367fc"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\he_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\he_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\he_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hi.pak",
+      "size_bytes": 1471574,
+      "sha256": "9d096c6696b049c2fbd7d5470cad7cc430ca6b19a077b0c774d51473c560c74d"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hi_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hi_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hi_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hr.pak",
+      "size_bytes": 668516,
+      "sha256": "1eef9e4477852000b4299040d7f81cffbe99620fb2ecc3581298dbb873098025"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hr_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hr_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hr_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hu.pak",
+      "size_bytes": 712212,
+      "sha256": "97b4ff12714c0883270575a960dc990f2588341557f97ad04a3c6058e7635fd8"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hu_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hu_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\hu_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\id.pak",
+      "size_bytes": 590747,
+      "sha256": "60b5ce2049327d8e61dd23dc74911e1d07db0d7a851a64a450579b0a98fec2b7"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\id_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\id_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\id_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\it.pak",
+      "size_bytes": 650910,
+      "sha256": "e1e6984a8afbbf3f38a3637d635fdb96f25c00f1f5268f35285646aada60dcd4"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\it_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\it_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\it_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ja.pak",
+      "size_bytes": 790643,
+      "sha256": "ada4e0deb18e3a58e499db6ae4871d6d449f23509108c1061a087e8232316a68"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ja_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ja_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ja_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\kn.pak",
+      "size_bytes": 1590184,
+      "sha256": "703626133969f47bf17de7c787ee5c386c2649b7841beda63eabb1013b8be585"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\kn_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\kn_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\kn_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ko.pak",
+      "size_bytes": 672494,
+      "sha256": "3f21fd1be67f33bacd392fb613e3404e357b3632f17ac47e357196246ff865a1"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ko_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ko_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ko_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\lt.pak",
+      "size_bytes": 727135,
+      "sha256": "88c94ff07a3b55da65e64b4484e17362affbf14f6a6088f13ffe046cb08a1499"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\lt_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\lt_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\lt_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\lv.pak",
+      "size_bytes": 722072,
+      "sha256": "7cdb2a98792f59391cfbd5ea8cf3f72c0592a6b2107c5c36b4f29fd737a8c4fa"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\lv_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\lv_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\lv_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ml.pak",
+      "size_bytes": 1629859,
+      "sha256": "926fc361aaaadfb2db69c15d8f56ff8b8b7c27b8534f691d5221e7938fdf33ba"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ml_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ml_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ml_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\mr.pak",
+      "size_bytes": 1353414,
+      "sha256": "2171be98aa2ba6b30746ac64e974409b7e651726d0244db3ae7074fc6bd1e5c1"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\mr_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\mr_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\mr_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ms.pak",
+      "size_bytes": 621304,
+      "sha256": "1ba05b39505e8b1d78ecb25e4e31a11ecd3ea080ed8d7f6fcf335ececd4aae41"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ms_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ms_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ms_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\nb.pak",
+      "size_bytes": 592851,
+      "sha256": "61d9e81a72b80777afcfd55702271bd8eff3a987061ccc562cd0e36b3c528198"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\nb_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\nb_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\nb_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\nl.pak",
+      "size_bytes": 619145,
+      "sha256": "7fdca6c8fb50c6a735fb0571dbae63ca9b2f0e718db567afea615f80865349ea"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\nl_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\nl_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\nl_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pl.pak",
+      "size_bytes": 697265,
+      "sha256": "51d753d1e28f18c3f6e40c0e476a0c9f34e462f16d100387f84218a58896e2b4"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pl_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pl_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pl_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pt-BR.pak",
+      "size_bytes": 648887,
+      "sha256": "e1caddf0d4b1ec144af4bc10f5895c1db50039706e09d8e01cfb2cdbeb3d5caf"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pt-BR_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pt-BR_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pt-BR_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pt-PT.pak",
+      "size_bytes": 651162,
+      "sha256": "0baa87b18f3e0410347dca04abbf8bb54fe0a94f11a2935a26e0f9285fc351c5"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pt-PT_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pt-PT_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\pt-PT_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ro.pak",
+      "size_bytes": 674271,
+      "sha256": "81422cc8e1c03f41af70ea04356f850a994c6afb8bae85cbc3071b9baef43b73"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ro_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ro_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ro_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ru.pak",
+      "size_bytes": 1119257,
+      "sha256": "7f94d8894820c925468b3ef225ed55c03bead70800f4d5487704f5afbaffd929"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ru_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ru_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ru_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sk.pak",
+      "size_bytes": 701378,
+      "sha256": "a9b20998475b55e486a94b67e864176c39a8efcbaf2b6fd2593818d57073fa7a"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sk_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sk_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sk_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sl.pak",
+      "size_bytes": 672951,
+      "sha256": "3afcf0c64c9c4a78a7f87533fe0cacf820285a7d1b61656673a0187b557e834e"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sl_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sl_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sl_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sr.pak",
+      "size_bytes": 1036917,
+      "sha256": "0545b545d685cf70c01c65cdb6a98c7a9c010f878d3a3fe3041f6554a74dcb39"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sr_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sr_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sr_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sv.pak",
+      "size_bytes": 600865,
+      "sha256": "0e19ccdb5d442b21582090978e85740cb610ede1470a2ffefb9568d31f8e721b"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sv_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sv_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sv_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sw.pak",
+      "size_bytes": 635481,
+      "sha256": "ad1a047e11b4842b877498a6963576939a2a6c6dda481c82991921558da81abe"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sw_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sw_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\sw_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ta.pak",
+      "size_bytes": 1625368,
+      "sha256": "5e4456089965202237b6896f02da5e959d4102b53e38026e407c8c72c05a1d75"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ta_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ta_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ta_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\te.pak",
+      "size_bytes": 1505659,
+      "sha256": "d8af1fa3644296698a6f590700923a31e8ec7b440e4f1d9019add2772fbb374b"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\te_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\te_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\te_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\th.pak",
+      "size_bytes": 1263385,
+      "sha256": "182ea16236ffc2f578b362cfbfb51638ba65a17520db1543dfce8acee9a7a95c"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\th_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\th_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\th_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\tr.pak",
+      "size_bytes": 647959,
+      "sha256": "e28461d11550527f7f9f91478d72aa4f0dff9c335c0cae04d530c9b75147a212"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\tr_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\tr_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\tr_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\uk.pak",
+      "size_bytes": 1127566,
+      "sha256": "2ab8c11e0cfa560ce16a7de9b289baf9fb25726e57251044f7641f37eab8b347"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\uk_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\uk_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\uk_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ur.pak",
+      "size_bytes": 968646,
+      "sha256": "0964513d195c09fba2186d45d840e12f60981124a1c5129c6eb39d436823862c"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ur_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ur_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\ur_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\vi.pak",
+      "size_bytes": 775717,
+      "sha256": "6ad95eddffb265de3720a767c52b752169986342efd2eb415e52af9b8ea61ad9"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\vi_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\vi_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\vi_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\zh-CN.pak",
+      "size_bytes": 555617,
+      "sha256": "cb1c42fece084dc648bef1c22378e88a554335504a3a92aa8cb69e9ddd04ca92"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\zh-CN_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\zh-CN_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\zh-CN_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\zh-TW.pak",
+      "size_bytes": 546299,
+      "sha256": "5acbdef208e5f14e9751a54b92918248fc8b9f89d0c250f18fba0b17eff4e5a3"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\zh-TW_FEMININE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\zh-TW_MASCULINE.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\Locales\\zh-TW_NEUTER.pak",
+      "size_bytes": 18,
+      "sha256": "ca73097bd968b363b7145e86b64f3c595e533808b0763dc8863a27fc363cfa51"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\MEIPreload\\manifest.json",
+      "size_bytes": 238,
+      "sha256": "44844cf3dde6e80087ae0e6bf0d9326d7ef7d23326d24ac83af0850be26923d2"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\MEIPreload\\preloaded_data.pb",
+      "size_bytes": 8254,
+      "sha256": "c6070a157b4e28d16fbccbd233e93846ddb070c85e1a1bc64469b7a5f1424fad"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\VisualElements\\Logo.png",
+      "size_bytes": 28131,
+      "sha256": "d5ff2f45dd0e5cdc6fbffd3f5fa9098676d46f8aafd74d6d52d298231d6dc394"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\VisualElements\\LogoBeta.png",
+      "size_bytes": 24214,
+      "sha256": "d172d5ce446919158db1c30a2dc2e215112ae6ec0611ddc3df99476cacf0f16d"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\VisualElements\\LogoCanary.png",
+      "size_bytes": 28016,
+      "sha256": "6f2f599bc3e34e11072ce7ddbab2d484371563f0bc79de785df075db5e17ae1b"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\VisualElements\\LogoDev.png",
+      "size_bytes": 24504,
+      "sha256": "2761c60263a2919b856915bdd2a0604b7f0e56e59d893ab13cccef2b7c967229"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\VisualElements\\SmallLogo.png",
+      "size_bytes": 9938,
+      "sha256": "01806a682799261596229b1ebf2fbd0a6f10dcbd60563dcceeb6dcd69ad0d125"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\VisualElements\\SmallLogoBeta.png",
+      "size_bytes": 8859,
+      "sha256": "2b60ffe21dd44716907c407b99e4bd06a422fc37cdbbac8265bdd9dea2d5b735"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\VisualElements\\SmallLogoCanary.png",
+      "size_bytes": 9741,
+      "sha256": "fd9d313ea50469528021c7942f5aaf94be24a55d56473ac3fb0ea4f98980b81f"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\VisualElements\\SmallLogoDev.png",
+      "size_bytes": 8959,
+      "sha256": "e0276c75eecb709f1e8a764f869414863d07f246e9f0cb9edb3ccfd333982a71"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\WidevineCdm\\LICENSE",
+      "size_bytes": 473,
+      "sha256": "20de375707692099b3132084695377ce5fec0aec05813dedcce094b8eda44386"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\WidevineCdm\\_platform_specific\\win_x64\\widevinecdm.dll",
+      "size_bytes": 22970008,
+      "sha256": "7b44e84403fbb3faee15ca2d56eb8432fdf4eb68812c4460abdd20972528e825"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\WidevineCdm\\_platform_specific\\win_x64\\widevinecdm.dll.sig",
+      "size_bytes": 1427,
+      "sha256": "f9f160cb5ca37ef81a3aa80eeb7fef8b302e18c82d92c34f42503e0ab085ada5"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\WidevineCdm\\manifest.json",
+      "size_bytes": 942,
+      "sha256": "fd7a3a82907ee7715ec2e3c99d400cd45b17e525d217710c704ef53394673e3c"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\chrome.dll",
+      "size_bytes": 319090328,
+      "sha256": "847cb36fb876de2a49d90bb61533eec0d2b98e9f2db82f922a655a6d370035f8"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\chrome.dll.sig",
+      "size_bytes": 1427,
+      "sha256": "348a0107ec435037cadab57b775666352911a8f73d1e9a10ef43c4074c2ae5b9"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\chrome.exe.sig",
+      "size_bytes": 1427,
+      "sha256": "5c45b1afb3ef2b9d3fc5b57226e5a457e261741a070c38f40a8a703ac5d028fc"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\chrome_100_percent.pak",
+      "size_bytes": 969156,
+      "sha256": "18e0c36227a80dfae6dcb428f5d8966333b298e53fff823ed824e504d7c580a8"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\chrome_200_percent.pak",
+      "size_bytes": 1572552,
+      "sha256": "6c685b93deb2c636aac68779c0394b50283d1b3001aa52de4937af2780d5e642"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\chrome_elf.dll",
+      "size_bytes": 2895512,
+      "sha256": "706f75f75d3d1373dd058ac33ee812e744bc14d8684d34ffb1a8976ade5df257"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\chrome_pwa_launcher.exe",
+      "size_bytes": 3273880,
+      "sha256": "3e013affe942ccf5e1cea65567d32c93a65ffbc0e1fda608e02308ba447e9d4f"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\chrome_wer.dll",
+      "size_bytes": 125592,
+      "sha256": "65899d2680f0dd46adec7c686bf839758bb4a6713d11b9042dcbfef7a7b05633"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\chromecompaneros.dll",
+      "size_bytes": 494744,
+      "sha256": "28a7376133ac4434b6983636a323d6409e875d490a4000784ba5b144ad7c1311"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\d3dcompiler_47.dll",
+      "size_bytes": 4753864,
+      "sha256": "f5c95e919b4ffa1ac71049cd45b9f986d2965e6888395ca2806337985334fa56"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\dxcompiler.dll",
+      "size_bytes": 26586776,
+      "sha256": "0872a54c268cadfe011fe9a606f086aa166ce8b362f2b8ea2b5464f163d84fad"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\elevated_tracing_service.exe",
+      "size_bytes": 4728984,
+      "sha256": "5d588c5c0a236ce55470ee8dcd368b7d7490af045ce0f4cc318c03a9cdf26e8f"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\elevation_service.exe",
+      "size_bytes": 4062872,
+      "sha256": "7d05e65116d968eeffb3b1f38631de3b3c409517656ffcc3b6791f27219b8b5b"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\eventlog_provider.dll",
+      "size_bytes": 16536,
+      "sha256": "d9885d7eed4d75a42ff7672ae0a86d43f23b57642e5b35d72b4d8e5de7e9b09f"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\icudtl.dat",
+      "size_bytes": 10686384,
+      "sha256": "eccdb4c815b98d90dba72c85f156ca3ced5a2625923655f50d8702217951d15c"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\libLiteRtWebGpuAccelerator.dll",
+      "size_bytes": 10477208,
+      "sha256": "5ea4b412d121369cd347e6e432edebc3a17f818b1291f545af3483262993e6b4"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\notification_helper.exe",
+      "size_bytes": 2945688,
+      "sha256": "5a5a172f7d27dcce9dd71b881f26c0b59998fb42294f0cebee1f81a22afe78d4"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\optimization_guide_internal.dll",
+      "size_bytes": 26548376,
+      "sha256": "99a1b1e16f6fc4bddc57218b469755dc4bf1bfffa3278b6194851b5360ed4d33"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\os_update_handler.exe",
+      "size_bytes": 3501720,
+      "sha256": "74bc392aaf42824b079f074d84f703ae786d7888899858b0234319783b8cfe76"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\resources.pak",
+      "size_bytes": 26945001,
+      "sha256": "4cd4bb0e2219a0ae66f5544cb19c9de03a92b1ff7496b8c610877d79e1b8ef50"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\v8_context_snapshot.bin",
+      "size_bytes": 714024,
+      "sha256": "777832a6370c6b98fde007adc553957e02930f4d1d73010bd803267e3811fa8f"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\vk_swiftshader.dll",
+      "size_bytes": 5606552,
+      "sha256": "0e04b4a817b9bf50527aa979f52b83c6a79cce841dfbcea9375c6f9e01e754f7"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\vk_swiftshader_icd.json",
+      "size_bytes": 106,
+      "sha256": "32d83ff113fef532a9f97e0d2831f8656628ab1c99e9060f0332b1532839afd9"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\159.0.8154.59\\vulkan-1.dll",
+      "size_bytes": 950936,
+      "sha256": "0865c3b33c5d52b0b1b17f82fd31c96cfe5e744618f216138412fa91663a509d"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\PlatformExperienceHelper\\platform_experience_helper.exe",
+      "size_bytes": 4924568,
+      "sha256": "4fc509e392d0093d4ab7450d5ea0d6f883e0beafce4c9f95f33f1979d36524c0"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.VisualElementsManifest.xml",
+      "size_bytes": 410,
+      "sha256": "fc555be61d53fa38186cbba5c3ec9bcf54cb3ceafa42d8d125e70bd46ecd7758"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "size_bytes": 4801176,
+      "sha256": "7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome_proxy.exe",
+      "size_bytes": 2691736,
+      "sha256": "bf8bdac5122c697035aece8369d9695e5312e858c8470ad6a0300009f39f49fb"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\initial_preferences",
+      "size_bytes": 379284,
+      "sha256": "a4b3ad31298c28a921f4b156e5a83beb9024ae572da9f8586765001ad6718233"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\jidecimafobogahglicpmeajcaaaibib\\2026.12.14.0\\_metadata\\verified_contents.json",
+      "size_bytes": 1890,
+      "sha256": "b366b967b737500d3e8b2b5f74f29fb3369451b0197db09803ba26e8b9c73825"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\jidecimafobogahglicpmeajcaaaibib\\2026.12.14.0\\arch_x64",
+      "size_bytes": 4,
+      "sha256": "d34c0f05d11d88e6e6596ee2aef751e7e94b977a591f0de236fdf9f9c6e41d97"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\jidecimafobogahglicpmeajcaaaibib\\2026.12.14.0\\chrome_platform_runtime.dll",
+      "size_bytes": 732824,
+      "sha256": "288760051a59b973087709d0b301076874a0bb5f72cbb38b0d024b3605d46069"
+    },
+    {
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\jidecimafobogahglicpmeajcaaaibib\\2026.12.14.0\\manifest.json",
+      "size_bytes": 164,
+      "sha256": "92392a7bd2c250713638b87126d6a0c16fcac77c487e0a2e3947ddbebc2b9996"
+    }
+  ]
+}

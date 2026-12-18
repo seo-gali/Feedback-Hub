@@ -1,0 +1,3 @@
+name: feedback-hub18
+include:
+  - docker-compose.pg18.yml

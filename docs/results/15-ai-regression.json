@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "real_model": "qwen2.5-coder:7b",
+  "model_manifest_sha256": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "checks": [
+    {
+      "name": "current",
+      "passed": true,
+      "elapsed_seconds": 112.64,
+      "trace_verified": true,
+      "read_only": true
+    },
+    {
+      "name": "control",
+      "passed": true,
+      "elapsed_seconds": 9.81,
+      "trace_verified": true,
+      "read_only": true
+    }
+  ],
+  "unauthenticated_denied": true,
+  "other_user_trace_denied": true,
+  "input_dataset_sha256": "fb995b76ab26e11f2c66226c9b2aa54388e0c04e41d6ce3a8106cef804cd2419",
+  "input_rows": 16,
+  "source": "Verified existing CSV directly applied to state; real Ollama HTTP and FastAPI ASGI; Kafka excluded",
+  "kafka_verified": false,
+  "secrets_printed": false
+}

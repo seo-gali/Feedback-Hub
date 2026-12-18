@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "rejectedPrivilegedStartup": true,
+  "expectedChildExitCode": 1,
+  "apiListening": false,
+  "valuesPrinted": false
+}

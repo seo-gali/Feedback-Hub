@@ -1,0 +1,6 @@
+{
+  "roots": ["apps", "packages", "scripts", "tests", "docs/security", ".env.example", "docker-compose.yml", "tsconfig.base.json"],
+  "excludedDirectories": ["node_modules", "dist", "build", "coverage"],
+  "extensions": [".ts", ".tsx", ".js", ".mjs", ".json", ".css", ".html", ".ps1", ".sql", ".yml", ".yaml"],
+  "immutableMigrationDirectory": "apps/api/sql"
+}

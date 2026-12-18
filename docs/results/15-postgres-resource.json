@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "version": "17.12-1 Windows x64 portable client tools",
+  "source_url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-1-windows-x64-binaries.zip",
+  "checksums_url": "https://get.enterprisedb.com/postgresql/postgresql-17.12-1-windows-x64-binaries.zip.sha256",
+  "publisher_sha256": "a2cd8a774389347b70be7748ac4a37ef43cb6ee539c5fc3e85ae264b15e4a04c",
+  "expected_size_bytes": 386263884,
+  "received_and_verified": true,
+  "observed_size_bytes": 386263884,
+  "observed_sha256": "a2cd8a774389347b70be7748ac4a37ef43cb6ee539c5fc3e85ae264b15e4a04c",
+  "verification": "Publisher checksum matched before extraction; selected 31 client files rechecked before use",
+  "resources": [
+    {
+      "path": "D:/01_Programming/04_TypeScript/Feedback-Hub/.local/verification-resources/postgresql-17.12-1-windows-x64-binaries.zip",
+      "filename": "postgresql-17.12-1-windows-x64-binaries.zip",
+      "size_bytes": 386263884,
+      "sha256": "a2cd8a774389347b70be7748ac4a37ef43cb6ee539c5fc3e85ae264b15e4a04c"
+    }
+  ]
+}

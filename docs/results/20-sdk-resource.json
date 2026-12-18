@@ -1,0 +1,15 @@
+{
+  "source": "packages/widget/dist/widget.iife.js",
+  "sourceKind": "current local Hub build",
+  "path": "/feedback-hub/widget-eeb2851d5be0.iife.js",
+  "sizeBytes": 110789,
+  "sha256": "eeb2851d5be088574a33e5691a18e747a490bb1b825a63f994213d54605aca35",
+  "integrity": "sha384-Avhvzx7yX2VTcX0HkkrYveONoLq0UOhPJho5KRWieNp6cJomRFxTsAglfN4d8ars",
+  "previous": {
+    "path": "/feedback-hub/widget.iife.js",
+    "sha256": "60433a2f48ac6697e5d5701ab8351ea4da4847218fe7922c4ae0d3a3ce5c8209"
+  },
+  "oldAssetPreserved": true,
+  "originalRepositoryChanged": false,
+  "deliveryArchivesChanged": false
+}

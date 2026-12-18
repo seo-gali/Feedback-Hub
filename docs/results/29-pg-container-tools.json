@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "resources": [
+    {
+      "path": "D:/Program Files/DockSlate/libexec/docker.exe",
+      "size_bytes": 35369984,
+      "sha256": "ef32a3d23b23502963bdad2f18c47c1eb31ac2f69ad8624cecd35d66dba9202e"
+    }
+  ],
+  "containers": {
+    "feedback-hub-postgres-1": {
+      "major": 17,
+      "image": "sha256:526f86d93c6ea08fd3f1fe5605650cacc781b2c6013169a0ad8f42c7d3d84f32",
+      "pg_dump": "d586267d04e0171af4921c4bd50fba21b77919adf4850dfaec5cce343ee0aa6e",
+      "pg_restore": "35624a58be9dc00bae7e434f66edac49b47179d435b983aefaeff81bc0b7e1fe"
+    },
+    "feedback-hub18-postgres-1": {
+      "major": 18,
+      "image": "sha256:10a5c69a83035ab5239f5620d708520e8b28f5aa1f2b20143e6024532edadfb5",
+      "pg_dump": "dee58464653ca57fa8ecec9c72ce39430522bb5b7fb06fc3535177845c732450",
+      "pg_restore": "1b75f719ea6f030fe4049006b402b2b31f6ad95fe8a1051fbd6a2a92f10252c4"
+    }
+  }
+}

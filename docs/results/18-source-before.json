@@ -1,0 +1,16 @@
+{
+  "business": {
+    "feedback": "0",
+    "comments": "0",
+    "assets": "0",
+    "asset_bytes": "0"
+  },
+  "sourceRuntimeAccountUnchanged": true,
+  "settings": {
+    "RATE_LIMIT_IP_MAX": "300",
+    "RATE_LIMIT_IP_WINDOW_SECONDS": "60",
+    "RATE_LIMIT_USER_MAX": "120",
+    "RATE_LIMIT_USER_WINDOW_SECONDS": "60",
+    "PROJECT_STORAGE_LIMIT_BYTES": "2147483648"
+  }
+}

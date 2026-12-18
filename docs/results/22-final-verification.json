@@ -1,0 +1,21 @@
+﻿{
+    "Date":  "2026-11-27",
+    "EvidenceValidationPassed":  true,
+    "EvidenceValidationExitCode":  0,
+    "OriginalGitStatusExitCode":  128,
+    "OriginalApplyCheckExitCode":  0,
+    "OriginalApplied":  false,
+    "TrackedAndUntrackedStatusKnown":  false,
+    "PatchSha256":  "b0b816424a36452c8f1814f4ddf7a64bac167ec472fb1e10b93bd5d790af521d",
+    "ModifiedTargetsMatch":  8,
+    "AddedTargetCollisions":  0,
+    "OriginalPublicFilesMatched":  231,
+    "GitMetadataUnchanged":  true,
+    "DocumentLinksChecked":  12,
+    "LanguageCheckExitCode":  0,
+    "FullNpmTestPassed":  false,
+    "FunctionalTestsRerunThisTurn":  false,
+    "OwnershipBypassed":  false,
+    "GitPush":  false,
+    "Deployment":  false
+}

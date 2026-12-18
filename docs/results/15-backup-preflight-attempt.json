@@ -1,0 +1,21 @@
+{
+  "passed": false,
+  "stage": "preflight",
+  "error_code": "ECONNREFUSED",
+  "commands": [
+    {
+      "name": "pg_dump",
+      "label": "version",
+      "exit_code": 0,
+      "error_category": null
+    }
+  ],
+  "rounds": [],
+  "retained_test_databases": [
+    "feedback_restore_d92bd87c0b32_1",
+    "feedback_restore_d92bd87c0b32_2"
+  ],
+  "source_read_only": true,
+  "existing_data_deleted": false,
+  "secrets_printed": false
+}

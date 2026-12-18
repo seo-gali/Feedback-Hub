@@ -1,0 +1,149 @@
+{
+    "resources":  [
+                      {
+                          "sha256":  "D3A4446591308BEFE70CBC989428DBFA0DFE7EC7EEE5D35A57A22043451C253C",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\__init__.py",
+                          "size_bytes":  1805,
+                          "filename":  "jwt/__init__.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "31E174916A77D17F4ED9DBCD3B869E9264A146AAF8D97F02D9B43BF828FE0441",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\algorithms.py",
+                          "size_bytes":  40684,
+                          "filename":  "jwt/algorithms.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "ED5A1F0F48E3A56B92FC94707AF7772BC932FB90181440CEA1C6C6C4D51E6C47",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\api_jwk.py",
+                          "size_bytes":  6469,
+                          "filename":  "jwt/api_jwk.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "80E83B3A4089F6A19692BB5B2F56784EDC3BD65BF74043BAD7A230F9C5BDCF12",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\api_jws.py",
+                          "size_bytes":  17913,
+                          "filename":  "jwt/api_jws.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "A2AF9F3593C8CF9133163CB0B5B08223281B8292D5DB5665309BC23C212CAC76",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\api_jwt.py",
+                          "size_bytes":  22343,
+                          "filename":  "jwt/api_jwt.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "3540F48760343221D5E94F933EDFC0AF4A6B9C01F1C892748BA2C7216CDDF154",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\exceptions.py",
+                          "size_bytes":  2375,
+                          "filename":  "jwt/exceptions.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "1C1DD9B2B2557254745D8FAC0C7F8BBE5E4AEDA7B9422746894E96C93027621B",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\help.py",
+                          "size_bytes":  1784,
+                          "filename":  "jwt/help.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "64868576DC64BE9B4411F9B9D485C123B4F9F68F136EA4A6055D935FEC2A18F4",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\jwk_set_cache.py",
+                          "size_bytes":  1644,
+                          "filename":  "jwt/jwk_set_cache.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "F67FDC9D770D0686D807FDDFF7DA0AC8CA18CA4446A12053CE4E164881B12A57",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\jwks_client.py",
+                          "size_bytes":  13151,
+                          "filename":  "jwt/jwks_client.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\py.typed",
+                          "size_bytes":  0,
+                          "filename":  "jwt/py.typed",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "478E81927A35574F1FAAEC6756BEF502F5BAB843E2947265AA4817E8E6D9167C",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\types.py",
+                          "size_bytes":  3174,
+                          "filename":  "jwt/types.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "B9D89CA2F37984F3779D6A85029B9ACD535FA2A776444FFC32D2211B83853AAF",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\utils.py",
+                          "size_bytes":  4076,
+                          "filename":  "jwt/utils.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "8904EF3FE34F0D003EB6E84F86389F124611A8C520B5EF7D88E3CC25CFC32C99",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\jwt\\warnings.py",
+                          "size_bytes":  330,
+                          "filename":  "jwt/warnings.py",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "925CE43461029EEDBF558EC0B7CF7FC4B045DEF5120EBB97937C70814071CF07",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\pyjwt-2.15.1.dist-info\\licenses\\AUTHORS.rst",
+                          "size_bytes":  322,
+                          "filename":  "pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "797A7A20231D4C433E9F1911DB1731D06B5828B98F499819A034F7C0F56F5CE5",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\pyjwt-2.15.1.dist-info\\licenses\\LICENSE",
+                          "size_bytes":  1085,
+                          "filename":  "pyjwt-2.15.1.dist-info/licenses/LICENSE",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "1EA0C9F139B8C928276B3628AF165955F6F764491448A6AD8F103CDCBB382DA3",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\pyjwt-2.15.1.dist-info\\METADATA",
+                          "size_bytes":  3500,
+                          "filename":  "pyjwt-2.15.1.dist-info/METADATA",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "61532836A2B3111B7EC23519C09DF7C41180C27165FB872A6D8913B566B88AD1",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\pyjwt-2.15.1.dist-info\\WHEEL",
+                          "size_bytes":  91,
+                          "filename":  "pyjwt-2.15.1.dist-info/WHEEL",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      },
+                      {
+                          "sha256":  "44FE431CDC896CCAB691AD0599F4E0A12690CE1EDEDEBE57B825823BC6B4D24F",
+                          "version":  "2.15.1",
+                          "path":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Lib\\site-packages\\pyjwt-2.15.1.dist-info\\top_level.txt",
+                          "size_bytes":  4,
+                          "filename":  "pyjwt-2.15.1.dist-info/top_level.txt",
+                          "source_wheel_sha256":  "42D59D631F7768A1028A64C7FF581A9BF7519804DAF91FC5B6C56E30EEC5E193"
+                      }
+                  ],
+    "schema_version":  1
+}

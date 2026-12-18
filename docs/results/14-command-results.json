@@ -1,0 +1,134 @@
+[
+    {
+        "name":  "hub-build",
+        "command":  "npm",
+        "arguments":  [
+                          "run",
+                          "build"
+                      ],
+        "exit_code":  0,
+        "log":  "14-hub-build.log"
+    },
+    {
+        "name":  "hub-api",
+        "command":  "C:\\nvm4w\\nodejs\\node.exe",
+        "arguments":  [
+                          "--import",
+                          "tsx",
+                          "--test",
+                          "--test-concurrency=1",
+                          "tests/auth.test.ts",
+                          "tests/comments.test.ts",
+                          "tests/notifications.test.ts",
+                          "tests/workflow.test.ts"
+                      ],
+        "exit_code":  0,
+        "log":  "14-hub-api.log"
+    },
+    {
+        "name":  "environment",
+        "command":  "npm",
+        "arguments":  [
+                          "run",
+                          "test:environment"
+                      ],
+        "exit_code":  0,
+        "log":  "14-environment.log"
+    },
+    {
+        "name":  "structure",
+        "command":  "npm",
+        "arguments":  [
+                          "run",
+                          "verify"
+                      ],
+        "exit_code":  0,
+        "log":  "14-structure.log"
+    },
+    {
+        "name":  "boiler-feedback",
+        "command":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Scripts\\python.exe",
+        "arguments":  [
+                          "-X",
+                          "utf8",
+                          "scripts/check-feedback.py"
+                      ],
+        "exit_code":  0,
+        "log":  "14-boiler-feedback.log"
+    },
+    {
+        "name":  "boiler-security",
+        "command":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Scripts\\python.exe",
+        "arguments":  [
+                          "-X",
+                          "utf8",
+                          "scripts/check-security.py"
+                      ],
+        "exit_code":  0,
+        "log":  "14-boiler-security.log"
+    },
+    {
+        "name":  "boiler-api-performance",
+        "command":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Scripts\\python.exe",
+        "arguments":  [
+                          "-X",
+                          "utf8",
+                          "scripts/check-api-performance.py"
+                      ],
+        "exit_code":  0,
+        "log":  "14-boiler-api-performance.log"
+    },
+    {
+        "name":  "boiler-operational-reliability",
+        "command":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Scripts\\python.exe",
+        "arguments":  [
+                          "-X",
+                          "utf8",
+                          "scripts/check-operational-reliability.py"
+                      ],
+        "exit_code":  0,
+        "log":  "14-boiler-operational-reliability.log"
+    },
+    {
+        "name":  "boiler-resource-integrity",
+        "command":  "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\boiler-ops-archive\\boiler-ops-agent\\.venv\\Scripts\\python.exe",
+        "arguments":  [
+                          "-X",
+                          "utf8",
+                          "scripts/check-resource-integrity.py"
+                      ],
+        "exit_code":  0,
+        "log":  "14-boiler-resource-integrity.log"
+    },
+    {
+        "name":  "boiler-types",
+        "command":  "C:\\nvm4w\\nodejs\\node.exe",
+        "arguments":  [
+                          "frontend/node_modules/typescript/bin/tsc",
+                          "--noEmit",
+                          "-p",
+                          "frontend/tsconfig.json"
+                      ],
+        "exit_code":  0,
+        "log":  "14-boiler-types.log"
+    },
+    {
+        "name":  "boiler-client-env",
+        "command":  "C:\\nvm4w\\nodejs\\node.exe",
+        "arguments":  [
+                          "scripts/check-client-env.mjs"
+                      ],
+        "exit_code":  0,
+        "log":  "14-boiler-client-env.log"
+    },
+    {
+        "name":  "boiler-build",
+        "command":  "C:\\nvm4w\\nodejs\\node.exe",
+        "arguments":  [
+                          "node_modules/vite/bin/vite.js",
+                          "build"
+                      ],
+        "exit_code":  0,
+        "log":  "14-boiler-build.log"
+    }
+]

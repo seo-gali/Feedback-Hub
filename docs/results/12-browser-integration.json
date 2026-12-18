@@ -1,0 +1,74 @@
+{
+  "create": {
+    "before": 0,
+    "login": 200,
+    "mobile": {
+      "viewport": 320,
+      "layout": 305,
+      "scroll": 305,
+      "panel": {
+        "x": 12,
+        "y": 26,
+        "width": 280.8000183105469,
+        "height": 560,
+        "top": 26,
+        "right": 292.8000183105469,
+        "bottom": 586,
+        "left": 12
+      },
+      "launcher": {
+        "x": 214.8000030517578,
+        "y": 597,
+        "width": 78,
+        "height": 47,
+        "top": 597,
+        "right": 292.8000030517578,
+        "bottom": 644,
+        "left": 214.8000030517578
+      },
+      "ai": {
+        "x": 228.8000030517578,
+        "y": 680,
+        "width": 64,
+        "height": 48,
+        "top": 680,
+        "right": 292.8000030517578,
+        "bottom": 728,
+        "left": 228.8000030517578
+      }
+    },
+    "create": 201,
+    "widgets": 1
+  },
+  "admin": {
+    "login": 200,
+    "assignment": 200,
+    "publicStatus": 201,
+    "internalStatus": 201,
+    "transitions": [
+      200,
+      200
+    ],
+    "evidence": 201
+  },
+  "requester": {
+    "publicVisible": true,
+    "internalAbsent": true,
+    "reRequest": 200
+  },
+  "zip": {
+    "review": 200,
+    "zipStatus": 200,
+    "zipSha256": "98609fd84b5b24039e6cb4198b98232564b04203eebb1390728322c8454b08fe"
+  },
+  "logout": {
+    "logout": 200,
+    "widgetRemoved": true,
+    "anonymous": {
+      "session": 401,
+      "token": 401,
+      "proxy": 401
+    },
+    "notificationReplyPreview": true
+  }
+}

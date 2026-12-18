@@ -1,0 +1,223 @@
+{
+  "passed": true,
+  "source_read_only": true,
+  "existing_data_deleted": false,
+  "server_version": "17.12",
+  "client_version": "pg_dump (PostgreSQL) 17.12",
+  "rounds": [
+    {
+      "label": "source",
+      "target_database": "feedback_restore_d939ff766965_1",
+      "table_count": 16,
+      "table_rows": [
+        {
+          "table": "admin_sessions",
+          "rows": 2
+        },
+        {
+          "table": "feedback",
+          "rows": 0
+        },
+        {
+          "table": "feedback_assets",
+          "rows": 0
+        },
+        {
+          "table": "feedback_comments",
+          "rows": 0
+        },
+        {
+          "table": "feedback_events",
+          "rows": 0
+        },
+        {
+          "table": "feedback_evidence",
+          "rows": 0
+        },
+        {
+          "table": "feedback_mentions",
+          "rows": 0
+        },
+        {
+          "table": "feedback_snapshots",
+          "rows": 0
+        },
+        {
+          "table": "local_credentials",
+          "rows": 1
+        },
+        {
+          "table": "notifications",
+          "rows": 0
+        },
+        {
+          "table": "project_integrations",
+          "rows": 1
+        },
+        {
+          "table": "project_members",
+          "rows": 1
+        },
+        {
+          "table": "projects",
+          "rows": 1
+        },
+        {
+          "table": "schema_migrations",
+          "rows": 3
+        },
+        {
+          "table": "user_identities",
+          "rows": 0
+        },
+        {
+          "table": "users",
+          "rows": 1
+        }
+      ],
+      "data_equal": true,
+      "schema_equal": true,
+      "asset_count": 0,
+      "asset_hashes_verified": true,
+      "archive_sha256": "5c573bd5c4fc5472cc27f6d8d90d6fabdcd262ea1f37c5f3bb3ffbf961063772",
+      "archive_path": ".local\\backup-verify-d939ff766965\\source\\database.dump"
+    },
+    {
+      "label": "fixture",
+      "target_database": "feedback_restore_d939ff766965_2",
+      "table_count": 16,
+      "table_rows": [
+        {
+          "table": "admin_sessions",
+          "rows": 3
+        },
+        {
+          "table": "feedback",
+          "rows": 1
+        },
+        {
+          "table": "feedback_assets",
+          "rows": 1
+        },
+        {
+          "table": "feedback_comments",
+          "rows": 0
+        },
+        {
+          "table": "feedback_events",
+          "rows": 1
+        },
+        {
+          "table": "feedback_evidence",
+          "rows": 0
+        },
+        {
+          "table": "feedback_mentions",
+          "rows": 0
+        },
+        {
+          "table": "feedback_snapshots",
+          "rows": 0
+        },
+        {
+          "table": "local_credentials",
+          "rows": 1
+        },
+        {
+          "table": "notifications",
+          "rows": 0
+        },
+        {
+          "table": "project_integrations",
+          "rows": 1
+        },
+        {
+          "table": "project_members",
+          "rows": 1
+        },
+        {
+          "table": "projects",
+          "rows": 1
+        },
+        {
+          "table": "schema_migrations",
+          "rows": 3
+        },
+        {
+          "table": "user_identities",
+          "rows": 0
+        },
+        {
+          "table": "users",
+          "rows": 1
+        }
+      ],
+      "data_equal": true,
+      "schema_equal": true,
+      "asset_count": 1,
+      "asset_hashes_verified": true,
+      "archive_sha256": "7760e7ef2da51b960027c396dce7583ca26fe3fdb0be2b480618eab0f820e1e2",
+      "archive_path": ".local\\backup-verify-d939ff766965\\fixture\\database.dump"
+    }
+  ],
+  "restored_administrator_verified": true,
+  "image_roundtrip_verified": true,
+  "session_logout_verified": true,
+  "authentication": [
+    {
+      "login": 200,
+      "me": 200,
+      "logout": 200,
+      "old_session": 401,
+      "asset_download": 200,
+      "anonymous_asset": 401
+    },
+    {
+      "login": 200,
+      "me": 200,
+      "logout": 200,
+      "old_session": 401,
+      "asset_download": 200,
+      "anonymous_asset": 401
+    }
+  ],
+  "commands": [
+    {
+      "name": "pg_dump",
+      "label": "version",
+      "exit_code": 0,
+      "error_category": null
+    },
+    {
+      "name": "pg_dump",
+      "label": "source dump",
+      "exit_code": 0,
+      "error_category": null
+    },
+    {
+      "name": "pg_restore",
+      "label": "source restore",
+      "exit_code": 0,
+      "error_category": null
+    },
+    {
+      "name": "pg_dump",
+      "label": "fixture dump",
+      "exit_code": 0,
+      "error_category": null
+    },
+    {
+      "name": "pg_restore",
+      "label": "fixture restore",
+      "exit_code": 0,
+      "error_category": null
+    }
+  ],
+  "retained_test_databases": [
+    "feedback_restore_d939ff766965_1",
+    "feedback_restore_d939ff766965_2"
+  ],
+  "backups_directory": ".local\\backup-verify-d939ff766965",
+  "backup_schedule_or_offsite_verified": false,
+  "secrets_printed": false
+}

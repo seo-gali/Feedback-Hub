@@ -32,7 +32,7 @@
 
 | 영역 | 선택 기술 |
 |---|---|
-| API | Node.js 24 / TypeScript / Express 5 |
+| API | Node.js 26 / TypeScript / Express 5 |
 | Admin | React 19 / Vite 7 |
 | SDK | TypeScript / Web Components / Shadow DOM |
 | DB | PostgreSQL 18.6 + `pg` |
@@ -42,7 +42,7 @@
 
 ## 개발 실행
 
-Windows PowerShell, Node.js 24, npm, DockSlate가 준비되어 있어야 합니다. Docker CLI가 DockSlate 엔진에 연결된 상태인지 먼저 확인합니다.
+Windows PowerShell, Node.js 26.15.1, pnpm, DockSlate가 준비되어 있어야 합니다. Docker CLI가 DockSlate 엔진에 연결된 상태인지 먼저 확인합니다.
 
 ```powershell
 docker context show
@@ -67,7 +67,7 @@ npm run dev
 - `npm run backup:plan` / `backup:create` / `backup:verify` / `backup:restore`: [백업 정책과 명령](docs/security/backups.md). 매일 03:00 Asia/Seoul·30일 정책을 설정했으며 외부 경로 미확정 상태에서 예약은 등록하지 않습니다. 복원은 항상 새 DB/경로만 생성하며 기존 백업을 삭제하지 않습니다. [실제 검증](docs/results/19-scheduled-backups.md).
 - 요청량·저장량은 `.env.example`의 `RATE_LIMIT_IP_MAX`, `RATE_LIMIT_IP_WINDOW_SECONDS`, `RATE_LIMIT_USER_MAX`, `RATE_LIMIT_USER_WINDOW_SECONDS`, `PROJECT_STORAGE_LIMIT_BYTES`에 설정합니다. 승인된 초기값은 IP 300회/60초, 프로젝트·사용자 120회/60초, 프로젝트 2 GiB입니다. 누락 시 API가 시작되지 않습니다. 단일 프로세스 제한과 프로젝트 합산/재시도 정책은 [API 계약](docs/contracts/api.md)을 따릅니다.
 - `npm run test:operational`: [격리 복원 DB 준비와 임시 권한](docs/results/18-operational-stability.md) 후 `OPERATIONAL_TEST_DATABASE`를 명시합니다. 실제 제한 계정·다중 연결을 사용하며 테스트 자료는 보존합니다. 일반 회귀 테스트는 테스트 전용 한도를 사용합니다.
-- `npm run test:environment`: Node 24에서 추가 패키지 없이 환경 설정·설정 실패 처리를 검사. API 통합 테스트나 E2E를 대신하지 않습니다.
+- `npm run test:environment`: Node 26에서 추가 패키지 없이 환경 설정·설정 실패 처리를 검사. API 통합 테스트나 E2E를 대신하지 않습니다.
 - `npm run test:auth`: 실제 로컬 PostgreSQL에서 인증·JWT·프로젝트 격리를 검사. 테스트 생성 데이터는 외부 트랜잭션 안에서만 유지하고 롤백하며 기존 데이터 삭제·초기화는 하지 않습니다.
 - `npm run test:client-env`: 실제 `.env`를 읽지 않고 가짜 검사값으로 Admin·Widget 브라우저 빌드에 서버 환경 값이 포함되지 않는지 확인. 산출물 파일을 덮어쓰지 않습니다.
 - `npm run test:auth:remaining`: 세 테스트 계정·두 프로젝트의 추가 권한 검사 및 실제 Chrome 로그인/로그아웃 검사.

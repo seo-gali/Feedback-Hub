@@ -1,0 +1,13 @@
+{
+    "resources":  [
+                      {
+                          "sha256":  "17157e2ee8b76fc8b1d8bee607a250e34b8a8023c8bc81822d4b5ee4d78fcb7c",
+                          "version":  "8.30.1",
+                          "path":  "D:\\01_Programming\\08_AI\\Agent\\boiler-ops-agent\\artifacts\\security\\gitleaks.exe",
+                          "size_bytes":  22575104,
+                          "filename":  "gitleaks.exe",
+                          "source_url":  "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_windows_x64.zip"
+                      }
+                  ],
+    "schema_version":  1
+}

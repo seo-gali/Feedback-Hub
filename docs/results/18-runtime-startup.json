@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "actualCompiledEntryPoint": true,
+  "sourceDatabase": "feedback_hub",
+  "health": 200,
+  "role": {
+    "role": "feedback_hub_app",
+    "superuser": false,
+    "create_database": false,
+    "create_role": false,
+    "replication": false,
+    "bypass_rls": false,
+    "schema_create": false,
+    "database_create": false,
+    "database_owner": false,
+    "table_owner": false,
+    "privileged_membership": false
+  },
+  "verifiedLiveApiDatabaseConnections": 1,
+  "valuesPrinted": false
+}

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "login": 200,
+  "authenticatedMe": 200,
+  "logout": 200,
+  "oldSessionReplay": 401,
+  "actualBrowser": true,
+  "runtimeRole": "feedback_hub_app",
+  "testCredentialsOnly": true,
+  "secretValuesReturned": false
+}

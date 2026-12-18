@@ -1,0 +1,1459 @@
+{
+    "scope":  "Workflow CLI verification. Successful release and smoke reports use synthetic evidence or a local test server.",
+    "browserFiles":  {
+                         "missing":  268,
+                         "mismatch":  3,
+                         "match":  2
+                     },
+    "databaseTcpAvailable":  false,
+    "reports":  [
+                    {
+                        "mode":  "boilerops",
+                        "startedAt":  "2026-12-06T13:47:02.608Z",
+                        "finishedAt":  "2026-12-06T13:47:02.618Z",
+                        "exitCode":  1,
+                        "steps":  [
+                                      {
+                                          "id":  "연동 패치·SDK 해시 및 SRI",
+                                          "status":  "passed",
+                                          "durationMs":  5,
+                                          "exitCode":  0,
+                                          "patchSha256":  "b0b816424a36452c8f1814f4ddf7a64bac167ec472fb1e10b93bd5d790af521d",
+                                          "sdkPath":  "/feedback-hub/widget-eeb2851d5be0.iife.js",
+                                          "sdkSha256":  "eeb2851d5be088574a33e5691a18e747a490bb1b825a63f994213d54605aca35",
+                                          "sdkIntegrity":  "sha384-Avhvzx7yX2VTcX0HkkrYveONoLq0UOhPJho5KRWieNp6cJomRFxTsAglfN4d8ars"
+                                      },
+                                      {
+                                          "id":  "원본 경로 확인",
+                                          "status":  "failed",
+                                          "durationMs":  1,
+                                          "exitCode":  1,
+                                          "reason":  "ENOENT"
+                                      },
+                                      {
+                                          "id":  "Git 실행 파일 확인",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0
+                                      },
+                                      {
+                                          "id":  "원본 Git 상태",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0
+                                      },
+                                      {
+                                          "id":  "원본 패치 적용 가능성",
+                                          "status":  "failed",
+                                          "durationMs":  0,
+                                          "exitCode":  1,
+                                          "reason":  "검증된 Git 실행 파일이 필요합니다"
+                                      },
+                                      {
+                                          "id":  "원본 변경 전 해시와 경로 충돌",
+                                          "status":  "failed",
+                                          "durationMs":  0,
+                                          "exitCode":  1,
+                                          "reason":  "패치와 원본 경로의 사전 확인이 필요합니다"
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "boilerops",
+                        "startedAt":  "2026-12-06T13:50:02.103Z",
+                        "finishedAt":  "2026-12-06T13:50:02.114Z",
+                        "exitCode":  1,
+                        "steps":  [
+                                      {
+                                          "id":  "연동 패치·SDK 해시 및 SRI",
+                                          "status":  "passed",
+                                          "durationMs":  6,
+                                          "exitCode":  0,
+                                          "patchSha256":  "b0b816424a36452c8f1814f4ddf7a64bac167ec472fb1e10b93bd5d790af521d",
+                                          "sdkPath":  "/feedback-hub/widget-eeb2851d5be0.iife.js",
+                                          "sdkSha256":  "eeb2851d5be088574a33e5691a18e747a490bb1b825a63f994213d54605aca35",
+                                          "sdkIntegrity":  "sha384-Avhvzx7yX2VTcX0HkkrYveONoLq0UOhPJho5KRWieNp6cJomRFxTsAglfN4d8ars"
+                                      },
+                                      {
+                                          "id":  "원본 경로 확인",
+                                          "status":  "failed",
+                                          "durationMs":  1,
+                                          "exitCode":  1,
+                                          "reason":  "ENOENT"
+                                      },
+                                      {
+                                          "id":  "Git 실행 파일 확인",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0
+                                      },
+                                      {
+                                          "id":  "원본 Git 상태",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0
+                                      },
+                                      {
+                                          "id":  "원본 패치 적용 가능성",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0
+                                      },
+                                      {
+                                          "id":  "원본 변경 전 해시와 경로 충돌",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "boilerops",
+                        "startedAt":  "2026-12-06T13:50:03.516Z",
+                        "finishedAt":  "2026-12-06T13:50:03.690Z",
+                        "exitCode":  0,
+                        "steps":  [
+                                      {
+                                          "id":  "연동 패치·SDK 해시 및 SRI",
+                                          "status":  "passed",
+                                          "durationMs":  6,
+                                          "exitCode":  0,
+                                          "patchSha256":  "b0b816424a36452c8f1814f4ddf7a64bac167ec472fb1e10b93bd5d790af521d",
+                                          "sdkPath":  "/feedback-hub/widget-eeb2851d5be0.iife.js",
+                                          "sdkSha256":  "eeb2851d5be088574a33e5691a18e747a490bb1b825a63f994213d54605aca35",
+                                          "sdkIntegrity":  "sha384-Avhvzx7yX2VTcX0HkkrYveONoLq0UOhPJho5KRWieNp6cJomRFxTsAglfN4d8ars"
+                                      },
+                                      {
+                                          "id":  "원본 경로 확인",
+                                          "status":  "passed",
+                                          "durationMs":  1,
+                                          "exitCode":  0,
+                                          "path":  "D:\\01_Programming\\02_Backend\\02_NodeJS\\Feedback-Hub\\.local\\workflow\\replay-2QKPVZ"
+                                      },
+                                      {
+                                          "id":  "Git 실행 파일 확인",
+                                          "status":  "passed",
+                                          "durationMs":  10,
+                                          "exitCode":  0,
+                                          "version":  "2.56.1.windows.1",
+                                          "checked":  4
+                                      },
+                                      {
+                                          "id":  "원본 Git 상태",
+                                          "status":  "passed",
+                                          "durationMs":  76,
+                                          "command":  [
+                                                          "C:/Program Files/Git/cmd/git.exe",
+                                                          "--no-optional-locks",
+                                                          "-c",
+                                                          "core.fsmonitor=false",
+                                                          "-c",
+                                                          "core.autocrlf=false",
+                                                          "-C",
+                                                          "D:\\01_Programming\\02_Backend\\02_NodeJS\\Feedback-Hub\\.local\\workflow\\replay-2QKPVZ",
+                                                          "status",
+                                                          "--porcelain=v1",
+                                                          "-z",
+                                                          "--untracked-files=all",
+                                                          "--no-renames"
+                                                      ],
+                                          "processExitCode":  0,
+                                          "exitCode":  0,
+                                          "changedPaths":  0,
+                                          "patchConflicts":  [
+
+                                                             ]
+                                      },
+                                      {
+                                          "id":  "원본 패치 적용 가능성",
+                                          "status":  "passed",
+                                          "durationMs":  72,
+                                          "command":  [
+                                                          "C:/Program Files/Git/cmd/git.exe",
+                                                          "--no-optional-locks",
+                                                          "-c",
+                                                          "core.fsmonitor=false",
+                                                          "-c",
+                                                          "core.autocrlf=false",
+                                                          "-C",
+                                                          "D:\\01_Programming\\02_Backend\\02_NodeJS\\Feedback-Hub\\.local\\workflow\\replay-2QKPVZ",
+                                                          "apply",
+                                                          "--check",
+                                                          "D:\\01_Programming\\02_Backend\\02_NodeJS\\Feedback-Hub\\docs\\results\\boiler-ops-feedback-integration-v3.patch"
+                                                      ],
+                                          "processExitCode":  0,
+                                          "exitCode":  0
+                                      },
+                                      {
+                                          "id":  "원본 변경 전 해시와 경로 충돌",
+                                          "status":  "passed",
+                                          "durationMs":  4,
+                                          "exitCode":  0,
+                                          "checked":  15,
+                                          "conflicts":  [
+
+                                                        ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "boilerops",
+                        "startedAt":  "2026-12-06T13:50:03.788Z",
+                        "finishedAt":  "2026-12-06T13:50:03.966Z",
+                        "exitCode":  1,
+                        "steps":  [
+                                      {
+                                          "id":  "연동 패치·SDK 해시 및 SRI",
+                                          "status":  "passed",
+                                          "durationMs":  7,
+                                          "exitCode":  0,
+                                          "patchSha256":  "b0b816424a36452c8f1814f4ddf7a64bac167ec472fb1e10b93bd5d790af521d",
+                                          "sdkPath":  "/feedback-hub/widget-eeb2851d5be0.iife.js",
+                                          "sdkSha256":  "eeb2851d5be088574a33e5691a18e747a490bb1b825a63f994213d54605aca35",
+                                          "sdkIntegrity":  "sha384-Avhvzx7yX2VTcX0HkkrYveONoLq0UOhPJho5KRWieNp6cJomRFxTsAglfN4d8ars"
+                                      },
+                                      {
+                                          "id":  "원본 경로 확인",
+                                          "status":  "passed",
+                                          "durationMs":  1,
+                                          "exitCode":  0,
+                                          "path":  "D:\\01_Programming\\02_Backend\\02_NodeJS\\Feedback-Hub\\.local\\workflow\\replay-2QKPVZ"
+                                      },
+                                      {
+                                          "id":  "Git 실행 파일 확인",
+                                          "status":  "passed",
+                                          "durationMs":  9,
+                                          "exitCode":  0,
+                                          "version":  "2.56.1.windows.1",
+                                          "checked":  4
+                                      },
+                                      {
+                                          "id":  "원본 Git 상태",
+                                          "status":  "failed",
+                                          "durationMs":  79,
+                                          "command":  [
+                                                          "C:/Program Files/Git/cmd/git.exe",
+                                                          "--no-optional-locks",
+                                                          "-c",
+                                                          "core.fsmonitor=false",
+                                                          "-c",
+                                                          "core.autocrlf=false",
+                                                          "-C",
+                                                          "D:\\01_Programming\\02_Backend\\02_NodeJS\\Feedback-Hub\\.local\\workflow\\replay-2QKPVZ",
+                                                          "status",
+                                                          "--porcelain=v1",
+                                                          "-z",
+                                                          "--untracked-files=all",
+                                                          "--no-renames"
+                                                      ],
+                                          "processExitCode":  0,
+                                          "exitCode":  1,
+                                          "changedPaths":  1,
+                                          "patchConflicts":  [
+                                                                 ".env.example"
+                                                             ]
+                                      },
+                                      {
+                                          "id":  "원본 패치 적용 가능성",
+                                          "status":  "failed",
+                                          "durationMs":  73,
+                                          "command":  [
+                                                          "C:/Program Files/Git/cmd/git.exe",
+                                                          "--no-optional-locks",
+                                                          "-c",
+                                                          "core.fsmonitor=false",
+                                                          "-c",
+                                                          "core.autocrlf=false",
+                                                          "-C",
+                                                          "D:\\01_Programming\\02_Backend\\02_NodeJS\\Feedback-Hub\\.local\\workflow\\replay-2QKPVZ",
+                                                          "apply",
+                                                          "--check",
+                                                          "D:\\01_Programming\\02_Backend\\02_NodeJS\\Feedback-Hub\\docs\\results\\boiler-ops-feedback-integration-v3.patch"
+                                                      ],
+                                          "processExitCode":  1,
+                                          "exitCode":  1
+                                      },
+                                      {
+                                          "id":  "원본 변경 전 해시와 경로 충돌",
+                                          "status":  "failed",
+                                          "durationMs":  4,
+                                          "exitCode":  1,
+                                          "checked":  15,
+                                          "conflicts":  [
+                                                            ".env.example"
+                                                        ]
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "release",
+                        "startedAt":  "2026-12-06T13:50:03.231Z",
+                        "finishedAt":  "2026-12-06T13:50:03.240Z",
+                        "exitCode":  1,
+                        "steps":  [
+                                      {
+                                          "id":  "검증된 배포 후보 해시 재대조",
+                                          "status":  "failed",
+                                          "durationMs":  5,
+                                          "exitCode":  1,
+                                          "reason":  "모든 Hub 검사가 통과한 verify 기록이 필요합니다"
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "release",
+                        "startedAt":  "2026-12-06T13:50:04.530Z",
+                        "finishedAt":  "2026-12-06T13:50:04.660Z",
+                        "exitCode":  0,
+                        "steps":  [
+                                      {
+                                          "id":  "검증된 배포 후보 해시 재대조",
+                                          "status":  "passed",
+                                          "durationMs":  128,
+                                          "exitCode":  0,
+                                          "pnpmLockRecorded":  false,
+                                          "artifactFileCount":  39
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "release",
+                        "startedAt":  "2026-12-06T13:50:04.764Z",
+                        "finishedAt":  "2026-12-06T13:50:04.906Z",
+                        "exitCode":  1,
+                        "steps":  [
+                                      {
+                                          "id":  "검증된 배포 후보 해시 재대조",
+                                          "status":  "failed",
+                                          "durationMs":  138,
+                                          "exitCode":  1,
+                                          "reason":  "검증 이후 배포 후보가 변경됐습니다"
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "smoke",
+                        "startedAt":  "2026-12-06T13:50:05.007Z",
+                        "finishedAt":  "2026-12-06T13:50:05.044Z",
+                        "exitCode":  0,
+                        "steps":  [
+                                      {
+                                          "id":  "서비스와 DB 상태",
+                                          "status":  "passed",
+                                          "durationMs":  34,
+                                          "exitCode":  0,
+                                          "httpStatus":  200,
+                                          "apiOrigin":  "http://127.0.0.1:53673"
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "smoke",
+                        "startedAt":  "2026-12-06T13:50:05.121Z",
+                        "finishedAt":  "2026-12-06T13:50:05.173Z",
+                        "exitCode":  0,
+                        "steps":  [
+                                      {
+                                          "id":  "서비스와 DB 상태",
+                                          "status":  "passed",
+                                          "durationMs":  30,
+                                          "exitCode":  0,
+                                          "httpStatus":  200,
+                                          "apiOrigin":  "http://127.0.0.1:53673"
+                                      },
+                                      {
+                                          "id":  "비인증 접근 차단",
+                                          "status":  "passed",
+                                          "durationMs":  4,
+                                          "exitCode":  0,
+                                          "httpStatus":  401
+                                      },
+                                      {
+                                          "id":  "테스트 계정 로그인",
+                                          "status":  "passed",
+                                          "durationMs":  4,
+                                          "exitCode":  0,
+                                          "httpStatus":  200
+                                      },
+                                      {
+                                          "id":  "소속 프로젝트 열람",
+                                          "status":  "passed",
+                                          "durationMs":  1,
+                                          "exitCode":  0,
+                                          "httpStatus":  200
+                                      },
+                                      {
+                                          "id":  "다른 프로젝트 열람 차단",
+                                          "status":  "passed",
+                                          "durationMs":  1,
+                                          "exitCode":  0,
+                                          "httpStatus":  403
+                                      },
+                                      {
+                                          "id":  "테스트 프로젝트 접수·재조회",
+                                          "status":  "passed",
+                                          "durationMs":  3,
+                                          "exitCode":  0,
+                                          "httpStatus":  201,
+                                          "readStatus":  200,
+                                          "submissionId":  "f4b9cbb3-7c5b-476a-b5d7-87b3fd4d02c7"
+                                      },
+                                      {
+                                          "id":  "테스트 계정 로그아웃",
+                                          "status":  "passed",
+                                          "durationMs":  2,
+                                          "exitCode":  0,
+                                          "httpStatus":  200
+                                      },
+                                      {
+                                          "id":  "로그아웃 세션 재사용 차단",
+                                          "status":  "passed",
+                                          "durationMs":  2,
+                                          "exitCode":  0,
+                                          "httpStatus":  401
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "smoke",
+                        "startedAt":  "2026-12-06T13:50:05.269Z",
+                        "finishedAt":  "2026-12-06T13:50:05.325Z",
+                        "exitCode":  0,
+                        "steps":  [
+                                      {
+                                          "id":  "서비스와 DB 상태",
+                                          "status":  "passed",
+                                          "durationMs":  36,
+                                          "exitCode":  0,
+                                          "httpStatus":  200,
+                                          "apiOrigin":  "http://127.0.0.1:53673"
+                                      },
+                                      {
+                                          "id":  "비인증 접근 차단",
+                                          "status":  "passed",
+                                          "durationMs":  4,
+                                          "exitCode":  0,
+                                          "httpStatus":  401
+                                      },
+                                      {
+                                          "id":  "테스트 계정 로그인",
+                                          "status":  "passed",
+                                          "durationMs":  3,
+                                          "exitCode":  0,
+                                          "httpStatus":  200
+                                      },
+                                      {
+                                          "id":  "소속 프로젝트 열람",
+                                          "status":  "passed",
+                                          "durationMs":  1,
+                                          "exitCode":  0,
+                                          "httpStatus":  200
+                                      },
+                                      {
+                                          "id":  "다른 프로젝트 열람 차단",
+                                          "status":  "passed",
+                                          "durationMs":  1,
+                                          "exitCode":  0,
+                                          "httpStatus":  403
+                                      },
+                                      {
+                                          "id":  "테스트 프로젝트 접수·재조회",
+                                          "status":  "passed",
+                                          "durationMs":  3,
+                                          "exitCode":  0,
+                                          "httpStatus":  200,
+                                          "readStatus":  200,
+                                          "submissionId":  "f4b9cbb3-7c5b-476a-b5d7-87b3fd4d02c7"
+                                      },
+                                      {
+                                          "id":  "테스트 계정 로그아웃",
+                                          "status":  "passed",
+                                          "durationMs":  1,
+                                          "exitCode":  0,
+                                          "httpStatus":  200
+                                      },
+                                      {
+                                          "id":  "로그아웃 세션 재사용 차단",
+                                          "status":  "passed",
+                                          "durationMs":  1,
+                                          "exitCode":  0,
+                                          "httpStatus":  401
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "smoke",
+                        "startedAt":  "2026-12-06T13:50:05.415Z",
+                        "finishedAt":  "2026-12-06T13:50:05.460Z",
+                        "exitCode":  1,
+                        "steps":  [
+                                      {
+                                          "id":  "서비스와 DB 상태",
+                                          "status":  "passed",
+                                          "durationMs":  29,
+                                          "exitCode":  0,
+                                          "httpStatus":  200,
+                                          "apiOrigin":  "http://127.0.0.1:53673"
+                                      },
+                                      {
+                                          "id":  "비인증 접근 차단",
+                                          "status":  "passed",
+                                          "durationMs":  3,
+                                          "exitCode":  0,
+                                          "httpStatus":  401
+                                      },
+                                      {
+                                          "id":  "테스트 계정 로그인",
+                                          "status":  "passed",
+                                          "durationMs":  4,
+                                          "exitCode":  0,
+                                          "httpStatus":  200
+                                      },
+                                      {
+                                          "id":  "소속 프로젝트 열람",
+                                          "status":  "passed",
+                                          "durationMs":  1,
+                                          "exitCode":  0,
+                                          "httpStatus":  200
+                                      },
+                                      {
+                                          "id":  "다른 프로젝트 열람 차단",
+                                          "status":  "failed",
+                                          "durationMs":  2,
+                                          "exitCode":  1,
+                                          "httpStatus":  200
+                                      },
+                                      {
+                                          "id":  "테스트 프로젝트 접수·재조회",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0
+                                      },
+                                      {
+                                          "id":  "테스트 계정 로그아웃",
+                                          "status":  "passed",
+                                          "durationMs":  2,
+                                          "exitCode":  0,
+                                          "httpStatus":  200
+                                      },
+                                      {
+                                          "id":  "로그아웃 세션 재사용 차단",
+                                          "status":  "passed",
+                                          "durationMs":  1,
+                                          "exitCode":  0,
+                                          "httpStatus":  401
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "verify",
+                        "startedAt":  "2026-12-06T13:47:03.033Z",
+                        "finishedAt":  "2026-12-06T13:47:49.194Z",
+                        "exitCode":  1,
+                        "steps":  [
+                                      {
+                                          "id":  "도구·의존성 해시",
+                                          "status":  "failed",
+                                          "durationMs":  46024,
+                                          "exitCode":  1,
+                                          "checked":  6395,
+                                          "issueCount":  1,
+                                          "issues":  [
+                                                         {
+                                                             "file":  "D:\\Program Files\\DockSlate\\bin\\docker.exe",
+                                                             "reason":  "HASH_MISMATCH"
+                                                         }
+                                                     ]
+                                      },
+                                      {
+                                          "id":  "브라우저 해시",
+                                          "status":  "failed",
+                                          "durationMs":  124,
+                                          "exitCode":  1,
+                                          "checked":  273,
+                                          "issueCount":  271,
+                                          "issues":  [
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\157.0.8103.79.manifest",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome.dll",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome.dll.sig",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome.exe.sig",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_100_percent.pak",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_200_percent.pak",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_elf.dll",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_pwa_launcher.exe",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_wer.dll",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chromecompaneros.dll",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\d3dcompiler_47.dll",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\dxcompiler.dll",
+                                                             "reason":  "ENOENT"
+                                                         }
+                                                     ]
+                                      },
+                                      {
+                                          "id":  "로컬 DB 대상 검사",
+                                          "status":  "failed",
+                                          "durationMs":  2,
+                                          "exitCode":  1,
+                                          "reason":  "준비된 격리 복원 DB를 OPERATIONAL_TEST_DATABASE로 지정해 주세요"
+                                      },
+                                      {
+                                          "id":  "DB 실행 권한 확인",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "apps/api/scripts/check-db.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "표기 검사",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "scripts/check-source-language.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "주석 검사",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "scripts/check-comments.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "packages/contracts 타입·빌드",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/typescript/bin/tsc",
+                                                          "-p",
+                                                          "packages/contracts/tsconfig.json"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "packages/widget 타입·빌드",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/typescript/bin/tsc",
+                                                          "-p",
+                                                          "packages/widget/tsconfig.json"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "packages/widget 번들",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/vite/bin/vite.js",
+                                                          "build",
+                                                          "packages/widget"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "apps/api 타입·빌드",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/typescript/bin/tsc",
+                                                          "-p",
+                                                          "apps/api/tsconfig.json"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "apps/admin 타입·빌드",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/typescript/bin/tsc",
+                                                          "-p",
+                                                          "apps/admin/tsconfig.json"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "apps/admin 번들",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/vite/bin/vite.js",
+                                                          "build",
+                                                          "apps/admin"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "구조 검사",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "scripts/verify-scaffold.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "클라이언트 비밀값 검사",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "scripts/check-client-secrets.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "테스트 타입",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/typescript/bin/tsc",
+                                                          "--noEmit",
+                                                          "--strict",
+                                                          "--skipLibCheck",
+                                                          "--module",
+                                                          "NodeNext",
+                                                          "--moduleResolution",
+                                                          "NodeNext",
+                                                          "--target",
+                                                          "ES2022",
+                                                          "--esModuleInterop",
+                                                          "tests/auth-remaining.test.ts",
+                                                          "tests/auth.test.ts",
+                                                          "tests/comments.test.ts",
+                                                          "tests/database-permissions.test.ts",
+                                                          "tests/e2e.test.ts",
+                                                          "tests/feedback.test.ts",
+                                                          "tests/files.test.ts",
+                                                          "tests/handoff.test.ts",
+                                                          "tests/notifications.test.ts",
+                                                          "tests/operational.test.ts",
+                                                          "tests/rate-limit.test.ts",
+                                                          "tests/snapshot.test.ts",
+                                                          "tests/widget.test.ts",
+                                                          "tests/workflow.test.ts",
+                                                          "tests/zip.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:comment-policy",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "--test",
+                                                          "tests/comment-policy.test.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:environment",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "--test",
+                                                          "tests/environment.test.mjs",
+                                                          "tests/setup.test.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:backup",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "--test",
+                                                          "tests/backup.test.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:auth",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/auth.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:auth:remaining",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/auth-remaining.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:client-env",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "--test",
+                                                          "tests/client-env.test.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:client-secrets",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "--test",
+                                                          "tests/client-secrets.test.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:feedback",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/feedback.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:files",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/snapshot.test.ts",
+                                                          "tests/files.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:comments",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/comments.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:notifications",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/notifications.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:workflow",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/workflow.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:handoff",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/zip.test.ts",
+                                                          "tests/handoff.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:operational",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/rate-limit.test.ts",
+                                                          "tests/operational.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:widget",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/widget.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:e2e",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/e2e.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "PowerShell 무결성 검사기 회귀",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "powershell.exe",
+                                                          "-NoProfile",
+                                                          "-NonInteractive",
+                                                          "-File",
+                                                          "tests/external-resources.test.ps1"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "빌드 산출물 해시",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0
+                                      }
+                                  ]
+                    },
+                    {
+                        "mode":  "verify",
+                        "startedAt":  "2026-12-06T13:50:50.164Z",
+                        "finishedAt":  "2026-12-06T13:51:00.975Z",
+                        "exitCode":  1,
+                        "steps":  [
+                                      {
+                                          "id":  "도구·의존성 해시",
+                                          "status":  "failed",
+                                          "durationMs":  10746,
+                                          "exitCode":  1,
+                                          "checked":  6395,
+                                          "issueCount":  1,
+                                          "issues":  [
+                                                         {
+                                                             "file":  "D:\\Program Files\\DockSlate\\bin\\docker.exe",
+                                                             "reason":  "HASH_MISMATCH"
+                                                         }
+                                                     ]
+                                      },
+                                      {
+                                          "id":  "브라우저 해시",
+                                          "status":  "failed",
+                                          "durationMs":  49,
+                                          "exitCode":  1,
+                                          "checked":  273,
+                                          "issueCount":  271,
+                                          "issues":  [
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\157.0.8103.79.manifest",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome.dll",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome.dll.sig",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome.exe.sig",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_100_percent.pak",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_200_percent.pak",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_elf.dll",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_pwa_launcher.exe",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chrome_wer.dll",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\chromecompaneros.dll",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\d3dcompiler_47.dll",
+                                                             "reason":  "ENOENT"
+                                                         },
+                                                         {
+                                                             "file":  "C:\\Program Files\\Google\\Chrome\\Application\\157.0.8103.79\\dxcompiler.dll",
+                                                             "reason":  "ENOENT"
+                                                         }
+                                                     ]
+                                      },
+                                      {
+                                          "id":  "로컬 DB 대상 검사",
+                                          "status":  "failed",
+                                          "durationMs":  1,
+                                          "exitCode":  1,
+                                          "reason":  "준비된 격리 복원 DB를 OPERATIONAL_TEST_DATABASE로 지정해 주세요"
+                                      },
+                                      {
+                                          "id":  "DB 실행 권한 확인",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "apps/api/scripts/check-db.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "표기 검사",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "scripts/check-source-language.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "주석 검사",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "scripts/check-comments.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "packages/contracts 타입·빌드",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/typescript/bin/tsc",
+                                                          "-p",
+                                                          "packages/contracts/tsconfig.json"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "packages/widget 타입·빌드",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/typescript/bin/tsc",
+                                                          "-p",
+                                                          "packages/widget/tsconfig.json"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "packages/widget 번들",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/vite/bin/vite.js",
+                                                          "build",
+                                                          "packages/widget"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "apps/api 타입·빌드",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/typescript/bin/tsc",
+                                                          "-p",
+                                                          "apps/api/tsconfig.json"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "apps/admin 타입·빌드",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/typescript/bin/tsc",
+                                                          "-p",
+                                                          "apps/admin/tsconfig.json"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "apps/admin 번들",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/vite/bin/vite.js",
+                                                          "build",
+                                                          "apps/admin"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "구조 검사",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "scripts/verify-scaffold.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "클라이언트 비밀값 검사",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "scripts/check-client-secrets.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "테스트 타입",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/typescript/bin/tsc",
+                                                          "--noEmit",
+                                                          "--strict",
+                                                          "--skipLibCheck",
+                                                          "--module",
+                                                          "NodeNext",
+                                                          "--moduleResolution",
+                                                          "NodeNext",
+                                                          "--target",
+                                                          "ES2022",
+                                                          "--esModuleInterop",
+                                                          "tests/auth-remaining.test.ts",
+                                                          "tests/auth.test.ts",
+                                                          "tests/comments.test.ts",
+                                                          "tests/database-permissions.test.ts",
+                                                          "tests/e2e.test.ts",
+                                                          "tests/feedback.test.ts",
+                                                          "tests/files.test.ts",
+                                                          "tests/handoff.test.ts",
+                                                          "tests/notifications.test.ts",
+                                                          "tests/operational.test.ts",
+                                                          "tests/rate-limit.test.ts",
+                                                          "tests/snapshot.test.ts",
+                                                          "tests/widget.test.ts",
+                                                          "tests/workflow.test.ts",
+                                                          "tests/zip.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:comment-policy",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "--test",
+                                                          "tests/comment-policy.test.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:environment",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "--test",
+                                                          "tests/environment.test.mjs",
+                                                          "tests/setup.test.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:backup",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "--test",
+                                                          "tests/backup.test.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:auth",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/auth.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:auth:remaining",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/auth-remaining.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:client-env",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "--test",
+                                                          "tests/client-env.test.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:client-secrets",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "--test",
+                                                          "tests/client-secrets.test.mjs"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:feedback",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/feedback.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:files",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/snapshot.test.ts",
+                                                          "tests/files.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:comments",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/comments.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:notifications",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/notifications.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:workflow",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/workflow.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:handoff",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/zip.test.ts",
+                                                          "tests/handoff.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:operational",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/rate-limit.test.ts",
+                                                          "tests/operational.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:widget",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/widget.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "test:e2e",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "C:\\nvm4w\\nodejs\\node.exe",
+                                                          "node_modules/tsx/dist/cli.mjs",
+                                                          "--test",
+                                                          "tests/e2e.test.ts"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "PowerShell 무결성 검사기 회귀",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0,
+                                          "command":  [
+                                                          "powershell.exe",
+                                                          "-NoProfile",
+                                                          "-NonInteractive",
+                                                          "-File",
+                                                          "tests/external-resources.test.ps1"
+                                                      ]
+                                      },
+                                      {
+                                          "id":  "빌드 산출물 해시",
+                                          "status":  "skipped",
+                                          "exitCode":  null,
+                                          "durationMs":  0
+                                      }
+                                  ]
+                    }
+                ]
+}

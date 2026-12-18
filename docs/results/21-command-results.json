@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-27",
+  "node": "C:/nvm4w/nodejs/node.exe",
+  "npmCli": "C:/nvm4w/nodejs/node_modules/npm/bin/npm-cli.js",
+  "bareNpmAttempt": {
+    "command": "npm test",
+    "npmStarted": false,
+    "npmExitCode": null,
+    "shellWrapperExitCode": 0,
+    "reason": "PowerShell Restricted policy blocked npm.ps1; wrapper status is not a test result"
+  },
+  "commands": [
+    { "command": "node .local/boiler-ops-archive/verify-browser.mjs --node-only", "exitCode": 0, "verifiedResources": 6392 },
+    { "command": "node .local/boiler-ops-archive/verify-runtime.mjs", "exitCode": 0, "verifiedResources": 14428, "log": "21-runtime-integrity.log" },
+    { "command": "node .local/compare-original-21.mjs", "attempt": 1, "exitCode": 1, "reason": "local helper JSON array shape error before Git execution", "log": "21-compare-original-first.log" },
+    { "command": "node .local/compare-original-21.mjs", "attempt": 2, "exitCode": 0, "nestedOriginalGitStatusExitCode": 128, "reason": "comparison passed; original Git status blocked by dubious ownership", "log": "21-compare-original.log" },
+    { "command": "python -X utf8 .local/prepare-original-patch-21.py", "exitCode": 0, "log": "21-patch-prepare.log" },
+    { "command": "node .local/verify-patch-21.mjs", "exitCode": 0, "log": "21-patch-application.log", "details": "21-patch-application.json" },
+    { "command": "node .local/validate-staged-21.mjs", "exitCode": 0, "log": "21-staged-validation.log", "details": "21-staged-validation.json" },
+    { "command": "node <npmCli> test", "exitCode": 1, "reason": "PowerShell verifier blocked before hash comparisons and tests", "log": "21-npm-test.log" },
+    { "command": "node .local/audit-preflight-21.mjs", "exitCode": 1, "reason": "DockSlate mismatch and missing or changed pinned Chrome resources", "log": "21-preflight-audit.log", "details": "21-preflight-audit.json" },
+    { "command": "node <npmCli> run test:environment", "exitCode": 1, "tests": 7, "pass": 6, "fail": 1, "reason": "setup.ps1 blocked by execution policy", "log": "21-environment.log" },
+    { "command": "node --import tsx --test --test-concurrency=1 tests/auth.test.ts tests/comments.test.ts tests/notifications.test.ts tests/snapshot.test.ts tests/workflow.test.ts tests/zip.test.ts", "exitCode": 1, "tests": 36, "pass": 35, "fail": 1, "reason": "read-zip.ps1 blocked by execution policy", "log": "21-hub-api.log" },
+    { "command": "node --import tsx --test --test-concurrency=1 tests/auth.test.ts tests/comments.test.ts tests/notifications.test.ts tests/workflow.test.ts", "exitCode": 0, "tests": 31, "pass": 31, "fail": 0, "log": "21-api-only.log" },
+    { "command": "node node_modules/typescript/bin/tsc --noEmit --strict --skipLibCheck --module NodeNext --moduleResolution NodeNext --target ES2022 --esModuleInterop <all tests/*.ts>", "exitCode": 0, "scope": "type checking only", "log": "21-all-test-types.log" },
+    { "command": "node --import tsx --test tests/operational.test.ts", "exitCode": 1, "reason": "OPERATIONAL_TEST_DATABASE not set; prerequisite guard failed", "log": "21-operational-prerequisite.log" },
+    { "command": "node <npmCli> run lint", "exitCode": 1, "reason": "language check passed; comment-tokens.ps1 blocked by execution policy", "log": "21-lint.log" },
+    { "command": "node scripts/check-source-language.mjs", "exitCode": 0, "files": 225, "selfChecks": 4 },
+    { "command": "node scripts/verify-scaffold.mjs", "exitCode": 0, "requiredFiles": 27, "scope": "structure only" },
+    { "command": "node .local/final-proof-21.mjs", "exitCode": 0, "details": "21-final-validation.json" }
+  ],
+  "originalApplied": false,
+  "fullNpmTestPassed": false,
+  "securityPolicyChanged": false,
+  "safeDirectoryExceptionAdded": false,
+  "gitPush": false,
+  "deployment": false,
+  "backupsExpanded": false
+}

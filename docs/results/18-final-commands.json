@@ -1,0 +1,15 @@
+{
+  "selectedVerificationPassed": true,
+  "wholeNpmTestPassed": false,
+  "records": [
+    { "command": "node .local/operational-recheck.mjs", "exit_code": 0, "tests": 13, "passed": 13, "log": "18-test-operational-final.log" },
+    { "command": "node --import tsx --test --test-concurrency=1 tests/auth.test.ts tests/comments.test.ts tests/notifications.test.ts tests/workflow.test.ts tests/snapshot.test.ts tests/zip.test.ts", "exit_code": 0, "tests": 36, "passed": 36, "log": "18-api-regression-final.log" },
+    { "command": "node --import tsx --test --test-skip-pattern \"\\uBE0C\\uB77C\\uC6B0\\uC800\" tests/feedback.test.ts", "exit_code": 0, "tests": 5, "passed": 5, "excludedLegacyBrowserSubtests": 1, "log": "18-feedback-api-final.log" },
+    { "command": "npm run lint", "exit_code": 0, "log": "18-final-lint.log" },
+    { "command": "tsc --noEmit strict changed tests and fixtures", "exit_code": 0, "log": "18-types-final.log" },
+    { "command": "node .local/operational-startup.mjs", "exit_code": 0, "log": "18-runtime-startup.log" },
+    { "command": "node .local/operational-final.mjs", "exit_code": 0, "log": "18-final-validation.log" },
+    { "command": "npm test", "exit_code": 1, "cause": "DockSlate resource hash mismatch", "log": "18-full-test.log" },
+    { "command": "node .local/boiler-ops-archive/verify-browser.mjs", "exit_code": 1, "cause": "Pinned Chrome resource is missing", "log": "18-browser-resource-preflight.log" }
+  ]
+}

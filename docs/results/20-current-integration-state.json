@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "candidateFilesChecked": 242,
+  "candidateChangedSinceDelivery": [
+    "frontend/src/feedback-widget.integrity.json"
+  ],
+  "candidateSdkIntegrityValid": true,
+  "sdk": {
+    "candidateSha256": "eeb2851d5be088574a33e5691a18e747a490bb1b825a63f994213d54605aca35",
+    "currentHubSha256": "eeb2851d5be088574a33e5691a18e747a490bb1b825a63f994213d54605aca35",
+    "sameBytes": true,
+    "candidateCommentRetryKeys": [
+      true
+    ],
+    "currentCommentRetryKeys": [
+      true
+    ]
+  },
+  "original": {
+    "head": "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+    "feedbackWidgetPresent": false,
+    "feedbackBackendPresent": false,
+    "workingTreeGitStatusVerified": false,
+    "sourceChangedByThisTask": false
+  },
+  "git": {
+    "executed": false,
+    "reason": "recorded hash mismatch",
+    "observedSha256": "177bc8a9af84fa3a400c694c975fda731d048279c074e1a93947ce8b067ebb48",
+    "expectedSha256": "20d0dde30a65afb6e5810a883700a94dcd77fbf3b44b32868d45bf7c9b30137c"
+  },
+  "backup": {
+    "externalDirectoryConfigured": false,
+    "scheduleEnabled": false,
+    "automaticDeletion": false,
+    "currentWorkClosed": true
+  }
+}

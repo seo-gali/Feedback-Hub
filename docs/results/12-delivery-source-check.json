@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "filesVerified": 242,
+  "textFiles": 205,
+  "knownServerSecretMatches": [],
+  "disallowedOwnedLanguageFiles": [],
+  "existingVendorLocalizedWarningFiles": [
+    "frontend/public/feedback-hub/widget.iife.js"
+  ],
+  "valuesPrinted": false,
+  "scope": "All staged bytes and known server secrets; language check distinguishes pinned SDK PostCSS warning from owned UI/source"
+}

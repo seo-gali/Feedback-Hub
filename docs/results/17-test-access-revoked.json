@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "temporaryTestDatabaseGrantsRevoked": true,
+  "testDatabase": "feedback_restore_d939ff766965_2",
+  "sourceRole": "feedback_hub_app",
+  "sourceAccessPreserved": true,
+  "testDataDeleted": false,
+  "valuesPrinted": false
+}

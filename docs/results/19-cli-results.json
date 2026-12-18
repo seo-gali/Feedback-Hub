@@ -1,0 +1,46 @@
+[
+  {
+    "command": "node scripts/backup.mjs verify <validated-directory> <recorded-sha256>",
+    "exit_code": 0,
+    "result": {
+      "passed": true,
+      "backupId": "20261126T103549186Z_708369aaaf46",
+      "filesVerified": 4
+    },
+    "arguments": [
+      "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\backup-integration-dbd7a246-49bb-45e5-aa8a-5f9e45e8fa18\\backups\\20261126T103549186Z_708369aaaf46",
+      "ff0a2ce85332df7b043b69cc99b5a3c6b6a44cd3fa830fae690ad35313ae15c5"
+    ]
+  },
+  {
+    "command": "node scripts/backup.mjs restore <validated-directory> <recorded-sha256>",
+    "exit_code": 0,
+    "result": {
+      "passed": true,
+      "targetDatabase": "feedback_backup_restore_8066805586f742c0",
+      "restoreDirectory": "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\backup-restores\\20261126T103706680Z_28d26bdb776f",
+      "commands": [
+        {
+          "tool": "pg_restore",
+          "exitCode": 0,
+          "timedOut": false
+        },
+        {
+          "tool": "pg_restore",
+          "exitCode": 0,
+          "timedOut": false
+        }
+      ],
+      "existingDataOverwritten": false,
+      "secretsPrinted": false,
+      "tables": 16,
+      "assets": 3,
+      "dataEqual": true,
+      "schemaEqual": true
+    },
+    "arguments": [
+      "D:\\01_Programming\\04_TypeScript\\Feedback-Hub\\.local\\backup-integration-dbd7a246-49bb-45e5-aa8a-5f9e45e8fa18\\backups\\20261126T103549186Z_708369aaaf46",
+      "ff0a2ce85332df7b043b69cc99b5a3c6b6a44cd3fa830fae690ad35313ae15c5"
+    ]
+  }
+]

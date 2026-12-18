@@ -1,0 +1,94 @@
+{
+  "commands": [
+    {
+      "command": "Node/Hub runtime integrity",
+      "exit_code": 0,
+      "files": 6392
+    },
+    {
+      "command": "node .local/boiler-ops-archive/verify-runtime.mjs",
+      "exit_code": 0,
+      "files": 14428
+    },
+    {
+      "command": "PyJWT integrity",
+      "exit_code": 0,
+      "files": 18
+    },
+    {
+      "command": "Git/uv integrity",
+      "exit_code": 1,
+      "gitExecuted": false,
+      "reason": "recorded Git hash mismatch"
+    },
+    {
+      "command": "node .local/integration-current-state.mjs",
+      "exit_code": 0,
+      "result": "20-current-integration-state.json"
+    },
+    {
+      "command": "node .local/update-integration-sdk.mjs",
+      "exit_code": 0,
+      "result": "20-sdk-resource.json"
+    },
+    {
+      "command": "node --import tsx --test --test-concurrency=1 tests/auth.test.ts tests/comments.test.ts tests/notifications.test.ts tests/workflow.test.ts tests/snapshot.test.ts tests/zip.test.ts",
+      "exit_code": 0,
+      "tests": 36,
+      "log": "20-hub-api.log"
+    },
+    {
+      "command": "python -X utf8 scripts/check-feedback.py",
+      "scope": "isolated BoilerOps candidate",
+      "exit_code": 0,
+      "groups": 5,
+      "log": "20-host-feedback.log"
+    },
+    {
+      "command": "node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json",
+      "scope": "candidate frontend",
+      "exit_code": 0,
+      "log": "20-host-types.log"
+    },
+    {
+      "command": "node node_modules/vite/bin/vite.js build",
+      "scope": "candidate frontend",
+      "exit_code": 0,
+      "log": "20-host-build.log"
+    },
+    {
+      "command": "node --import tsx --test .local/boiler-ops-archive/live-check.ts",
+      "exit_code": 1,
+      "final": false,
+      "reason": "automation finished before actual host logout",
+      "log": "20-live-first-attempt.log"
+    },
+    {
+      "command": "node --import tsx --test .local/boiler-ops-archive/live-check.ts",
+      "exit_code": 0,
+      "tests": 1,
+      "final": true,
+      "log": "20-live-validation.log"
+    },
+    {
+      "command": "Playwright MCP browser phases A-E",
+      "exit_code": null,
+      "passed": true,
+      "result": "20-browser-integration.json"
+    },
+    {
+      "command": "PowerShell .local/20-handoff-check.ps1 -ArchivePath .playwright-mcp/20-final-handoff.zip -ExpectedSha256 9bc9a7cc7aa2b38a2b87904cc28e0a6c2da5001a9d2dd27415c191f37eb32655",
+      "exit_code": 0,
+      "result": "20-handoff-integrity.json"
+    },
+    {
+      "command": "npm run lint",
+      "exit_code": 0,
+      "log": "20-lint.log"
+    }
+  ],
+  "wholeNpmTestPassed": false,
+  "originalApplied": false,
+  "oldDeliveryArchivesUpdated": false,
+  "backupWorkClosed": true
+}

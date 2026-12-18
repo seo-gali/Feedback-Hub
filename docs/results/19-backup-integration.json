@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "actual_source_restore",
+      "tables": 16,
+      "assets": 0,
+      "dataEqual": true,
+      "schemaEqual": true
+    },
+    {
+      "name": "consistent_snapshot_with_concurrent_write",
+      "includedFixtureAssets": 3,
+      "excludedLaterAssets": 1,
+      "dataEqual": true,
+      "schemaEqual": true
+    },
+    {
+      "name": "configured_destination_copy",
+      "destinationIsLocalFixture": true,
+      "externalServiceVerified": false,
+      "copiedFilesHashEqual": true,
+      "schedulerRegistered": false
+    },
+    {
+      "name": "real_native_failure",
+      "nativeExitCode": 1,
+      "previousGoodBackupPreserved": true
+    },
+    {
+      "name": "missing_asset_and_external_failure",
+      "failuresDetected": 2,
+      "partialNotDeclaredComplete": true,
+      "previousGoodBackupPreserved": true
+    },
+    {
+      "name": "tampered_copy_restore_blocked",
+      "newDatabaseCreated": false,
+      "goodBackupUnchanged": true
+    },
+    {
+      "name": "concurrent_backup_and_runtime_roles",
+      "sourceRowsUnchanged": true,
+      "runtimeRoleUnchanged": true,
+      "restoredTablesNotGrantedToApi": true
+    }
+  ],
+  "commands": [
+    {
+      "tool": "pg_restore",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "tool": "pg_restore",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "tool": "pg_dump",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "tool": "pg_restore",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "tool": "pg_restore",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "tool": "pg_dump",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "tool": "pg_dump",
+      "exitCode": 1,
+      "timedOut": false
+    }
+  ],
+  "sourceTables": 16,
+  "sourceAssets": 0,
+  "sourceDataUnchanged": true,
+  "retainedRestoreDatabases": [
+    "feedback_backup_restore_439b8a7e68ab4d08",
+    "feedback_backup_restore_1e350505f119447a"
+  ],
+  "fixtureRoot": ".local/backup-integration-dbd7a246-49bb-45e5-aa8a-5f9e45e8fa18",
+  "realExternalDestinationVerified": false,
+  "scheduledTaskRegistered": false,
+  "backupsDeleted": false,
+  "secretsPrinted": false
+}

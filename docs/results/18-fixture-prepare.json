@@ -1,0 +1,13 @@
+{
+  "database": "feedback_restore_d939ff766965_2",
+  "newMigration": "004_comment_submission.sql",
+  "temporaryRuntimeGrants": true,
+  "existingDataDeleted": false,
+  "settingsNames": [
+    "RATE_LIMIT_IP_MAX",
+    "RATE_LIMIT_IP_WINDOW_SECONDS",
+    "RATE_LIMIT_USER_MAX",
+    "RATE_LIMIT_USER_WINDOW_SECONDS",
+    "PROJECT_STORAGE_LIMIT_BYTES"
+  ]
+}
