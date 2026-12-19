@@ -44,7 +44,7 @@ export async function isolatedApi(t: TestContext, origin = 'http://127.0.0.1:517
   } as unknown as pg.Pool;
   const secretA = randomBytes(48).toString('hex');
   const secretB = randomBytes(48).toString('hex');
-  const storageDirectory = `.local/storage-test-${randomUUID()}`;
+  const storageDirectory = `${process.env.HUB_TEST_TEMP ?? '.local'}/storage-test-${randomUUID()}`;
   const app = createApp(database, { allowedOrigins: [...new Set([origin, 'http://127.0.0.1:5174'])], secureCookies: false }, {
     ...regressionTestEnv,
     FEEDBACK_INTEGRATION_SECRET_TEST_A: secretA, FEEDBACK_INTEGRATION_SECRET_TEST_B: secretB, PRIVATE_STORAGE_DIR: storageDirectory

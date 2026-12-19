@@ -11,6 +11,11 @@
     "node": ">=26.15.1 <27.0.0"
   },
   "scripts": {
+    "preflight": "node scripts/workflow-ops.mjs preflight",
+    "verify:full": "node scripts/workflow-ops.mjs verify:full",
+    "clean:session": "node scripts/workflow-ops.mjs clean:session",
+    "git:check": "node scripts/workflow-ops.mjs git:check",
+    "git:publish": "node scripts/workflow-ops.mjs git:publish",
     "context": "node scripts/workflow.mjs context",
     "doctor": "node scripts/workflow.mjs doctor",
     "env:test": "node scripts/workflow.mjs env:test",

@@ -626,3 +626,15 @@ AGENTS.md, scripts/workflow-local.mjs, CHATGPT_HANDOFF.md, 28-workflow-shortcuts
 `node scripts/workflow.mjs verify` 종료 0, 34단계 통과·실패 0·미실행 0. 빌드·타입·인증·API·운영 안정성·실제 Chrome Widget/E2E·ZIP·PowerShell 검사 통과. `node node_modules/tsx/dist/cli.mjs --test tests/database-permissions.test.ts` 별도 5/5 통과, 종료 0. `report --verify`와 `clean:temp` 종료 0. 전체 검증에 Codex·Rust 별도 연동과 운영 배포·롤백은 포함되지 않는다.
 
 [환경 변경과 재현 방법](30-node26-verification.md) · [17 이미지 회수와 볼륨 보존](29-docker-storage.md). 격리 DB의 임시 권한 회수 종료 0, public 잔여 열 권한 0건. DB와 연결된 테스트 증거는 보존하고 이번 실행의 임시 테스트 폴더 24개를 정리했다.
+
+## 2026-12-19 검증 및 Git 명령 통합
+
+[31번 기록](31-workflow-ops.md)에 실행 순서, 실패·재실행과 근거를 남겼다. preflight, verify:full 34/34 및 DB 권한 검사·회수, clean:session, git:check, 로컬 Git 게시 E2E가 종료 0이다. 실제 원격 게시는 수행하지 않았다.
+
+변경 파일은 AGENTS.md, package.json, pnpm-workspace.yaml, .env.example, 로컬 .env의 전용 DB 이름, scripts의 workflow-ops·workflow-git·workflow·workflow-local·backup·docker-connection, tests의 workflow-ops.e2e·backup·comment-policy·external-resources·helpers/archive·helpers/isolated-api, 결과 01·31번이다.
+
+## 2026-12-20 · README 실행 경로 확인
+
+- README.md의 상세 검사 목록을 문서 링크로 정리하고 docs/feedback-flow.svg에 접수·처리 예시를 추가했다. 로컬 링크 13개와 SVG XML 파싱, pnpm context, pnpm --filter @feedback-hub/api db:check 종료 0.
+- pnpm --parallel 옵션 위치 오류 2. run 뒤로 옮겨 두 앱 선택 확인. 도움말 실행은 감시 프로세스 종료로 1. 병렬 개발 서버 실행 2회 종료 1. 두 번째 실행에서 Vite 의존성 최적화 중 파일 읽기 실패 확인. 근본 원인 미확정.
+- README의 API dev와 Admin preview를 별도 실행했다. 기존 빌드로 /api/health와 관리 화면 루트 HTTP 200, 두 포트 종료 확인, 검사 종료 0. 신규 설치·재빌드·브라우저 회귀는 이번 문서 변경에서 재실행하지 않았다.

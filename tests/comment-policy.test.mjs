@@ -27,7 +27,7 @@ test('SQL·설정의 인용부와 중첩 블록을 구분', () => {
 });
 
 test('PowerShell 파서가 문자열과 블록/줄 주석을 구분', async () => {
-  const folder = await mkdtemp(resolve('.local/comment-parser-')), file = resolve(folder, 'sample.ps1');
+  const folder = await mkdtemp(resolve(process.env.HUB_TEST_TEMP ?? '.local', 'comment-parser-')), file = resolve(folder, 'sample.ps1');
   const source = 'Write-Output "# literal"\n# real\n<# block #>\n';
   await writeFile(file, source);
   assert.deepEqual(powerShellComments([file]).map(range => source.slice(range.start, range.end)), ['# real', '<# block #>']);

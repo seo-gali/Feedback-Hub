@@ -1,6 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $workspaceRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
-$fixtureRoot = Join-Path $workspaceRoot ('.local/hash-verifier-test-' + [Guid]::NewGuid().ToString('N'))
+$tempRoot = if ($env:HUB_TEST_TEMP) { $env:HUB_TEST_TEMP } else { '.local' }
+$fixtureRoot = Join-Path (Join-Path $workspaceRoot $tempRoot) ('hash-verifier-test-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $fixtureRoot | Out-Null
 $fixtureResource = Join-Path $fixtureRoot 'resource.txt'
 $fixtureManifest = Join-Path $fixtureRoot 'manifest.json'

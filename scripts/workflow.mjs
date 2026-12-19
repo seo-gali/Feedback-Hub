@@ -28,7 +28,7 @@ function child(step) {
     ...(skipped ? { testsSkipped } : {}), ...(exitCode === 0 ? step.result?.(result.stdout) : {}) };
 }
 
-async function run(mode, makeSteps, meta = {}) {
+async function run(mode, makeSteps, meta = {}, beforeStep) {
   const startedAt = new Date().toISOString();
   let steps;
   try { steps = makeSteps(); }
@@ -43,7 +43,7 @@ async function run(mode, makeSteps, meta = {}) {
       continue;
     }
     let detail;
-    try { detail = step.command ? child(step) : await step.run(); }
+    try { await beforeStep?.(step.id); detail = step.command ? child(step) : await step.run(); }
     catch (error) { detail = { exitCode: 1, reason: error.code ?? error.cause?.code ?? (/OPERATIONAL_TEST_DATABASE/.test(error.message) ? 'TEST_DATABASE_REQUIRED' : 'CHECK_FAILED') }; }
     if (detail.exitCode !== 0) exitCode ||= detail.exitCode;
     const outcome = detail.exitCode === 0 ? 'passed' : 'failed';
@@ -76,13 +76,13 @@ function releaseSteps(report) {
   } }];
 }
 
-export async function main([mode, ...args]) {
+export async function main([mode, ...args], beforeStep) {
   process.chdir(fileURLToPath(new URL('../', import.meta.url)));
   if (['context','diagnose','report'].includes(mode) && (!args.length || (args.length === 1 && args[0] === (mode === 'context' ? '--start' : '--verify')))) return review(mode,args);
   if (mode === 'clean:temp' && args.length <= 1) return clean(args);
   if (['verify','verify:changed','verify:retry'].includes(mode) && (!args.length || (args.length === 1 && args[0] === '--plan'))) {
     const selected = plan(mode,args);
-    return selected ? run(mode, () => selected.steps, selected.meta) : 0;
+    return selected ? run(mode, () => selected.steps, selected.meta, beforeStep) : 0;
   }
   if (mode === 'integrity' && !args.length) return run(mode, integritySteps);
   if (mode === 'doctor' && !args.length) return run(mode, () => [

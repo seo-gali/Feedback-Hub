@@ -10,7 +10,7 @@ import { readBackupConfig, verifyBackup, backupPlan } from '../scripts/backup.mj
 const base = parse(await readFile('.env.example'));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 async function fixture(change = value => value) {
-  const root = resolve('.local', 'backup-unit-' + randomUUID()); await mkdir(root, { recursive: true });
+  const root = resolve(process.env.HUB_TEST_TEMP ?? '.local', 'backup-unit-' + randomUUID()); await mkdir(root, { recursive: true });
   const bytes = Buffer.from('unit-only archive integrity fixture');
   await writeFile(resolve(root, 'database.dump'), bytes, { flag: 'wx' });
   const manifest = change({ schemaVersion: 1, backupId: '20261126T030000000Z_' + randomUUID().replaceAll('-', '').slice(0, 12), postgresMajor: 17,
@@ -26,10 +26,11 @@ test('백업 시간·시간대·보존·경로 및 활성화 설정 검증', () 
   assert.equal(config.frequency, 'daily'); assert.equal(config.time, '03:00');
   assert.equal(config.timeZone, 'Asia/Seoul'); assert.equal(config.retentionDays, 30);
   assert.equal(config.externalRoot, null); assert.equal(config.scheduleEnabled, false);
+  const canary = 'secret-canary-' + randomUUID();
   for (const [name, values] of Object.entries({ BACKUP_FREQUENCY: ['', 'weekly'], BACKUP_TIME: ['24:00', '03:60', '3:00'],
-    BACKUP_TIME_ZONE: ['', 'secret-canary'], BACKUP_RETENTION_DAYS: ['0', '-1', '1.5', '9007199254740992'],
-    BACKUP_SCHEDULE_ENABLED: ['', 'yes'], BACKUP_LOCAL_DIR: ['.local/storage', '..'], BACKUP_EXTERNAL_DIR: ['relative-path', 'https://user:secret-canary@host'] })) {
-    for (const value of values) assert.throws(() => readBackupConfig({ ...base, [name]: value }), error => !error.message.includes('secret-canary'));
+    BACKUP_TIME_ZONE: ['', canary], BACKUP_RETENTION_DAYS: ['0', '-1', '1.5', '9007199254740992'],
+    BACKUP_SCHEDULE_ENABLED: ['', 'yes'], BACKUP_LOCAL_DIR: ['.local/storage', '..'], BACKUP_EXTERNAL_DIR: ['relative-path', 'https://user:' + canary + '@host'] })) {
+    for (const value of values) assert.throws(() => readBackupConfig({ ...base, [name]: value }), error => !error.message.includes(canary));
   }
 });
 
@@ -50,7 +51,7 @@ test('외부 경로 미확정 시 예약 차단과 실패 종료·비밀값 비�
   const config = readBackupConfig(base), plan = await backupPlan(config);
   assert.equal(plan.readyForSchedulerRegistration, false); assert.equal(plan.schedulerRegistered, false); assert.equal(plan.automaticDeletion, false);
   assert.equal((await backupPlan(readBackupConfig({ ...base, BACKUP_SCHEDULE_ENABLED: 'true' }))).readyForSchedulerRegistration, false);
-  const root = resolve('.local', 'backup-cli-test-' + randomUUID()), secret = 'test-only-' + randomUUID();
+  const root = resolve(process.env.HUB_TEST_TEMP ?? '.local', 'backup-cli-test-' + randomUUID()), secret = 'test-only-' + randomUUID();
   const env = { ...process.env, ...base, BACKUP_LOCAL_DIR: root, BACKUP_PG_MANIFEST_SHA256: '0'.repeat(64), ADMIN_PW: secret };
   for (const args of [['create', '--scheduled'], ['create']]) {
     const child = spawnSync(process.execPath, ['scripts/backup.mjs', ...args], { env: { ...env, BACKUP_SCHEDULE_ENABLED: 'true' }, encoding: 'utf8', windowsHide: true });

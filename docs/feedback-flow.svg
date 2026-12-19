@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" width="920" height="390" role="img" aria-labelledby="title desc">
+  <title id="title">피드백이 모이고 해결되는 과정</title>
+  <desc id="desc">웹 위젯과 프로그램에서 접수한 두 가지 예시를 한 프로젝트의 보드에서 처리하고 ZIP으로 전달합니다.</desc>
+  <rect width="920" height="390" fill="#faf6eb"/>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" fill="#222921" font-size="20">
+    <g font-family="Batang, AppleMyungjo, serif" font-weight="bold" font-size="32" text-anchor="middle">
+      <text x="46" y="90">피<tspan x="46" dy="40">드</tspan><tspan x="46" dy="40">백</tspan><tspan x="46" dy="66">흐</tspan><tspan x="46" dy="40">름</tspan></text>
+    </g>
+    <g stroke="#222921" stroke-width="2" fill="none">
+      <path d="M88 34V356M126 48H304V136H126ZM126 70H304M144 89H192M144 103H173"/>
+      <path d="M126 220H304V308H126ZM143 240l12 10-12 10M164 260H185M143 284H267"/>
+      <path d="M425 48H880M425 115H880M425 187H880M425 259H880M425 312H880" opacity=".4"/>
+    </g>
+    <g fill="#b63e24">
+      <circle cx="140" cy="59" r="4"/><circle cx="154" cy="59" r="4"/>
+      <path d="M211 86H280V118H211Z"/>
+      <path d="M259 101l33 17-14 3-4 15z" stroke="#faf6eb" stroke-width="2"/>
+    </g>
+    <g stroke="#b63e24" fill="none" stroke-width="3">
+      <path d="M325 92H354V264H325M354 178H404l-10-10M404 178l-10 10"/>
+      <circle cx="354" cy="178" r="5" fill="#b63e24"/>
+      <path d="M437 329v18m-8-8 8 8 8-8m-21 6v9h26v-9"/>
+    </g>
+    <text x="126" y="168">웹 위젯 · 화면 캡처</text>
+    <text x="126" y="340">프로그램 · 오류 보고</text>
+    <text x="425" y="93" font-family="Batang, AppleMyungjo, serif" font-size="32" font-weight="bold">프로젝트 보드</text>
+    <text x="880" y="91" text-anchor="end" font-size="17">접수 예시</text>
+    <text x="425" y="158">저장 버튼이 눌리지 않아요</text>
+    <text x="425" y="230">파일을 열면 종료돼요</text>
+    <rect x="777" y="130" width="103" height="41" fill="#b63e24"/>
+    <text x="828" y="158" text-anchor="middle" fill="#faf6eb">처리 중</text>
+    <path d="M790 222l8 8 14-17" stroke="#b63e24" fill="none" stroke-width="3"/>
+    <text x="826" y="230">완료</text>
+    <text x="425" y="294">담당자 지정　→　댓글 확인　→　상태 변경</text>
+    <text x="469" y="350" fill="#b63e24">재현 자료를 ZIP으로 전달</text>
+  </g>
+</svg>

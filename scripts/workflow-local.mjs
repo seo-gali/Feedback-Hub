@@ -16,7 +16,7 @@ function checked(path) {
   if (lstatSync(path).isSymbolicLink() || realpathSync(path) !== resolve(path)) fail('UNSAFE_DIRECTORY');
 }
 
-function tempRoot() {
+export function tempRoot() {
   for (const path of ['.local','.local/workflow',root]) {
     if (!existsSync(path)) mkdirSync(path);
     checked(path);

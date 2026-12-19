@@ -23,14 +23,19 @@
 
 저장소 루트에서 해당 단계만 실행한다. [자동화 기록](docs/results/25-workflow-automation.md)과 [백업 절차](docs/security/backups.md)를 참고한다.
 
-- [반복 작업](docs/results/28-workflow-shortcuts.md)은 작업 시작 시 한 번만 `pnpm context --start` → `pnpm doctor`, 재개 시 `pnpm context`로 확인한다. 무결성 재확인은 `pnpm integrity`, 기존 서버 확인은 `pnpm dev:check`를 사용한다.
+- 새 작업은 `pnpm context --start` → `pnpm preflight`로 시작한다. 재개 시 `pnpm context`, 도구·DB 변경 시 `pnpm preflight`, 상시 API와 Admin 진단 시 `pnpm doctor`를 쓴다. [기존 명령](docs/results/28-workflow-shortcuts.md)과 [실행 예시](docs/results/31-workflow-ops.md)를 참고한다.
 - 일반 테스트는 전용 테스트 DB와 트랜잭션 롤백을 우선한다. 매 테스트마다 DB를 만들지 않는다. 초기화·마이그레이션·복원 등 독립 상태가 필요할 때만 새 DB를 만든다.
 - Hub는 18의 55433 포트를 사용한다. 17 원본 볼륨과 덤프를 보존한다. 17 컨테이너와 이미지는 제거했다. `pnpm env:test`와 `pnpm dev:check --start`는 17 호환성 검사이므로 필요시 하나만 실행한다. 도구 캐시는 해시 재검증 후 사용하고 오류 시 삭제·덮어쓰기 없이 중단한다.
 - 수정 중 `pnpm verify:changed` → 실패 시 `pnpm diagnose --verify` → 원인 수정 → `pnpm verify:retry` 순서로 진행한다. `pnpm report --verify`로 기록하고 `pnpm clean:temp`로 잔여물을 확인한다. 부분 검증은 아래 전체 검증을 대체하지 않는다.
 
-1. **수정 후** `node scripts/workflow.mjs verify`로 빌드·타입·권한·API 통합·Playwright E2E를 검사한다. 실행·관리 계정은 같은 로컬 DB를 사용한다. [격리 복원 DB](docs/results/18-operational-stability.md#재검증-절차)를 `OPERATIONAL_TEST_DATABASE`에 지정하고 Admin(5174)과 고정 Chrome을 준비한다.
+1. **수정 후** `.env`의 `OPERATIONAL_TEST_DATABASE`에 [기존 격리 DB](docs/results/30-node26-verification.md)를 지정하고 5174를 비운 뒤 `pnpm verify:full`로 전체 회귀·권한 검사와 임시 권한 회수를 확인한다. 종료 후 `pnpm clean:session`으로 목록을 보고 `pnpm clean:session <이번 UUID>`로 해당 실행만 정리한다.
 2. **BoilerOps 반영 전** `node scripts/workflow.mjs boilerops '<원본 경로>' 'packages/widget/dist/widget.iife.js'`로 v3 패치·SDK 해시·SRI·Git 상태·적용 가능성을 확인한다. 소유권 검사 우회와 자동 적용을 금지한다. [실제 브라우저 회귀](docs/instructions/02-boiler-ops-integration.md)는 별도로 수행한다.
 3. **승인된 배포 전** `node scripts/workflow.mjs release '.local/workflow/<통과한 verify 결과>.json'`으로 후보를 확정한다.
 4. **반영·롤백 후** `node scripts/workflow.mjs smoke 'http://127.0.0.1:4000'`으로 API·DB를 점검한다. 원격은 HTTPS를 사용한다. 인증 검사는 Admin 출처·소속 키·비소속 키를 차례로 추가하고 `FEEDBACK_SMOKE_LOGIN_NAME`, `FEEDBACK_SMOKE_PASSWORD`를 환경 변수로 전달한다. 승인된 테스트 접수만 마지막에 동일 UUID를 붙여 재검사한다.
+
+## Git 반영
+
+- 커밋 전 대상 파일만 `git add -- <경로>`로 선택하고 `pnpm git:check`로 스테이징 목록·비밀값·대용량 파일·원격을 검사한다. 미스테이징 파일은 검사 대상에서 제외된다.
+- 사용자에게 대상과 범위를 확인받은 경우에만 `pnpm git:publish --approved <검사 식별자> "커밋 메시지"`를 실행한다. 변경 시 재검사한다. 푸시 실패 시 기존 커밋과 원격을 먼저 확인한다. 강제 푸시는 금지한다.
 
 `.local/workflow/`의 실행 기록을 보존하고 명령·종료 코드·확인한 동작·실패·미실행 항목을 [구현 결과](docs/results/01-implementation.md)에 남긴다. 구조 검사만으로 기능 통과를 선언하지 않는다.
