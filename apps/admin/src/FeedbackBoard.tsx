@@ -26,6 +26,7 @@ export function FeedbackBoard({ session, notification, initialProjectKey }: { se
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const isAdmin = session.projects.find((project) => project.project_key === projectKey)?.role === 'admin';
+  const filtered = Boolean(filters.status || filters.kind || filters.assignee_id || filters.q);
 
   useEffect(() => {
     if (!notification || !session.projects.some((project) => project.project_key === notification.project_key)) return;
@@ -62,12 +63,13 @@ export function FeedbackBoard({ session, notification, initialProjectKey }: { se
     return () => { active = false; };
   }, [selectedId, projectKey, detailReload]);
 
-  if (!session.projects.length) return <section className="empty"><p>소속 프로젝트가 없습니다. 프로젝트 관리자에게 문의하세요.</p></section>;
+  if (!session.projects.length) return <section className="empty"><h1>피드백 관리</h1><p>소속 프로젝트가 없습니다. 프로젝트 관리자에게 문의하세요.</p></section>;
   return <section id="feedback" className="feedback-board">
+    <h1>피드백 관리</h1>
     <div className="filters">
       <label>프로젝트<select value={projectKey} disabled={creating || saving} onChange={(event) => {
         setProjectKey(event.target.value); setFilters(initialFilters); setSearch(''); setSelectedId(null); setDetail(null); setMembers([]); setSubmissionId(crypto.randomUUID());
-      }}>{session.projects.map((project) => <option key={project.id} value={project.project_key}>{project.name} · {project.role}</option>)}</select></label>
+      }}>{session.projects.map((project) => <option key={project.id} value={project.project_key}>{project.name}</option>)}</select></label>
       <label>상태 필터<select value={filters.status} onChange={(event) => setFilters({ ...filters, status: event.target.value, page: 1 })}>
         <option value="">전체 상태</option>{FEEDBACK_STATUSES.map((status) => <option key={status} value={status}>{statuses[status]}</option>)}
       </select></label>
@@ -78,7 +80,7 @@ export function FeedbackBoard({ session, notification, initialProjectKey }: { se
         <option value="">전체 담당자</option><option value="unassigned">미배정</option>{members.map((member) => <option key={member.id} value={member.id}>{member.display_name}</option>)}
       </select></label>
       <form className="search" onSubmit={(event) => { event.preventDefault(); setFilters({ ...filters, q: search.trim(), page: 1 }); }}>
-        <label>검색<input value={search} onChange={(event) => setSearch(event.target.value)} maxLength={160} /></label><button>검색</button>
+        <label>검색<input type="search" placeholder="피드백 검색" value={search} onChange={(event) => setSearch(event.target.value)} maxLength={160} /></label><button>검색</button>
       </form>
       <button type="button" onClick={() => { setReload((value) => value + 1); setDetailReload((value) => value + 1); }}>새로고침</button>
     </div>
@@ -95,7 +97,8 @@ export function FeedbackBoard({ session, notification, initialProjectKey }: { se
             context: { path: location.pathname, viewport: { width: innerWidth, height: innerHeight }, scroll: { x: Math.round(scrollX), y: Math.round(scrollY) } },
             client_submission_id: submissionId
           }) });
-          form.reset(); setSubmissionId(crypto.randomUUID()); setSelectedId(record.id); setReload((value) => value + 1);
+          form.reset(); form.closest('details')?.removeAttribute('open');
+          setSubmissionId(crypto.randomUUID()); setSelectedId(record.id); setReload((value) => value + 1);
         } catch (reason) { setError(reason instanceof Error ? reason.message : '피드백 접수 실패'); }
         finally { setCreating(false); }
       }}>
@@ -105,21 +108,30 @@ export function FeedbackBoard({ session, notification, initialProjectKey }: { se
         <button disabled={creating || saving}>{creating ? '접수 중…' : '피드백 접수'}</button>
       </form>
     </details>
-    <div className="feedback-columns">
+    <div className={`feedback-columns${!list.items.length && !selectedId ? ' no-results' : ''}`}>
       <section aria-label="피드백 목록" aria-busy={loading}>
-        <h2>피드백 <small>{list.total}건</small></h2>
-        {loading ? <p role="status">조회 중…</p> : !list.items.length ? <p>조건에 맞는 피드백이 없습니다.</p> :
+        <div className="list-heading"><h2>피드백 <small>{list.total}건</small></h2>
+          {filtered && <button type="button" onClick={() => { setFilters(initialFilters); setSearch(''); }}>필터 초기화</button>}
+        </div>
+        {loading ? <p role="status">조회 중…</p> : !list.items.length ? <div className="board-empty">
+          <svg viewBox="0 0 80 64" width="80" height="64" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+            <path d="M9 34 18 12H62L71 34V54H9Z M9 34H29L34 41H46L51 34H71"/>
+            <path d="M25 26V5H55V26M32 13H48M32 20H43" fill="var(--paper)" stroke="var(--accent)"/>
+          </svg>
+          <strong>{filtered ? '조건에 맞는 피드백이 없습니다.' : '아직 접수된 피드백이 없습니다.'}</strong>
+          <span>{filtered ? '검색어나 필터를 변경해 보세요.' : '새 피드백을 눌러 첫 번째 문제나 제안을 남겨 보세요.'}</span>
+        </div> :
           <ul className="feedback-list">{list.items.map((record) => <li key={record.id}>
             <button type="button" disabled={creating || saving} aria-pressed={selectedId === record.id} onClick={() => setSelectedId(record.id)}>
-              <strong>{record.title}</strong><span>{kinds[record.kind]} · {statuses[record.status]}{record.context.source === 'native' ? ' · 네이티브' : ''}</span>
+              <strong>{record.title}</strong><span><b>{statuses[record.status]}</b> · {kinds[record.kind]}{record.context.source === 'native' ? ' · 네이티브' : ''}</span>
               <span>{record.assignee_name ?? '미배정'} · {new Date(record.created_at).toLocaleString()}</span>
             </button>
           </li>)}</ul>}
-        <div className="pagination">
+        {(list.total > list.limit || filters.page > 1) && <div className="pagination">
           <button disabled={loading || filters.page <= 1} onClick={() => setFilters({ ...filters, page: filters.page - 1 })}>이전</button>
           <span>{filters.page} 페이지</span>
           <button disabled={loading || filters.page * list.limit >= list.total} onClick={() => setFilters({ ...filters, page: filters.page + 1 })}>다음</button>
-        </div>
+        </div>}
       </section>
       <section aria-label="피드백 상세" className="feedback-detail">
         {!selectedId ? <p>피드백을 선택해 주세요.</p> : !detail ? <p role="status">상세 조회 중…</p> : <>

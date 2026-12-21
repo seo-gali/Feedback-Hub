@@ -1,0 +1,104 @@
+:root {
+  --paper:#faf9f5; --ink:#202722; --accent:#b0391b;
+  --line:color-mix(in srgb,var(--ink) 18%,var(--paper));
+  --muted:color-mix(in srgb,var(--ink) 72%,var(--paper));
+  --tint:color-mix(in srgb,var(--accent) 7%,var(--paper));
+  font:15px/1.55 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  color:var(--ink); background:var(--paper); font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body {margin:0}
+a {color:inherit;text-underline-offset:4px}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.layout {display:flex;flex-direction:column;min-height:100vh}
+.topbar {
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;
+  gap:16px;padding:0 max(4vw,(100vw - 1320px)/2);min-height:68px;border-bottom:1px solid var(--line);
+}
+.brand {display:flex;align-items:center;gap:10px;font:700 21px Georgia,serif;letter-spacing:-.7px}
+.brand::before {content:"";width:21px;height:19px;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 77%,45% 77%,16% 100%,16% 77%,0 77%)}
+.topbar nav {display:flex;gap:24px;margin-left:22px}
+.topbar a,.topbar>button,.notification-bell>button,.account {font-size:14px;text-decoration:none;color:var(--muted)}
+.topbar nav a {padding:21px 0 19px;border-bottom:3px solid transparent}
+.topbar nav a.selected {color:var(--ink);font-weight:700;border-color:var(--accent)}
+.topbar .account {margin-left:auto;overflow-wrap:anywhere}
+.topbar>button,.notification-bell>button {background:none;border:0;padding:6px 0}
+.layout main {width:92%;min-width:0;max-width:1320px;margin:0 auto;padding:36px 0 64px}
+h1,h2 {font-family:Batang,"AppleMyungjo",serif;letter-spacing:-.05em;line-height:1.3}
+h1 {margin:0;font-size:clamp(26px,3vw,36px)}
+:root button,.new-feedback summary,.demo-link {font:inherit;font-size:14px;cursor:pointer;background:transparent;color:var(--ink);padding:9px 15px;border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+:root button:disabled {opacity:.5;cursor:default}
+:root button:enabled:hover,.topbar a:hover,.demo-link:hover {color:var(--accent);border-color:var(--accent)}
+:root button.primary,.login button,.new-feedback summary,.new-feedback form button,.assignment-form button,.demo-link {
+  background:var(--accent);color:var(--paper);border-color:var(--accent);font-weight:700;text-decoration:none;
+}
+:root button.primary:hover,.login button:hover,.new-feedback summary:hover,.new-feedback form button:hover,.assignment-form button:enabled:hover,.demo-link:hover {background:var(--ink);color:var(--paper)}
+.feedback-board {margin:0;position:relative;min-width:0}
+.feedback-board>h1 {padding-right:145px;min-height:44px;display:flex;align-items:center}
+.new-feedback {margin:0;border:0;padding:0;background:transparent}
+.new-feedback summary,.demo-link {list-style:none;position:absolute;right:0;top:0}
+.new-feedback summary::-webkit-details-marker {display:none}
+.new-feedback summary::before {content:"＋";margin-right:6px}
+.new-feedback[open] summary::before {content:"−"}
+.new-feedback form {margin:0 0 22px;display:grid;grid-template-columns:1fr 3fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.new-feedback form>*:nth-child(n+3) {grid-column:1/-1}
+.filters {display:flex;align-items:end;flex-wrap:wrap;gap:12px}
+.feedback-board>.filters {display:grid;grid-template-columns:1.55fr 1fr 1fr 1.12fr 2fr auto;margin:24px 0 0;padding:18px 0 24px;border-block:1px solid var(--line)}
+.feedback-board label,.project-dashboard label,.login label {display:grid;gap:7px;min-width:0;font-size:13px;font-weight:600;color:var(--muted)}
+.layout :is(input:not([type=checkbox]),select,textarea),.login input {
+  font:400 14px/1.45 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);
+  width:100%;max-width:100%;min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:6px;background:var(--paper);
+}
+.filters :is(select,input,button) {height:42px}
+.filters>label:first-child select {font-weight:700;border-color:var(--muted)}
+.search {display:flex;gap:6px;min-width:0;align-items:end}
+.search label {flex:1}
+.search button {background:var(--ink);color:var(--paper)}
+.search button:enabled:hover {background:var(--accent);color:var(--paper)}
+.feedback-columns {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0;margin:0}
+.feedback-columns>section {min-width:0;background:none;border:0;padding:24px 28px 24px 0;border-radius:0;overflow-wrap:anywhere}
+.feedback-columns>.feedback-detail {padding:28px 0 28px 32px;border-left:1px solid var(--line)}
+.feedback-columns.no-results {display:block}
+.no-results>.feedback-detail {display:none}
+.no-results>section {padding-right:0}
+.list-heading {display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px}
+.list-heading h2,.feedback-detail h2 {font-size:22px;margin:0}
+.list-heading small {font:600 14px sans-serif;color:var(--accent);letter-spacing:0}
+.list-heading button {border:none;padding:4px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.board-empty {display:grid;justify-items:center;gap:10px;text-align:center;padding:clamp(40px,9vh,112px) 8px;color:var(--muted);font-size:14px;word-break:keep-all}
+.board-empty strong {font-size:18px;color:var(--ink)}
+.board-empty svg {margin-bottom:10px}
+.feedback-list {display:grid;list-style:none;margin:0;padding:0;gap:0}
+.feedback-list li {min-width:0;border-bottom:1px solid var(--line)}
+.feedback-list button {display:grid;text-align:left;width:100%;gap:7px;border:0;border-left:3px solid transparent;padding:16px;white-space:normal;overflow-wrap:anywhere;border-radius:0}
+.feedback-list strong {font-size:16px}
+.feedback-list button[aria-pressed=true],.project-list button[aria-pressed=true],.discussion .comment.member,.notification-panel .unread {background:var(--tint);border-color:var(--accent)}
+.feedback-list span,.feedback-detail dl,.project-list span,.project-detail dt {color:var(--muted);font-size:13px}
+.feedback-list b,.feedback-status {color:var(--accent);font-weight:700}
+.feedback-content {line-height:1.8;white-space:pre-wrap}
+.feedback-detail dd {margin:3px 0 14px}
+.login {margin:14vh auto;padding:28px;max-width:430px}
+.login h1 {margin-bottom:32px}
+@media(max-width:1080px){
+  .feedback-board>.filters {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .feedback-board .search {grid-column:span 3}
+  .topbar {gap:12px}
+}
+@media(max-width:760px){
+  .topbar {padding:14px 4% 0;gap:10px}
+  .topbar nav {order:5;width:100%;margin:0}
+  .topbar nav a {padding:6px 0 10px}
+  .topbar .account:not(.demo) {display:none}
+  .topbar .notification-bell {margin-left:auto}
+  .brand {font-size:18px;gap:5px}
+  .layout main {padding-top:24px}
+  .feedback-board>.filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;margin-top:16px;padding:16px 0}
+  .feedback-board .search {grid-column:1/-1}
+  .feedback-board .filters>button {grid-column:1/-1;height:36px}
+  .feedback-columns {grid-template-columns:minmax(0,1fr)}
+  .feedback-columns>section,.feedback-columns>.feedback-detail {padding:20px 0;border:0}
+  .new-feedback form {grid-template-columns:minmax(0,1fr)}
+  .feedback-board>h1 {padding-right:120px}
+  .new-feedback summary,.demo-link {padding:10px}
+  .feedback-list button {padding:12px}
+}

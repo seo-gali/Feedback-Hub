@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="프로젝트를 고르고 예시 피드백을 검색해 담당자와 처리 상태를 확인하세요.">
+<title>Feedback Hub · 피드백 보드 체험</title>
+<link rel="stylesheet" href="./board.css">
+</head>
+<body>
+<div class="layout">
+<header class="topbar">
+  <span class="brand">Feedback Hub</span>
+  <nav aria-label="체험 메뉴"><a class="selected" aria-current="page" href="./">피드백 목록</a><a href="./overview.html">사용 흐름</a></nav>
+  <span class="account demo">체험용 예시 데이터</span>
+</header>
+<main>
+<section class="feedback-board">
+  <h1>피드백 관리</h1>
+  <a class="demo-link" href="./overview.html#flow">접수 과정 보기</a>
+  <div class="filters">
+    <label>프로젝트<select id="project"></select></label>
+    <label>상태 필터<select id="status"></select></label>
+    <label>유형 필터<select id="kind"></select></label>
+    <label>담당자 필터<select id="member"></select></label>
+    <form class="search"><label>검색<input type="search" placeholder="피드백 검색" maxlength="160"></label><button>검색</button></form>
+    <button type="button" id="reset">초기화</button>
+  </div>
+  <noscript>예시를 살펴보려면 자바스크립트를 켜 주세요.</noscript>
+  <div class="feedback-columns">
+    <section aria-label="피드백 목록">
+      <div class="list-heading"><h2>피드백 <small aria-live="polite"></small></h2></div>
+      <ul class="feedback-list"></ul>
+      <p id="empty" hidden>조건에 맞는 피드백이 없습니다. 필터를 초기화해 보세요.</p>
+    </section>
+    <section class="feedback-detail" aria-label="피드백 상세" tabindex="-1">
+      <h2></h2><p class="feedback-status"></p>
+      <p class="feedback-content"></p>
+      <dl><dt>담당자</dt><dd id="owner"></dd><dt>접수 환경</dt><dd id="source"></dd></dl>
+      <h3>최근 댓글</h3><p id="reply"></p>
+    </section>
+  </div>
+</section>
+</main>
+</div>
+<script>
+const examples = [
+  ['기록 노트','진행 중','버그','서윤','모바일에서 저장 버튼이 가려져요','새 노트를 쓰다가 키보드를 열면 저장 버튼이 화면 아래로 밀립니다.','웹 · 모바일 편집 화면','키보드가 열려도 저장 버튼이 보이도록 수정하고 있습니다.'],
+  ['기록 노트','접수','개선 제안','미배정','검색 결과에서 날짜를 보고 싶어요','제목이 같은 노트를 구별하기 어려워요. 마지막 수정일을 함께 보여 주세요.','웹 · 검색 결과','아직 댓글이 없습니다.'],
+  ['기록 노트','검토 중','AI 품질','지호','요약에서 결정 사항이 빠져요','회의록을 요약할 때 마지막에 확정한 일정이 누락됩니다.','데스크톱 · 회의록 요약','긴 문서와 짧은 문서에서 같은 현상이 있는지 확인 중입니다.'],
+  ['기록 노트','반영됨','버그','서윤','내보낸 파일의 한글이 깨져요','내보낸 CSV 파일을 열면 한글 제목이 깨집니다.','데스크톱 · 파일 내보내기','인코딩을 수정하고 한글 제목이 표시되는 것을 확인했습니다.'],
+  ['파일 정리 도구','접수','버그','미배정','공백이 있는 폴더를 열 수 없어요','작업 폴더 이름에 공백이 들어가면 경로 오류가 발생합니다.','CLI · Windows','아직 댓글이 없습니다.'],
+  ['파일 정리 도구','진행 중','개선 제안','지호','정리 전에 파일 수를 보여 주세요','적용 전에 이동할 파일의 개수를 먼저 확인하고 싶습니다.','CLI · Linux','확인 단계에 대상 파일 수를 추가하고 있습니다.']
+]
+const find = selector => document.querySelector(selector)
+const fields = [...document.querySelectorAll('select')]
+const input = find('input')
+const list = find('.feedback-list')
+const detail = find('.feedback-detail')
+function options(index, rows, label) {
+  const values = [...new Set(rows.map(row => row[index]))]
+  fields[index].replaceChildren(...values.map(value => new Option(value,value)))
+  if (label) fields[index].prepend(new Option(label,'',true,true))
+}
+function selectRow(row, button) {
+  for (const item of list.querySelectorAll('button')) item.setAttribute('aria-pressed',String(item === button))
+  find('.feedback-detail h2').textContent = row[4]
+  find('.feedback-status').textContent = row[2] + ' · ' + row[1]
+  find('.feedback-content').textContent = row[5]
+  find('#owner').textContent = row[3]
+  find('#source').textContent = row[6]
+  find('#reply').textContent = row[7]
+}
+function render() {
+  const query = input.value.trim().toLowerCase()
+  const rows = examples.filter(row => fields.every((field,i) => !field.value || row[i] === field.value)
+    && row.slice(4,6).join(' ').toLowerCase().includes(query))
+  find('small').textContent = rows.length + '건'
+  find('#empty').hidden = rows.length > 0
+  find('.feedback-columns').classList.toggle('no-results', !rows.length)
+  list.replaceChildren()
+  for (const row of rows) {
+    const li = document.createElement('li')
+    const button = document.createElement('button')
+    button.innerHTML = '<strong></strong><span><b></b></span><span></span>'
+    button.firstChild.textContent = row[4]
+    button.querySelector('b').textContent = row[1]
+    button.querySelector('span').append(' · ' + row[2])
+    button.lastChild.textContent = row[3] + ' · ' + row[6].split(' · ')[0]
+    button.onclick = () => {
+      selectRow(row,button)
+      if (matchMedia('(max-width:760px)').matches) detail.focus()
+    }
+    li.append(button)
+    list.append(li)
+    if (row === rows[0]) selectRow(row,button)
+  }
+}
+function reset() {
+  const rows = examples.filter(row => row[0] === fields[0].value)
+  options(1,rows,'전체 상태')
+  options(2,rows,'전체 유형')
+  options(3,rows,'전체 담당자')
+  input.value = ''
+  render()
+}
+options(0,examples)
+fields[0].onchange = reset
+fields.slice(1).forEach(field => field.onchange = render)
+find('#reset').onclick = reset
+find('form').onsubmit = event => { event.preventDefault(); render() }
+input.oninput = render
+reset()
+</script>
+</body>
+</html>

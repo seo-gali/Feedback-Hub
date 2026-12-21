@@ -66,7 +66,7 @@ export function App() {
           }}>로그아웃</button>
       </header>
       <main>
-        <h1>{view === 'projects' ? '프로젝트 관리' : '피드백 관리'}</h1>
+        {view === 'projects' && <h1>프로젝트 관리</h1>}
         {error && <p role="alert">{error}</p>}
         {view === 'projects' ? <ProjectDashboard session={session} onRefresh={async () => setSession(await api<Session>('/auth/me'))}
           onView={(key) => { setNotification(null); openBoard(key); }} /> :
