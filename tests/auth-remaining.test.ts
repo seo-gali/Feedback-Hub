@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { test } from 'node:test';
 import { existsSync } from 'node:fs';
 import type { Request } from 'express';
@@ -103,10 +104,80 @@ test('작업 2 남은 인증·권한 검증', async (t) => {
         await page.locator('input[name=login_name]').waitFor();
         const replay = await context.request.get(`${f.apiOrigin}/api/v1/auth/me`, { headers: { Cookie: oldCookie } });
         assert.equal(replay.status(), 401);
+        if (user === f.admin) {
+          stage = 'keyboard-and-expiry';
+          await page.locator('input[name=login_name]').fill(user.loginName);
+          await page.keyboard.press('Tab');
+          assert.ok(await page.locator('input[name=password]').evaluate(el => el === document.activeElement));
+          await page.keyboard.type(f.password);
+          await page.keyboard.press('Enter');
+          const bell = page.locator('[data-action=notifications]');
+          await bell.focus();
+          await page.keyboard.press('Enter');
+          await page.locator('.notification-panel').waitFor();
+          await page.keyboard.press('Escape');
+          assert.equal(await bell.getAttribute('aria-expanded'), 'false');
+          await page.getByRole('searchbox', { name: '검색' }).focus();
+          await page.keyboard.press('Tab');
+          assert.ok(await page.locator('.search button').evaluate(el => el === document.activeElement));
+          await context.clearCookies();
+          await page.keyboard.press('Enter');
+          await page.locator('input[name=login_name]').waitFor();
+          assert.match(await page.locator('[role=alert]').innerText(), /세션이 만료/);
+        }
         await context.close();
       }
+      stage = 'member-form';
+      const page = await browser.newPage();
+      page.setDefaultTimeout(8000);
+      await page.route(publicOrigin + '/api/v1/**', route => route.continue({ url: route.request().url().replace(publicOrigin, f.apiOrigin) }));
+      await page.goto(f.origin);
+      const enterProject = async (name: string) => {
+        await page.locator('input[name=login_name]').fill(name);
+        await page.locator('input[name=password]').fill(f.password);
+        await page.keyboard.press('Enter');
+        await page.locator('a[href="#projects"]').press('Enter');
+        await page.locator('.project-detail').waitFor();
+      };
+      await enterProject(f.admin.loginName);
+      stage = 'member-open';
+      const summary = page.locator('.project-detail summary').filter({ hasText: '구성원 추가' });
+      await summary.press('Enter');
+      const form = page.locator('.project-detail details form');
+      const choice = form.getByRole('combobox', { name: '계정 선택' });
+      await page.keyboard.press('Tab');
+      assert.ok(await choice.evaluate(el => el === document.activeElement));
+      const submitMember = async (code: number) => {
+        stage = 'member-submit-' + code;
+        const response = page.waitForResponse(r => r.url().endsWith('/members') && r.request().method() === 'POST');
+        await form.getByRole('button', { name: '일반 구성원으로 추가' }).press('Enter');
+        const status = (await response).status();
+        stage += '-received-' + status;
+        assert.equal(status, code);
+        await form.getByRole('status').filter({ hasText: code === 201 ? '추가했습니다' : '확인' }).waitFor();
+      };
+      for (const code of [201, 409]) {
+        await form.getByLabel('로그인 이름').fill(f.outsider.loginName);
+        await submitMember(code);
+      }
+      stage = 'create-member';
+      const login = 'browser-' + randomUUID();
+      await choice.selectOption('new');
+      await form.getByLabel('로그인 이름').fill(login);
+      await form.getByLabel('표시 이름').fill('브라우저 검증');
+      await form.getByLabel('비밀번호').fill(f.password);
+      await submitMember(201);
+      assert.equal(await form.locator('input[type=password]').count(), 0);
+      await page.locator('[data-action=logout]').press('Enter');
+      await page.locator('input[autocomplete=username]').waitFor();
+      stage = 'member-login';
+      await enterProject(login);
+      assert.equal(await summary.count(), 0);
+      assert.equal(await page.getByRole('button', { name: '프로젝트 수정' }).count(), 0);
+      await page.close();
     } catch (error) {
-      throw new Error(`인증 브라우저 검사 실패: stage=${stage}, type=${error instanceof Error ? error.name : 'UnknownError'}`);
+      const line = error instanceof Error && error.stack?.match(/auth-remaining\.test\.ts:\d+/)?.[0];
+      throw new Error(`인증 브라우저 검사 실패: stage=${stage}, type=${error instanceof Error ? error.name : 'UnknownError'}, line=${line}`);
     } finally { await browser?.close(); }
   });
 });

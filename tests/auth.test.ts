@@ -236,9 +236,13 @@ test('실제 PostgreSQL 인증·권한 통합 검사 (생성 데이터는 트랜
   await t.test('반복 실패 로그인 요청 제한', async () => {
     await login();
     const options = { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json' }, body: JSON.stringify({ login_name: `missing-${suffix}`, password: 'invalid' }) };
-    for (let attempt = 0; attempt < 20; attempt++) assert.equal((await request('/auth/login', options)).response.status, 401);
+    for (let attempt = 0; attempt < 20; attempt++) {
+      if (attempt === 10) await login(member.loginName);
+      assert.equal((await request('/auth/login', options)).response.status, 401);
+    }
     const limited = await request('/auth/login', options);
     assert.equal(limited.response.status, 429);
+    assert.equal(limited.response.headers.get('access-control-allow-origin'), origin);
     assert.ok(Number(limited.response.headers.get('retry-after')) > 0);
   });
 });
@@ -256,7 +260,7 @@ test('관리자 환경 설정 없는 CLI는 비대화형 입력으로 계정을 
 test('관리자 환경 설정은 두 값을 함께 요구하고 비밀번호 공백을 보존', () => {
   assert.equal(readBootstrapEnvironment({}), null);
   assert.throws(() => readBootstrapEnvironment({ ADMIN_ID: 'test-admin' }), { code: 'INVALID_INPUT' });
-  assert.throws(() => readBootstrapEnvironment({ ADMIN_PW: 'test-only-password' }), { code: 'INVALID_INPUT' });
+  assert.throws(() => readBootstrapEnvironment({ ADMIN_PW: randomUUID() }), { code: 'INVALID_INPUT' });
   assert.deepEqual(readBootstrapEnvironment({ ADMIN_ID: ' test-admin ', ADMIN_PW: ' test-password ' }), {
     loginName: 'test-admin', displayName: 'test-admin', password: ' test-password '
   });

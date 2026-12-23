@@ -1,7 +1,7 @@
 import { maskSnapshotText, type StaticNode } from '@feedback-hub/contracts';
 
 export function secretRedactor(env: Readonly<Record<string, string | undefined>>) {
-  const values = Object.entries(env).filter(([name]) => ['ADMIN_PW', 'DATABASE_URL', 'MAINTENANCE_DATABASE_URL', 'POSTGRES_PASSWORD'].includes(name) || name.startsWith('FEEDBACK_INTEGRATION_SECRET_'))
+  const values = Object.entries(env).filter(([name]) => ['FEEDBACK_PROXY_SECRET', 'ADMIN_PW', 'DATABASE_URL', 'MAINTENANCE_DATABASE_URL', 'POSTGRES_PASSWORD'].includes(name) || name.startsWith('FEEDBACK_INTEGRATION_SECRET_'))
     .map(([, value]) => value).filter((value): value is string => Boolean(value));
   for (const name of ['DATABASE_URL', 'MAINTENANCE_DATABASE_URL']) {
     if (env[name]) { try { const password = decodeURIComponent(new URL(env[name]).password); if (password) values.push(password); } catch {} }

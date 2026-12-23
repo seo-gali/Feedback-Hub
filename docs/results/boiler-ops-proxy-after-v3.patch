@@ -1,0 +1,24 @@
+--- a/frontend/vite.config.ts
++++ b/frontend/vite.config.ts
+@@ -15,7 +15,20 @@
+   if (!Number.isInteger(hubPort) || hubPort < 1024 || hubPort > 65535 || !/^[a-z0-9][a-z0-9-]{0,119}$/.test(projectKey)) throw new Error('Invalid feedback integration configuration');
++  const proxyKey = loadEnv(mode, '.', 'FEEDBACK_PROXY_SECRET').FEEDBACK_PROXY_SECRET;
++  if (proxyKey && proxyKey.length < 32) throw new Error('Invalid feedback proxy configuration');
+   const proxy: Record<string, ProxyOptions> = { '/api': { target: `http://127.0.0.1:${apiPort}`, ws: true },
+     '^/feedback-api/v1(?:/|$)': { target: `http://127.0.0.1:${hubPort}`, rewrite: (path) => path.replace(/^\/feedback-api\/v1(?=\/|$)/, '/api/v1'),
+-      configure(proxy) { proxy.on('proxyReq', (request) => request.removeHeader('cookie')); } } };
++      configure(proxy) {
++        proxy.on('proxyReq', (request, incoming) => {
++          request.removeHeader('cookie');
++          request.removeHeader('X-Feedback-Client-IP');
++          request.removeHeader('X-Feedback-Proxy-Key');
++          const peer = incoming.socket.remoteAddress;
++          if (proxyKey && peer) {
++            request.setHeader('X-Feedback-Client-IP', peer.replace(/^::ffff:(?=\\d+\\.)/i, ''));
++            request.setHeader('X-Feedback-Proxy-Key', proxyKey);
++          }
++        });
++      } } };
+   return {
+     envPrefix: [],
+     plugins: [react(), feedbackSessionGuard(apiPort), resourceIntegrity()],

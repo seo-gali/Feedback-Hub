@@ -1,14 +1,13 @@
 import { config as loadEnv } from 'dotenv';
 import { fileURLToPath } from 'node:url';
-import pg from 'pg';
 import { readApiConfig } from './config.js';
 import { createApp } from './app.js';
-import { assertRuntimeDatabaseRole } from './db.js';
+import { apiPool, assertRuntimeDatabaseRole } from './db.js';
 
 loadEnv({ path: fileURLToPath(new URL('../../../.env', import.meta.url)) });
 
 const { host, port, allowedOrigins, databaseUrl } = readApiConfig(process.env);
-const pool = new pg.Pool({ connectionString: databaseUrl, application_name: 'feedback-hub-api' });
+const pool = apiPool(databaseUrl);
 try { await assertRuntimeDatabaseRole(pool); }
 catch (error) { await pool.end(); throw error; }
 const app = createApp(pool, { allowedOrigins, secureCookies: process.env.NODE_ENV === 'production' });

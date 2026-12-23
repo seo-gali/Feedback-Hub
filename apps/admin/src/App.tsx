@@ -9,6 +9,7 @@ export function App() {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notification, setNotification] = useState<FeedbackNotification | null>(null);
   const [view, setView] = useState(() => location.hash === '#projects' ? 'projects' : 'feedback');
@@ -26,6 +27,15 @@ export function App() {
     window.addEventListener('hashchange', update);
     return () => window.removeEventListener('hashchange', update);
   }, []);
+  useEffect(() => {
+    if (!session) return;
+    const expire = () => {
+      setSession(null); setBoardProject(''); setNotification(null);
+      setError('세션이 만료되었습니다. 다시 로그인해 주세요.');
+    };
+    window.addEventListener('hub:session-expired', expire);
+    return () => window.removeEventListener('hub:session-expired', expire);
+  }, [session]);
   const openBoard = (key: string) => { setBoardProject(key); setView('feedback'); location.hash = 'feedback'; };
 
   if (loading) return <main><p role="status">로그인 상태 확인 중…</p></main>;
@@ -35,14 +45,15 @@ export function App() {
       const data = new FormData(event.currentTarget);
       setBusy(true); setError('');
       try {
-        setSession(await api<Session>('/auth/login', { method: 'POST', body: JSON.stringify({ login_name: data.get('login_name'), password: data.get('password') }) }));
+        setVisible(false); setSession(await api<Session>('/auth/login', { method: 'POST', body: JSON.stringify({ login_name: data.get('login_name'), password: data.get('password') }) }));
         setNotification(null);
         setBoardProject('');
       } catch (reason) { setError(reason instanceof Error ? reason.message : '로그인 실패'); }
       finally { setBusy(false); }
     }}>
-      <label>로그인 이름<input name="login_name" autoComplete="username" maxLength={120} required /></label>
-      <label>비밀번호<input name="password" type="password" autoComplete="current-password" maxLength={128} required /></label>
+      <label>로그인 이름<input autoFocus name="login_name" autoComplete="username" maxLength={120} required /></label>
+      <label>비밀번호<input name="password" type={visible ? 'text' : 'password'} autoComplete="current-password" maxLength={128} required /></label>
+      <label className="show-password"><input type="checkbox" checked={visible} onChange={event => setVisible(event.target.checked)} />비밀번호 표시</label>
       {error && <p role="alert">{error}</p>}
       <button disabled={busy}>{busy ? '로그인 중…' : '로그인'}</button>
     </form>
@@ -50,6 +61,7 @@ export function App() {
 
   return (
     <div className="layout">
+      <button type="button" className="skip-main" onClick={() => document.querySelector("main")?.focus()}>본문으로 이동</button>
       <header className="topbar">
         <span className="brand">Feedback Hub</span>
         <nav aria-label="관리 메뉴">
@@ -65,7 +77,7 @@ export function App() {
             finally { setBusy(false); }
           }}>로그아웃</button>
       </header>
-      <main>
+      <main tabIndex={-1}>
         {view === 'projects' && <h1>프로젝트 관리</h1>}
         {error && <p role="alert">{error}</p>}
         {view === 'projects' ? <ProjectDashboard session={session} onRefresh={async () => setSession(await api<Session>('/auth/me'))}

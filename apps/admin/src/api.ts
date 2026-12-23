@@ -2,6 +2,10 @@ export interface Project { id: string; project_key: string; name: string; role: 
 export interface Session { user: { id: string; display_name: string }; projects: Project[]; csrf_token: string }
 
 let csrfToken = '';
+function expireSession() {
+  csrfToken = '';
+  window.dispatchEvent(new Event('hub:session-expired'));
+}
 const baseUrl = `${(import.meta.env.VITE_FEEDBACK_API_BASE_URL ?? 'http://127.0.0.1:4000').replace(/\/$/, '')}/api/v1`;
 
 export class ApiError extends Error {
@@ -12,21 +16,24 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (init.body) headers.set('Content-Type', init.body instanceof Blob ? init.body.type : 'application/json');
   if (csrfToken && init.method && init.method !== 'GET') headers.set('X-CSRF-Token', csrfToken);
-  const response = await fetch(`${baseUrl}${path}`, { ...init, headers, credentials: 'include' });
+  const timeout = AbortSignal.timeout(60000);
+  const response = await fetch(`${baseUrl}${path}`, { ...init, headers, credentials: 'include',
+    signal: init.signal ? AbortSignal.any([init.signal, timeout]) : timeout });
+  if (response.status === 401 && path !== '/auth/login') expireSession();
   const body = await response.json();
   if (!response.ok) {
-    if (response.status === 401) csrfToken = '';
     throw new ApiError(response.status, body.error?.message ?? '요청 처리에 실패했습니다.');
   }
-  if (typeof body.data?.csrf_token === 'string') csrfToken = body.data.csrf_token;
+  const csrf = body.data?.csrf_token;
+  if (typeof csrf === 'string') csrfToken = csrf;
   if (path === '/auth/logout') csrfToken = '';
   return body.data as T;
 }
 
 export async function apiFile(path: string, signal?: AbortSignal): Promise<Blob> {
-  const response = await fetch(`${baseUrl}${path}`, { credentials: 'include', signal });
+  const response = await fetch(`${baseUrl}${path}`, { credentials: 'include', signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(60000)]) : AbortSignal.timeout(60000) });
   if (!response.ok) {
-    if (response.status === 401) csrfToken = '';
+    if (response.status === 401 && path !== '/auth/login') expireSession();
     const body = await response.json();
     throw new ApiError(response.status, body.error?.message ?? '자료를 가져오지 못했습니다.');
   }

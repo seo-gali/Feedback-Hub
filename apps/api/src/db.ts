@@ -1,4 +1,11 @@
+import pg from 'pg';
 import type { Pool, PoolClient } from 'pg';
+
+export function apiPool(connectionString: string) {
+  const pool = new pg.Pool({ connectionString, application_name: 'feedback-hub-api', connectionTimeoutMillis: 5000 });
+  pool.on('error', () => console.error('DB_POOL_CONNECTION_LOST'));
+  return pool;
+}
 
 export async function assertRuntimeDatabaseRole(pool: Pick<Pool, 'query'>) {
   const { rows } = await pool.query(`SELECT current_user AS role,rolsuper AS superuser,
@@ -20,15 +27,22 @@ export async function assertRuntimeDatabaseRole(pool: Pick<Pool, 'query'>) {
 
 export async function transaction<T>(pool: Pool, run: (client: PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();
+  let broken = false;
+  const disconnected = () => { broken = true; };
+  client.on?.('error', disconnected);
   try {
     await client.query('BEGIN');
     const result = await run(client);
     await client.query('COMMIT');
     return result;
   } catch (error) {
-    await client.query('ROLLBACK');
+    if (!broken) {
+      try { await client.query('ROLLBACK'); }
+      catch { broken = true; }
+    }
     throw error;
   } finally {
-    client.release();
+    client.off?.('error', disconnected);
+    client.release(broken);
   }
 }

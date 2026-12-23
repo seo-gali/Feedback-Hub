@@ -67,12 +67,13 @@ export function feedbackRouter(pool: Pool, maxProjectBytes: number, env: Readonl
     const submissionId = uuid(body.client_submission_id, '제출 ID');
     const context = contextData(body.context, req, redactor.text);
     const scrub = context.source === 'native' ? redactor.text : (value: string) => value;
+    const values = [project.id, req.actor!.userId, kind, scrub(title), scrub(content), context.path, context.screenId, context.appVersion, context.environment, submissionId, context.source];
     const result = await transaction(pool, async (client) => {
       const inserted = await client.query(
         `INSERT INTO feedback(project_id,requester_id,kind,title,content,page_path,screen_id,app_version,environment,client_submission_id,source)
          VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)
          ON CONFLICT(project_id,requester_id,client_submission_id) WHERE client_submission_id IS NOT NULL DO NOTHING RETURNING id`,
-        [project.id, req.actor!.userId, kind, scrub(title), scrub(content), context.path, context.screenId, context.appVersion, context.environment, submissionId, context.source]
+        values
       );
       let id = inserted.rows[0]?.id;
       if (id) {
@@ -80,7 +81,12 @@ export function feedbackRouter(pool: Pool, maxProjectBytes: number, env: Readonl
         await client.query("INSERT INTO feedback_events(feedback_id,actor_id,event_type,payload) VALUES($1,$2,'created',$3)", [id, req.actor!.userId, { status: 'received' }]);
       }
       else {
-        const existing = await client.query('SELECT id FROM feedback WHERE project_id=$1 AND requester_id=$2 AND client_submission_id=$3', [project.id, req.actor!.userId, submissionId]);
+        const existing = await client.query(`SELECT id FROM feedback
+          WHERE project_id=$1 AND requester_id=$2 AND client_submission_id=$10
+          AND kind=$3 AND title=$4 AND content=$5 AND page_path IS NOT DISTINCT FROM $6
+          AND screen_id IS NOT DISTINCT FROM $7 AND app_version IS NOT DISTINCT FROM $8
+          AND (environment - 'browser') = ($9::jsonb - 'browser') AND source=$11`, values);
+        if (!existing.rows.length) throw new HttpError(409, 'IDEMPOTENCY_CONFLICT', '같은 제출 ID로 다른 내용을 접수할 수 없습니다.');
         id = existing.rows[0].id;
       }
       return { record: await feedbackForActor(client, req.actor!, id), created: Boolean(inserted.rowCount) };

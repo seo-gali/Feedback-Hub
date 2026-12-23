@@ -29,7 +29,7 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
       return res.end(path.endsWith('/react.js') ? reactCode!.code : path.endsWith('/sdk.es.js') ? widgetEsm : widgetIife);
     }
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.end('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>button{font-size:80px!important;background:red!important}</style><div id="host">HTML host</div><div data-feedback-private style="position:fixed;left:8px;top:8px;width:80px;height:20px">test-private-canary</div><input type="password" value="test-input-canary"><p id="capture-target">Target public text someone@example.test</p>');
+    res.end('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>button{font-size:80px!important;background:red!important}</style><div id="host">HTML host</div><div data-feedback-private style="position:fixed;left:8px;top:8px;width:80px;height:20px">test-private-canary</div><input type="password" value="test-input-canary"><div contenteditable="true">editor-canary</div><button type="button" style="font-size:14px!important">snapshot-button</button><a href="/link-canary">snapshot-link</a><p id="capture-target">Target public text someone@example.test</p>');
   });
   hostServer.listen(0, '127.0.0.1');
   t.after(() => new Promise<void>((resolve, reject) => hostServer.close((error) => error ? reject(error) : resolve())));
@@ -181,10 +181,24 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
         await root.locator('[data-action=capture]').click();
         await root.locator('[data-canvas] canvas').waitFor();
         const dom = await root.locator('[data-dom]').textContent();
+        assert.ok(dom?.includes('snapshot-button') && dom.includes('snapshot-link'));
+        assert.ok(!dom?.includes('editor-canary') && !dom?.includes('link-canary'));
         assert.ok(dom && !dom.includes('test-private-canary') && !dom.includes('test-input-canary') && !dom.includes('someone@example.test'));
         const masked = await root.locator('[data-canvas] canvas').evaluate((canvas) => [...(canvas as HTMLCanvasElement).getContext('2d')!.getImageData(10, 10, 1, 1).data]);
         assert.deepEqual(masked, [0, 0, 0, 255]);
+        const numeric = root.locator('[data-canvas] details');
+        await numeric.locator('summary').press('Enter');
+        await numeric.getByRole('spinbutton').nth(0).fill('20');
+        await numeric.getByRole('spinbutton').nth(1).fill('20');
+        await numeric.getByRole('button').press('Enter');
+        assert.match(await numeric.getByRole('status').innerText(), /가렸습니다/);
         const canvas = root.locator('[data-canvas] canvas');
+        const covered = await canvas.evaluate(element => {
+          const c = element as HTMLCanvasElement;
+          return [...c.getContext('2d')!.getImageData(Math.floor(c.width / 4), Math.floor(c.height / 4), 1, 1).data];
+        });
+        assert.deepEqual(covered, [0, 0, 0, 255]);
+        await numeric.locator('summary').press('Enter');
         await canvas.scrollIntoViewIfNeeded();
         const box = await canvas.boundingBox(); assert.ok(box);
         await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
@@ -207,7 +221,7 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
         await root.locator('[data-action=send]').click();
         await root.locator('[role=alert]').waitFor();
         assert.equal(createdFeedback, 1);
-        assert.ok((await root.locator('[role=status]').innerText()).includes('미완료'));
+        assert.ok((await root.locator('p[role=status]').innerText()).includes('미완료'));
         assert.equal(await root.locator('[data-action=back]').isDisabled(), true);
         const stored = await f.client.query('SELECT id FROM feedback WHERE title=$1', [title]);
         assert.equal(stored.rowCount, 1); const feedbackId = stored.rows[0].id;

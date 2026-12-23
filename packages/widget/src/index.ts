@@ -1,5 +1,5 @@
 import { FEEDBACK_KINDS, FEEDBACK_STATUS_LABELS, feedbackEventLabel, type FeedbackCreateRequest, type FeedbackListResponse, type FeedbackRecord, type FeedbackDiscussion, type NotificationList } from '@feedback-hub/contracts';
-import { canvasPng, prepareImage, prepareScreen, type CapturedEvidence, type CaptureTarget } from './capture';
+import { maskControls, canvasPng, prepareImage, prepareScreen, type CapturedEvidence, type CaptureTarget } from './capture';
 
 export interface FeedbackWidgetOptions {
   apiBaseUrl: string;
@@ -28,15 +28,16 @@ export function initFeedbackWidget(options: FeedbackWidgetOptions): FeedbackWidg
   }
   const baseUrl = endpoint.href.replace(/\/$/, '');
   const projectKey = options.projectKey;
-  const getToken = options.getToken;
+  const { getToken } = options;
   activeWidget?.destroy();
 
   const host = document.createElement('feedback-hub-root');
   const shadow = host.attachShadow({ mode: 'open' });
   const style = document.createElement('style');
   style.textContent = `
-    :host{font:14px Arial,'Malgun Gothic',sans-serif;color:#26364b;line-height:1.5}
+    :host{font:14px 'Pretendard Variable',Pretendard,sans-serif;color:#26364b;line-height:1.5}
     *{box-sizing:border-box} [hidden]{display:none!important} button,input,textarea,select{font:inherit}
+    :focus-visible{outline:3px solid #1253a8;outline-offset:3px}summary{cursor:pointer}
     button{cursor:pointer;border:1px solid #b7c4d8;border-radius:7px;background:white;color:#26364b;padding:9px 12px}
     button:disabled{opacity:.6;cursor:wait} input,textarea,select{width:100%;min-width:0;padding:9px;border:1px solid #b7c4d8;border-radius:6px;background:white;color:#26364b}
     label{display:grid;gap:5px}form{display:grid;gap:12px}h2{font-size:19px;margin:0}h3{font-size:16px}
@@ -65,7 +66,7 @@ export function initFeedbackWidget(options: FeedbackWidgetOptions): FeedbackWidg
       <label>제목<input name="title" maxlength="160" required></label>
       <label>내용<textarea name="content" rows="4" maxlength="10000" required></textarea></label>
       <p>문제 위치: <span data-location></span></p>
-      <fieldset class="capture"><legend>화면 자료 (선택)</legend><p>입력값·비공개 영역은 제외됩니다. 미리보기에서 민감정보를 검토하고 드래그로 가리세요.</p>
+      <fieldset class="capture"><legend>화면 자료 (선택)</legend><p>입력값과 비공개 영역은 수집하지 않습니다. 이미지는 드래그하거나 숫자를 입력해 가리세요. DOM 자료도 확인하세요.</p>
         <div class="actions"><button type="button" data-action="pick">문제 요소 선택</button><button type="button" data-action="capture">현재 화면 준비</button><button type="button" data-action="clear-capture">자료 제외</button></div>
         <label>이미지 직접 첨부<input type="file" name="image" accept="image/png,image/jpeg,image/webp"></label>
         <p data-capture-note></p><div data-canvas></div>
@@ -128,7 +129,7 @@ export function initFeedbackWidget(options: FeedbackWidgetOptions): FeedbackWidg
   const action = (name: string) => find<HTMLButtonElement>(`[data-action=${name}]`);
   const showError = (message: string) => { alert.textContent = message; alert.hidden = false; };
   const showLocation = () => { find('[data-location]').textContent = `${location.pathname}${context.screenId ? ` · ${context.screenId}` : ''}`; };
-  const write = () => { form.hidden = false; preview.hidden = true; mine.hidden = true; find<HTMLElement>('.widget-notifications').hidden = true; showLocation(); if (capture) { capture.canvas.style.pointerEvents = 'auto'; find('[data-canvas]').replaceChildren(capture.canvas); } };
+  const write = () => { form.hidden = false; preview.hidden = true; mine.hidden = true; find<HTMLElement>('.widget-notifications').hidden = true; showLocation(); if (capture) { capture.canvas.style.pointerEvents = 'auto'; find('[data-canvas]').prepend(capture.canvas); } };
   const close = () => { panel.hidden = true; button.setAttribute('aria-expanded', 'false'); button.focus(); };
   const clearCapture = () => {
     capture = null; target = undefined; evidence = null; uploadedImageId = null;
@@ -139,7 +140,10 @@ export function initFeedbackWidget(options: FeedbackWidgetOptions): FeedbackWidg
   const setCapture = (value: CapturedEvidence) => {
     capture = value; evidence = null; uploadedImageId = null;
     find('[data-capture-note]').textContent = value.note;
-    find('[data-canvas]').replaceChildren(value.canvas);
+    find('[data-canvas]').replaceChildren(value.canvas, maskControls(value.canvas, () => {
+      find<HTMLInputElement>('input[name=reviewed]').checked = false;
+      evidence = null; uploadedImageId = null;
+    }));
     find('[data-dom]').textContent = value.dom ? JSON.stringify(value.dom, null, 2) : 'DOM 자료 없음';
     find<HTMLInputElement>('input[name=reviewed]').checked = false;
     let start: { x: number; y: number } | null = null;
@@ -178,7 +182,7 @@ export function initFeedbackWidget(options: FeedbackWidgetOptions): FeedbackWidg
     if (typeof token !== 'string' || token.length > 8192 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)) throw new WidgetError('피드백 인증을 받을 수 없습니다. 다시 로그인하세요.');
     const response = await fetch(`${baseUrl}${path}`, { method,
       headers: { Authorization: `Bearer ${token}`, ...(body === undefined ? {} : body instanceof Blob ? { 'Content-Type': body.type, 'X-Feedback-Reviewed': 'true' } : { 'Content-Type': 'application/json' }) },
-      body: body === undefined ? undefined : body instanceof Blob ? body : JSON.stringify(body), credentials: 'omit', referrerPolicy: 'no-referrer', signal: abort.signal });
+      body: body === undefined ? undefined : body instanceof Blob ? body : JSON.stringify(body), credentials: 'omit', referrerPolicy: 'no-referrer', signal: AbortSignal.any([abort.signal, AbortSignal.timeout(60000)]) });
     if (!response.ok) {
       let code = ''; try { code = (await response.json()).error?.code ?? ''; } catch {}
       throw new WidgetError(response.status === 401 ? '로그인이 만료됐습니다. 호스트에서 다시 로그인하세요.' : response.status === 403 ? '이 프로젝트의 피드백 접근 권한이 없습니다.'
@@ -345,7 +349,7 @@ export function initFeedbackWidget(options: FeedbackWidgetOptions): FeedbackWidg
       event.preventDefault(); event.stopPropagation(); const element = event.target instanceof Element ? event.target : null;
       if (!element || element.closest('feedback-hub-root')) return;
       stop();
-      if (element.closest('[data-feedback-private],input,textarea,select,iframe')) return showError('민감 영역은 문제 요소로 선택할 수 없습니다.');
+      if (element.closest('[data-feedback-private],[contenteditable],input,textarea,select,iframe')) return showError('민감 영역은 문제 요소로 선택할 수 없습니다.');
       const rect = element.getBoundingClientRect(), siblings = element.parentElement ? [...element.parentElement.children].filter((item) => item.tagName === element.tagName) : [element];
       target = { selector_hint: `${element.tagName.toLowerCase()}:nth-of-type(${siblings.indexOf(element) + 1})`, rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height } };
       find('[data-capture-note]').textContent = '선택한 영역이 준비됐습니다. 현재 화면 준비를 눌러 미리보기를 확인하세요.'; status.textContent = '';

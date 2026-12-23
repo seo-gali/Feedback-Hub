@@ -23,8 +23,9 @@ test('작업 3 피드백 API·Admin 검증', async (t) => {
   let record: any;
 
   await t.test('서버 소유 필드·컨텍스트 정제·동일 제출 중복 방지', async () => {
+    const canary = randomUUID();
     const data = payload({ requester_id: f.outsider.id, status: 'done', assignee_id: f.admin.id, version: 99,
-      context: { path: '/screen?private=value#fragment', environment: { password: 'test-only-canary' }, unknown: 'test-only-canary' } });
+      context: { path: '/screen?private=value#fragment', environment: { password: canary }, unknown: canary } });
     const result = await send('/feedback', 'POST', data);
     assert.equal(result.response.status, 201);
     record = result.body.data;
@@ -32,9 +33,14 @@ test('작업 3 피드백 API·Admin 검증', async (t) => {
     assert.notEqual(record.requester_id, f.outsider.id);
     assert.equal(record.content, data.content); assert.equal(record.context.path, '/screen');
     assert.ok(!JSON.stringify(record).includes('private=value'));
-    assert.ok(!JSON.stringify(record).includes('test-only-canary'));
+    assert.ok(!JSON.stringify(record).includes(canary));
     const again = await send('/feedback', 'POST', data);
     assert.equal(again.response.status, 200); assert.equal(again.body.data.id, record.id);
+    for (const change of [{ title: 'different' }, { content: 'changed' }, { kind: 'other' }, { context: { path: '/new' } }]) {
+      const conflict = await send('/feedback', 'POST', { ...data, ...change });
+      assert.equal(conflict.response.status, 409);
+      assert.equal(conflict.body.error.code, 'IDEMPOTENCY_CONFLICT');
+    }
     const events = await f.client.query("SELECT count(*)::int AS total FROM feedback_events WHERE feedback_id=$1 AND event_type='created'", [record.id]);
     assert.equal(events.rows[0].total, 1);
   });

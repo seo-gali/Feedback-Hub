@@ -1,0 +1,11 @@
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("./PretendardVariable.woff2") format("woff2");
+}
+:root { --hub-font: "Pretendard Variable", Pretendard, sans-serif; }
+body, button, input, select, textarea, option, pre, code, kbd, samp, input::file-selector-button {
+  font-family: var(--hub-font);
+}

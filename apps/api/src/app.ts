@@ -1,4 +1,6 @@
-import { randomBytes } from 'node:crypto';
+import { loginLimit } from './login-limit.js';
+import { isIP } from 'node:net';
+import { randomUUID, randomBytes, timingSafeEqual } from 'node:crypto';
 import express from 'express';
 import type { ErrorRequestHandler } from 'express';
 import cors from 'cors';
@@ -23,14 +25,28 @@ export function createApp(pool: Pool, options: { allowedOrigins: string[]; secur
   app.disable('x-powered-by');
   const cookie = { httpOnly: true, sameSite: 'lax' as const, secure: options.secureCookies, path: '/api/v1' };
   const dummyHash = hash(randomBytes(32), { type: argon2id });
-  const attempts = new Map<string, { count: number; expires: number }>();
+  const reserveLogin = loginLimit();
+  const proxy = env.FEEDBACK_PROXY_SECRET;
+  if (proxy && proxy.length < 32) throw new Error('FEEDBACK_PROXY_SECRET 설정을 확인해 주세요.');
+  const clientAddress = (req: express.Request) => {
+    const peer = req.socket.remoteAddress ?? 'local';
+    const ip = req.get('X-Feedback-Client-IP'), key = req.get('X-Feedback-Proxy-Key');
+    if (!proxy || !ip || !key || !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(peer)
+      || !timingSafeEqual(Buffer.from(digest(key)), Buffer.from(digest(proxy)))) return peer;
+    if (isIP(ip) === 4) return ip;
+    if (isIP(ip) === 6 && !ip.includes('%')) return new URL('http://[' + ip + ']').hostname;
+    return peer;
+  };
 
-  app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
-  app.use('/api', requestRateLimit(limits.ipRequests, limits.ipWindowMs, req => [req.socket.remoteAddress ?? 'local']));
-  app.use(cors({ credentials: true, origin(origin, callback) {
+  app.use('/api', (_req, res, next) => { res.set('X-Request-ID', randomUUID()); res.set('Cache-Control', 'no-store'); next(); });
+  app.use(cors({ credentials: true, preflightContinue: true, exposedHeaders: ['Retry-After', 'X-Request-ID', 'X-Content-SHA256'], origin(origin, callback) {
     if (!origin || options.allowedOrigins.includes(origin)) return callback(null, true);
-    callback(new HttpError(403, 'INVALID_ORIGIN', '허용되지 않은 요청 출처입니다.'));
+    callback(null, false);
   } }));
+  app.use('/api', requestRateLimit(limits.ipRequests, limits.ipWindowMs, req => [clientAddress(req)]));
+  app.use('/api', (req, res, next) => { const origin = req.get('Origin');
+    if (origin && !options.allowedOrigins.includes(origin)) return next(new HttpError(403, 'INVALID_ORIGIN', '허용되지 않은 요청 출처입니다.'));
+    if (req.method === 'OPTIONS') res.sendStatus(204); else next(); });
   const parseJson = express.json({ limit: '1mb' });
   app.use((req, res, next) => req.method === 'POST' && /^\/api\/v1\/feedback\/[^/]+\/(?:assets|snapshots)$/.test(req.path) ? next() : parseJson(req, res, next));
   app.get('/api/health', async (_req, res) => {
@@ -45,25 +61,21 @@ export function createApp(pool: Pool, options: { allowedOrigins: string[]; secur
     if (typeof password !== 'string' || !password || password.length > 128) {
       throw new HttpError(400, 'INVALID_INPUT', '비밀번호 입력을 확인해 주세요.');
     }
-    const key = req.socket.remoteAddress ?? 'local';
-    const now = Date.now();
-    let entry = attempts.get(key);
-    if (!entry || entry.expires <= now) entry = { count: 0, expires: now + 15 * 60_000 };
-    if (entry.count >= 20) {
-      res.set('Retry-After', String(Math.ceil((entry.expires - now) / 1000)));
-      throw new HttpError(429, 'RATE_LIMITED', '로그인 시도가 많습니다. 잠시 후 다시 시도해 주세요.');
+    const finish = reserveLogin(clientAddress(req), loginName, res);
+    let user;
+    try {
+      const { rows } = await pool.query(
+        `SELECT u.id,u.display_name,c.password_hash,c.disabled_at FROM local_credentials c
+         JOIN users u ON u.id=c.user_id WHERE c.login_name=$1`, [loginName]
+      );
+      user = rows[0];
+      const valid = await verify(user?.password_hash ?? await dummyHash, password);
+      if (!user || !valid || user.disabled_at) throw new HttpError(401, 'INVALID_CREDENTIALS', '로그인 정보가 올바르지 않습니다.');
+    } catch (error) {
+      finish(error instanceof HttpError && error.status === 401 ? 'failure' : 'error');
+      throw error;
     }
-    entry.count++;
-    if (attempts.size >= 1024 && !attempts.has(key)) attempts.delete(attempts.keys().next().value!);
-    attempts.set(key, entry);
-    const { rows } = await pool.query(
-      `SELECT u.id,u.display_name,c.password_hash,c.disabled_at FROM local_credentials c
-       JOIN users u ON u.id=c.user_id WHERE c.login_name=$1`, [loginName]
-    );
-    const user = rows[0];
-    const valid = await verify(user?.password_hash ?? await dummyHash, password);
-    if (!user || !valid || user.disabled_at) throw new HttpError(401, 'INVALID_CREDENTIALS', '로그인 정보가 올바르지 않습니다.');
-    attempts.delete(key);
+    finish('success');
     const token = randomBytes(32).toString('base64url');
     await pool.query(
       `INSERT INTO admin_sessions(user_id,token_hash,expires_at) VALUES($1,$2,now()+interval '8 hours')`, [user.id, digest(token)]
@@ -102,13 +114,16 @@ export function createApp(pool: Pool, options: { allowedOrigins: string[]; secur
   app.use('/api/v1/feedback', workflowRouter(pool, limits.projectStorageBytes));
   app.use('/api/v1/feedback', handoffRouter(pool, env));
   app.use('/api/v1/notifications', notificationsRouter(pool));
-  app.use('/api/v1', () => { throw new HttpError(501, 'NOT_IMPLEMENTED', '이 기능은 아직 구현되지 않았습니다.'); });
   app.use((_req, _res, next) => next(new HttpError(404, 'NOT_FOUND', '요청한 경로를 찾을 수 없습니다.')));
   const errors: ErrorRequestHandler = (error, _req, res, _next) => {
     if (error instanceof HttpError) return void res.status(error.status).json({ error: { code: error.code, message: error.message } });
     if (error?.type === 'entity.too.large') return void res.status(413).json({ error: { code: 'TOO_LARGE', message: '요청이 너무 큽니다.' } });
     if (error?.type === 'entity.parse.failed') return void res.status(400).json({ error: { code: 'INVALID_JSON', message: 'JSON 형식을 확인해 주세요.' } });
-    console.error('API request failed:', error?.name ?? 'UnknownError', error?.code ?? '');
+    if (error?.type === 'charset.unsupported' || error?.type === 'encoding.unsupported') return void res.status(415).json({ error: { code: 'UNSUPPORTED_ENCODING', message: 'UTF-8 형식으로 보내 주세요.' } });
+    console.error('API_REQUEST_FAILED', res.get('X-Request-ID'));
+    if (['57P01','57P02','57P03','08006','ECONNRESET','ECONNREFUSED','ETIMEDOUT'].includes(error?.code) || /connection terminated|connection timeout/i.test(error?.message ?? '')) {
+      return void res.status(503).json({ error: { code: 'DB_UNAVAILABLE', message: 'DB 연결을 확인하고 다시 시도해 주세요.' } });
+    }
     res.status(500).json({ error: { code: 'INTERNAL_ERROR', message: '요청 처리에 실패했습니다.' } });
   };
   app.use(errors);

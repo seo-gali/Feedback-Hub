@@ -1,3 +1,6 @@
 docs/results/*.json -text
 docs/results/*.patch -text
 tests/fixtures/*.png binary
+docs/fonts/*.woff2 binary
+docs/fonts/Pretendard-LICENSE.txt -text
+pnpm-lock.yaml text eol=lf

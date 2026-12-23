@@ -2,6 +2,8 @@
 
 Node.js 26.15.1 이상(26.x), pnpm, PostgreSQL 18을 사용합니다. 의존성 설치와 [DB 권한 설정](security/database-runtime-role.md)을 마친 뒤 [환경 변수 예시](../.env.example)를 참고해 루트의 `.env`에 실행 계정과 관리 계정을 구분해 설정하세요.
 
+새 작업 공간에서는 pnpm 12.26.0으로 루트에서 `pnpm install --frozen-lockfile --ignore-scripts`를 실행한다. 내부 계약 패키지를 먼저 `pnpm --filter @feedback-hub/contracts build`로 빌드한다. 새 DB에는 관리 계정으로 `pnpm db:migrate`를 실행하고 006까지 적용되었는지 확인한다. 실행 역할 생성이 나중이면 [권한 설정](security/database-runtime-role.md)의 함수 권한도 적용한다.
+
 첫 번째 터미널에서 DB 연결을 확인하고 API를 시작합니다.
 
 ```powershell

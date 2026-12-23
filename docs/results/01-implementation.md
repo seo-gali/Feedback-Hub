@@ -638,3 +638,43 @@ AGENTS.md, scripts/workflow-local.mjs, CHATGPT_HANDOFF.md, 28-workflow-shortcuts
 - README.md의 상세 검사 목록을 문서 링크로 정리하고 docs/feedback-flow.svg에 접수·처리 예시를 추가했다. 로컬 링크 13개와 SVG XML 파싱, pnpm context, pnpm --filter @feedback-hub/api db:check 종료 0.
 - pnpm --parallel 옵션 위치 오류 2. run 뒤로 옮겨 두 앱 선택 확인. 도움말 실행은 감시 프로세스 종료로 1. 병렬 개발 서버 실행 2회 종료 1. 두 번째 실행에서 Vite 의존성 최적화 중 파일 읽기 실패 확인. 근본 원인 미확정.
 - README의 API dev와 Admin preview를 별도 실행했다. 기존 빌드로 /api/health와 관리 화면 루트 HTTP 200, 두 포트 종료 확인, 검사 종료 0. 신규 설치·재빌드·브라우저 회귀는 이번 문서 변경에서 재실행하지 않았다.
+
+## 2026-12-20 · 후속 작업 인수인계
+
+- [CHATGPT_HANDOFF.md](../../CHATGPT_HANDOFF.md)에 Admin 개발 서버 오류 분리, 실제 Codex·Rust 재검증, BoilerOps 원본 적용 전 확인 사항과 완료 기준을 정리했다. 변경 파일은 인수인계 문서와 이 기록이다.
+- `pnpm context --start`는 샌드박스 접근 거부로 종료 1, 사용자 환경 재실행은 종료 0이었다. 시작 시 변경 0건, main 기준 커밋 40a52b5. `pnpm preflight` 종료 0, 무결성 2/2 및 Node 26.15.1·Docker·Chrome·PostgreSQL 18·Git 확인.
+- Admin 개발 서버 오류 재현·수정, 실제 Codex·Rust 별도 E2E, BoilerOps 원본 적용, 운영 배포·롤백은 이번 문서 작업에서 미실행이다.
+- `pnpm verify:changed` 문서 링크·표기·구조 3/3, `pnpm report --verify`, `pnpm clean:temp` 모두 종료 0. 정리 가능 0건.
+- `pnpm verify:full` 종료 0. 주석 검사·빌드·타입·Widget·E2E 포함 34단계 통과, 실패·미실행 0건. 별도 DB 권한 검사와 임시 권한 회수 성공. 로컬 증거는 `.local/workflow/verify-2026-12-19T18-30-20.984Z-da4d315e-3915-49c4-9b40-680ff6778259.json` 및 `.local/workflow/report-4e5d2a59-2408-49bb-8c73-ac48a583c479.md`에 보존했다.
+- `.local/workflow/session-5ac4e507-f21f-4ea2-ab2d-feff5ae6b0aa.json`에서 verified·permissions·revoked 모두 true 확인. `pnpm clean:session` 목록 조회와 `pnpm clean:session 5ac4e507-f21f-4ea2-ab2d-feff5ae6b0aa` 각각 종료 0. 이번 실행의 임시 폴더만 정리했다.
+
+2026-12-21 · [관리 화면과 Pages 체험 보드 검사](32-board-pages.md) · 전체 회귀 34/34, DB 권한 회수 및 이번 세션 정리 종료 0.
+- git diff --cached --check, pnpm git:check, pnpm git:publish 종료 0. 원격 main 93fb236da2d504c6da0c278b2e5ff8fd9cea0d61 대조 완료. 로컬 API·Admin HTTP 200. 공개 Pages 루트 200, index.html·board.css·overview.html SHA-256 일치. 공개 Chrome 체험 보드 4개 너비와 필터·상세·빈 결과·사용 흐름 이동 검사 종료 0.
+
+## 2026-12-21 · 상태별 보드와 목록 전환
+
+- README.md와 docs/board-preview.png에 예시 보드와 처리 사례를 추가했다. apps/admin/src/FeedbackBoard.tsx, docs/board.css, docs/index.html, docs/overview.html에 프로젝트 탐색과 보기 전환, 상태별 열, 상세 닫기, 반응형 화면을 적용했다. 보드 열은 현재 페이지 기준이며 기존 상태 변경 양식을 유지한다.
+- pnpm context --start, pnpm preflight, pnpm --filter @feedback-hub/admin build, 변경 대상 git diff --check 종료 0. 빌드 JS 529.23 kB 크기 경고. README 로컬 링크 10개 확인.
+- Chrome Playwright로 예시 보드 8건·4열, 목록 전환, 프로젝트 선택, 검색·상세·닫기와 소개 화면 확인. 최초 검사에서 실제 관리 화면 프로젝트 링크 중복으로 종료 1. 중복을 제거한 뒤 로그인·보기 전환·작성 양식·필터 초기화·프로젝트·로그아웃 검사 종료 0. 320·390·768·1280px 문서 가로 넘침 없음.
+- pnpm verify:full 종료 0, 34/34 통과, DB 권한 검사·회수 완료. pnpm clean:session 4bd96af4-bdba-44dc-8102-1beaf21fcbeb 종료 0. .local/workflow/report-0f8fe457-9043-4a70-967a-2589865434bf.md 보존. API와 Admin 재확인 HTTP 200. 기존 로컬 Vite 설정 변경이 있는 환경에서 검사했다.
+
+## 2026-12-21 · 검색 도구와 프리텐다드
+
+- apps/admin/src/FeedbackBoard.tsx, docs/board.css, docs/index.html, docs/overview.html과 docs/board-preview.png를 갱신했다. 검색 버튼을 입력칸에 통합하고 결과 수를 제목으로 옮겼다. 빈 보드에는 상태 열과 첫 작성 버튼을 표시한다.
+- docs/fonts, .gitattributes, packages/widget/src/index.ts와 capture.ts에 [글꼴과 라이선스](33-pretendard.md)를 반영했다. 외부 호스트별 위젯 폰트 렌더링은 미검증이다.
+- pnpm --filter @feedback-hub/admin build 종료 0. JS 530.54 kB 경고, 글꼴 약 2.06 MB. 저장 파일과 빌드 폰트 SHA-256 일치. Chrome Playwright 및 CDP 검사 종료 0. 체험·소개·관리·작성·프로젝트 화면에서 Pretendard 로드와 제목 렌더링 확인. 320, 390, 768, 821, 1024, 1280px에서 가로 넘침 및 필터 40px 높이 검사, 821px 이상 필터 상단 정렬 확인.
+- pnpm verify:full 종료 0, 34/34 통과. DB 권한 검사 및 회수 성공. pnpm clean:session 88ce4841-4f69-420a-ad48-1ea5eefd0062 종료 0. .local/workflow/report-6741422b-f503-4fda-8ac7-99cf8439523c.md 보존. 재시작한 Admin과 API HTTP 200.
+
+## 2026-12-23 연결 복구와 인증 및 구성원 관리
+
+- [변경 파일, 실패와 재실행, 브라우저 검사, 잔여 항목](36-reliability.md)
+- pnpm verify:full 최종 종료 0. 34단계 통과, DB 권한 검사와 임시 권한 회수 확인. 이후 오류 관찰 방식만 변경한 recovery.e2e.test.ts 2건과 테스트 타입 검사 종료 0.
+- 개발 DB의 pnpm --filter @feedback-hub/api db:migrate 종료 0. 006만 적용했고 구성원과 자격 증명 직접 INSERT 차단을 확인했다.
+- 실제 호스트 프록시 설정과 스크린리더 음성 검증은 남아 있다. 운영 배포 및 Git 푸시는 하지 않았다.
+
+## 2026-12-23 구성원 화면, 프록시와 접근성 후속 검증
+
+- [검증 범위와 재현 방법](36-reliability.md). 구성원 추가가 두 번 렌더링되는 문제를 수정했다. 격리 Chrome에서 계정 연결과 신규 가입 후 권한을 확인했다. Vite 후보의 IP 분리 검사는 통과했다. 원본 호스트 적용과 실제 스크린리더 낭독은 확인하지 않았다.
+- 첫 전체 실행은 세션 연결 중단으로 종료 코드를 확인하지 못했다. 격리 DB 유휴 상태와 잠금 확인 후 기존 회수 절차로 임시 권한 제거를 검증했다. pnpm verify:full 재실행 종료 0, 34/34 통과. report-9fdfe10c-5fe9-4e1f-9ef3-3e4b67e7b19f.md 보존.
+- pnpm git:check 첫 검사 종료 1. 빈 설정 옆 변수명, 코드 참조와 예시 문자열이 패턴에 걸렸다. 설정 순서와 변수 참조를 정리하고 테스트 입력을 무작위로 생성했다. 검사 규칙은 유지했다. 원본 글꼴 라이선스 22행 공백은 해시 보존을 위해 유지했다.
+- 최종 pnpm verify:full 종료 0, 34단계 통과, 실패와 미실행 0, DB 권한 검사와 회수 확인. .local/workflow/report-69dc0792-cd33-4be9-929a-1be2a250dcac.md 보존. 완료한 두 세션 모두 pnpm clean:session으로 정리했다.

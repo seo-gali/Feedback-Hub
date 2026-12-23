@@ -8,14 +8,15 @@ export interface StaticNode {
 }
 
 export const SNAPSHOT_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'";
-const tags = new Set('html head body main header footer nav section article div span p br h1 h2 h3 h4 h5 h6 ul ol li table thead tbody tfoot tr td th pre code b strong i em small hr label'.split(' '));
+const tags = new Set('html head body main header footer nav section article div span p br h1 h2 h3 h4 h5 h6 ul ol li table thead tbody tfoot tr td th pre code b strong i em small hr label button a'.split(' '));
 const dimensions = new Set('width height min-width min-height max-width max-height margin margin-top margin-bottom margin-left margin-right padding padding-top padding-bottom padding-left padding-right font-size border-width border-radius line-height'.split(' '));
 
 export function maskSnapshotText(value: string) {
   return value.replace(/\b[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b/g, '[토큰 제외]')
     .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[이메일 제외]')
     .replace(/\b(?:sk-|ghp_|github_pat_)[A-Za-z0-9_-]{12,}\b/g, '[인증 정보 제외]')
-    .replace(/\b(?:01[016789][- ]?\d{3,4}[- ]?\d{4}|\d{6}[- ]?[1-4]\d{6})\b/g, '[개인정보 제외]');
+    .replace(/(?<!\d)(?:\d[ .-]?){12,18}\d(?!\d)/g, '[개인정보 제외]')
+    .replace(/(?<!\d)(?:(?:0|\+82[ .-]?(?:\(0\)[ .-]?)?)1[016789][ .-]?\d{3,4}[ .-]?\d{4}|\d{6}[ .-]?[1-8]\d{6})(?!\d)/g, '[개인정보 제외]');
 }
 
 function safeStyle(value: unknown) {
@@ -51,7 +52,7 @@ export function sanitizeSnapshot(value: unknown): StaticNode {
       if (typeof node.tagName !== 'string') throw new Error('Invalid snapshot tag');
       tagName = node.tagName.toLowerCase();
       const source = node.attributes && typeof node.attributes === 'object' ? node.attributes as Record<string, unknown> : {};
-      if (Object.hasOwn(source, 'data-feedback-private') || Object.hasOwn(source, 'hidden') || !tags.has(tagName)) return null;
+      if (Object.keys(source).some(name => ['hidden', 'contenteditable', 'data-feedback-private'].includes(name.toLowerCase())) || !tags.has(tagName)) return null;
       const style = safeStyle(source.style);
       if (style.split(';').includes('display:none')) return null;
       if (style) attributes.style = style;
@@ -74,7 +75,7 @@ export function snapshotBody(node: StaticNode): string {
   if (node.type === 0 || ['html', 'body'].includes(node.tagName ?? '')) return children;
   if (node.tagName === 'head') return '';
   const style = node.attributes?.style ? ` style="${escapeHtml(node.attributes.style)}"` : '';
-  return `<${node.tagName}${style}>${children}</${node.tagName}>`;
+  return `<${node.tagName}${node.tagName === 'button' ? ' disabled' : ''}${style}>${children}</${node.tagName}>`;
 }
 
 export function snapshotHtml(value: StaticNode) {

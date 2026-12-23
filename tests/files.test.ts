@@ -84,6 +84,9 @@ test('작업 5 실제 이미지·DOM·비공개 저장 API', async (t) => {
     const outsider = await f.login(f.outsider);
     assert.equal((await fetchApi(`/feedback/${id}/assets/${imageId}`, { headers: { Cookie: outsider.cookie } })).status, 404);
     const dom = { type: 0, childNodes: [{ type: 2, tagName: 'div', attributes: { 'data-feedback-private': '' }, childNodes: [{ type: 3, textContent: 'private-canary' }] },
+      { type: 2, tagName: 'div', attributes: { contenteditable: 'true' }, childNodes: [{ type: 3, textContent: 'editor-canary' }] },
+      { type: 2, tagName: 'a', attributes: { href: 'link-canary' }, childNodes: [{ type: 3, textContent: 'safe-link' }] },
+      { type: 2, tagName: 'button', attributes: { formaction: 'handler-canary' }, childNodes: [{ type: 3, textContent: 'safe-button 010.1234.5678 / +82 10-1234-5678 / 900101-5678901 / 4111 1111 1111 1111' }] },
       { type: 2, tagName: 'p', attributes: { onclick: 'handler-canary' }, childNodes: [{ type: 3, textContent: 'safe text <script>literal</script>' }] }] };
     const body = { dom, image_asset_id: imageId, reviewed: true, target: { selector_hint: 'p:nth-of-type(1)', rect: { x: 0, y: 0, width: 16, height: 16 } } };
     const send = () => f.request(`/feedback/${id}/snapshots`, { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -93,7 +96,11 @@ test('작업 5 실제 이미지·DOM·비공개 저장 API', async (t) => {
     for (const format of ['dom', 'html', 'image']) {
       const download = await fetchApi(`/feedback/${id}/snapshots/${snapshotId}?format=${format}`, { headers: auth });
       assert.equal(download.status, 200);
-      if (format !== 'image') { const contents = await download.text(); assert.ok(!contents.includes('private-canary') && !contents.includes('handler-canary')); }
+      if (format !== 'image') {
+        const contents = await download.text();
+        assert.ok(contents.includes('safe-button') && contents.includes('safe-link'));
+        assert.doesNotMatch(contents, /canary|1234|5678|900101|4111/);
+      }
     }
     const detail = await f.request(`/feedback/${id}`, { headers: auth });
     assert.ok(detail.body.data.assets.every((asset: any) => asset.visibility === 'public' && !Object.hasOwn(asset, 'object_key')));

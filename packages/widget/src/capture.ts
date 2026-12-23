@@ -10,7 +10,7 @@ export interface CapturedEvidence {
   note: string;
 }
 
-const blocked = '[data-feedback-private],feedback-hub-root,input,textarea,select,script,style,link,meta,iframe,canvas,svg,img,video,audio,object,embed';
+const blocked = '[data-feedback-private],[contenteditable],feedback-hub-root,input,textarea,select,script,style,link,meta,iframe,canvas,svg,img,video,audio,object,embed';
 const styleFields = ['display', 'width', 'height', 'padding', 'margin', 'color', 'background-color', 'font-size', 'font-weight', 'text-align'];
 
 function imageCanvas(width: number, height: number) {
@@ -38,14 +38,14 @@ export async function prepareImage(file: File): Promise<CapturedEvidence> {
 
 export function prepareScreen(target?: CaptureTarget): CapturedEvidence {
   const canvas = imageCanvas(innerWidth, innerHeight), drawing = canvas.getContext('2d')!;
-  drawing.fillStyle = 'white'; drawing.fillRect(0, 0, canvas.width, canvas.height); drawing.font = '14px sans-serif';
+  drawing.fillStyle = 'white'; drawing.fillRect(0, 0, canvas.width, canvas.height); drawing.font = '14px "Pretendard Variable", Pretendard, sans-serif';
   let visited = 0;
   for (const element of [document.body, ...document.body.querySelectorAll<HTMLElement>('*')]) {
     if (!(element instanceof HTMLElement) || ++visited > 5000 || element.closest('feedback-hub-root')) continue;
     const box = element.getBoundingClientRect(), style = getComputedStyle(element);
     if (!box.width || !box.height || style.display === 'none' || style.visibility !== 'visible' || box.bottom < 0 || box.top > innerHeight) continue;
     if (element.closest(blocked)) {
-      if (element.matches('[data-feedback-private],input,textarea,select')) { drawing.fillStyle = 'black'; drawing.fillRect(box.x, box.y, box.width, box.height); }
+      if (element.matches('[data-feedback-private],[contenteditable],input,textarea,select')) { drawing.fillStyle = 'black'; drawing.fillRect(box.x, box.y, box.width, box.height); }
       continue;
     }
     if (style.backgroundColor !== 'rgba(0, 0, 0, 0)') { drawing.fillStyle = style.backgroundColor; drawing.fillRect(box.x, box.y, box.width, box.height); }
@@ -85,4 +85,39 @@ export function prepareScreen(target?: CaptureTarget): CapturedEvidence {
   }
   return { canvas: result, dom, target, partial: true,
     note: `DOM 기반 부분 캡처입니다. 이미지·차트·WebGL·폰트·줄바꿈은 원본과 다르거나 누락될 수 있습니다.${dom ? '' : ' DOM 생성은 실패해 구조 자료가 없습니다.'} 원본 시각 증거가 필요하면 직접 이미지를 첨부하세요.` };
+}
+
+
+export function maskControls(canvas: HTMLCanvasElement, changed: () => void) {
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', '마스킹할 이미지 미리보기');
+  const group = document.createElement('details');
+  const title = document.createElement('summary');
+  title.textContent = '숫자로 영역 가리기';
+  group.append(title);
+  const controls = ['왼쪽 위치', '위쪽 위치', '너비', '높이'].map((name, i) => {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'number'; input.inputMode = 'numeric';
+    input.min = i < 2 ? '0' : '1'; input.max = i < 2 ? '99' : '100';
+    input.value = i < 2 ? '0' : '10';
+    label.append(name + ' (%)', input); group.append(label);
+    return input;
+  });
+  const apply = document.createElement('button'), status = document.createElement('span');
+  status.setAttribute('role', 'status');
+  apply.type = 'button'; apply.textContent = '영역 가리기';
+  apply.onclick = () => {
+    const [x, y, width, height] = controls.map(input => input.valueAsNumber);
+    const invalid = controls.find(input => !Number.isFinite(input.valueAsNumber) || !input.validity.valid)
+      ?? (x + width > 100 ? controls[2] : y + height > 100 ? controls[3] : null);
+    if (invalid) { status.textContent = '영역이 이미지 안에 들어오도록 정수로 입력하세요.'; invalid.focus(); return; }
+    const drawing = canvas.getContext('2d')!;
+    drawing.fillStyle = 'black';
+    const left = Math.floor(x * canvas.width / 100), top = Math.floor(y * canvas.height / 100);
+    drawing.fillRect(left, top, Math.ceil((x + width) * canvas.width / 100) - left, Math.ceil((y + height) * canvas.height / 100) - top);
+    changed(); status.textContent = '영역을 가렸습니다. 이미지를 다시 확인하세요.';
+  };
+  group.append(apply, status);
+  return group;
 }

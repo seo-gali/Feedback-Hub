@@ -3,3 +3,4 @@ packages:
   - packages/*
 
 verifyDepsBeforeRun: false
+nodeLinker: hoisted

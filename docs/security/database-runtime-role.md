@@ -19,3 +19,11 @@ API는 시작 시 실제 DB 역할의 superuser·CREATEDB·CREATEROLE·REPLICATI
 test:db-permissions는 DB_PERMISSION_TEST_DATABASE에 기존 격리 복원 DB 이름을 명시하고 해당 DB에 검증용 런타임 권한을 준비한 경우만 실행한다. 원본 업무 DB를 테스트 자료 저장 대상으로 허용하지 않는다. 이번 검증이 끝난 뒤 복원 DB에 임시로 부여한 앱 권한은 회수했고 원본 Hub의 앱 권한만 유지했다. 데이터/DB/파일은 삭제하지 않았다.
 
 재검증 시에는 복원 DB에 권한 SQL의 GRANT 부분만 적용해 준비한다. 역할 생성 부분은 반복 실행하지 않는다. 테스트 종료 후 해당 복원 DB에서 런타임 그룹에 추가한 테이블·스키마·명시적 CONNECT 권한만 회수하고 원본 Hub 권한은 유지한다. 실제 자격 증명은 명령 인수나 결과 문서에 쓰지 않는다.
+
+## 구성원 등록 권한
+
+006_project_members.sql은 실행 역할에 project_members 조회 권한과 register_project 함수 실행 권한이 이미 있으면 아래 권한을 부여한다. 실행 역할을 나중에 생성한 환경은 기존 권한 설정 후 추가한다. project_members와 local_credentials에 직접 쓰기 권한은 부여하지 않는다.
+
+```sql
+GRANT EXECUTE ON FUNCTION public.add_project_member(UUID,UUID,TEXT,TEXT,TEXT) TO feedback_hub_runtime;
+```

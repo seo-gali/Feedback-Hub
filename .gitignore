@@ -17,3 +17,4 @@ boiler-ops-agent-main.zip
 docs/results/boiler-ops-agent-feedback-integration.zip
 docs/results/boiler-ops-feedback-integration.patch
 docs/results/boiler-ops-feedback-integration-v2.patch
+tests/.setup-fixture-*/

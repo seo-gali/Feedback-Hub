@@ -38,7 +38,7 @@ async function connection(config) {
   const client = new pg.Client({connectionString:config.owner.href,connectionTimeoutMillis:5000,statement_timeout:10000});
   await client.connect();
   try {
-    const result = await client.query("SELECT current_database() db, current_setting('server_version_num')::int version, EXISTS(SELECT FROM public.schema_migrations WHERE name='005_project_integration.sql') ready");
+    const result = await client.query("SELECT current_database() db, current_setting('server_version_num')::int version, EXISTS(SELECT FROM public.schema_migrations WHERE name='006_project_members.sql') ready");
     const {db,version,ready} = result.rows[0];
     requireOk(db === config.name && ready && version >= 180000 && version < 190000, 'RESTORE_NOT_READY');
     return client;
@@ -71,7 +71,7 @@ async function checkEmpty(client) {
     UNION ALL SELECT nspacl FROM pg_namespace WHERE nspname='public'
     UNION ALL SELECT relacl FROM pg_class WHERE relnamespace='public'::regnamespace
     UNION ALL SELECT attacl FROM pg_attribute JOIN pg_class ON attrelid=pg_class.oid WHERE relnamespace='public'::regnamespace
-    UNION ALL SELECT proacl FROM pg_proc WHERE oid='public.register_project(uuid,text,jsonb)'::regprocedure
+    UNION ALL SELECT proacl FROM pg_proc WHERE oid IN ('public.register_project(uuid,text,jsonb)'::regprocedure,'public.add_project_member(uuid,uuid,text,text,text)'::regprocedure)
     ) a, LATERAL aclexplode(a.acl) x WHERE x.grantee=$1::regrole LIMIT 1`,[group]);
   requireOk(!result.rowCount,'EXISTING_TEST_GRANTS');
 }
@@ -81,7 +81,7 @@ async function permissions(client,name,enable) {
     GRANT SELECT ON projects,project_integrations,project_members,local_credentials TO feedback_hub_runtime;
     GRANT SELECT,INSERT,UPDATE ON users,user_identities,admin_sessions,feedback,feedback_snapshots,feedback_assets,
       feedback_comments,feedback_mentions,feedback_events,notifications,feedback_evidence TO feedback_hub_runtime;
-    GRANT EXECUTE ON FUNCTION register_project(UUID,TEXT,JSONB) TO feedback_hub_runtime;
+    GRANT EXECUTE ON FUNCTION register_project(UUID,TEXT,JSONB),add_project_member(UUID,UUID,TEXT,TEXT,TEXT) TO feedback_hub_runtime;
     GRANT UPDATE (name,description,project_type,technology_stack,repository_url,workspaces,ai_tools,profile_version) ON projects TO feedback_hub_runtime;
     GRANT SELECT,INSERT ON development_sessions TO feedback_hub_runtime;
     GRANT UPDATE (model,working_directory,activity_at) ON development_sessions TO feedback_hub_runtime;`;
@@ -92,7 +92,7 @@ async function permissions(client,name,enable) {
       await checkEmpty(client);
       await client.query('GRANT CONNECT ON DATABASE '+name+' TO '+group+'; '+grants);
     } else {
-      await client.query('REVOKE ALL ON '+tables+' FROM '+group+'; REVOKE EXECUTE ON FUNCTION register_project(UUID,TEXT,JSONB) FROM '+group+
+      await client.query('REVOKE ALL ON '+tables+' FROM '+group+'; REVOKE EXECUTE ON FUNCTION register_project(UUID,TEXT,JSONB),add_project_member(UUID,UUID,TEXT,TEXT,TEXT) FROM '+group+
         '; REVOKE USAGE ON SCHEMA public FROM '+group+'; REVOKE CONNECT ON DATABASE '+name+' FROM '+group);
       await checkEmpty(client);
     }

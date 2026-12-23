@@ -53,6 +53,38 @@ function ProjectForm({ project, onClose, onSaved }: {
   </form>;
 }
 
+function AddMember({ projectKey }: { projectKey: string }) {
+  const [create, setCreate] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState('');
+  return <details><summary>구성원 추가</summary>
+    <form className="project-form" onSubmit={async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const data = new FormData(form);
+      setSaving(true); setMessage('');
+      try {
+        await api('/projects/' + encodeURIComponent(projectKey) + '/members', {
+          method: 'POST', body: JSON.stringify(Object.fromEntries(data))
+        });
+        form.reset(); setCreate(false); setMessage('구성원을 추가했습니다.');
+      } catch (error) { setMessage(failure(error)); }
+      finally { setSaving(false); }
+    }}>
+      <label>계정 선택<select value={create ? 'new' : 'existing'} disabled={saving} onChange={event => { setCreate(event.target.value === 'new'); setMessage(''); }}>
+        <option value="existing">기존 계정</option><option value="new">새 계정</option>
+      </select></label>
+      <label>로그인 이름<input name="login_name" required autoComplete="off" maxLength={120} /></label>
+      {create && <>
+        <label>표시 이름<input name="display_name" required maxLength={120} /></label>
+        <label>비밀번호 (12~128자)<input type="password" autoComplete="new-password" required name="password" minLength={12} maxLength={128} /></label>
+      </>}
+      <button className="primary" disabled={saving}>일반 구성원으로 추가</button>
+      <span role="status">{message}</span>
+    </form>
+  </details>;
+}
+
 export function ProjectDashboard({ session, onView, onRefresh }: { session: Session; onView(key: string): void; onRefresh(): Promise<void> }) {
   const [projects, setProjects] = useState<DashboardProject[]>([]);
   const [search, setSearch] = useState('');
@@ -115,6 +147,7 @@ export function ProjectDashboard({ session, onView, onRefresh }: { session: Sess
           {selected.role === 'admin' && <button type="button" onClick={() => setEditing(selected)}>프로젝트 수정</button>}
         </div></div>
         {selected.description && <p className="feedback-content">{selected.description}</p>}
+        {selected.role === 'admin' && <AddMember key={'member-' + selected.id} projectKey={selected.project_key} />}
         <h3>피드백 현황</h3><dl className="project-counts">{FEEDBACK_STATUSES.map((status) => <div key={status}>
           <dt>{FEEDBACK_STATUS_LABELS[status]}</dt><dd>{selected.feedback_counts[status] ?? 0}건</dd>
         </div>)}</dl>

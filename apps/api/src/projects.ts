@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import type { Pool } from 'pg';
 import { PROJECT_TYPES, type ProjectProfile, type ProjectType } from '@feedback-hub/contracts';
-import { projectMembership, sessionActor } from './auth.js';
+import { hash, argon2id } from 'argon2';
+import { projectAdmin, projectMembership, sessionActor } from './auth.js';
 import { HttpError, inputObject, text } from './http.js';
 import { secretRedactor } from './redaction.js';
 
@@ -72,6 +73,29 @@ export function projectRouter(pool: Pool, env: Readonly<Record<string, string | 
       ai_tools: tags(data.ai_tools, 'AI 개발 도구')
     };
   }
+
+  router.post('/:key/members', async (req, res) => {
+    const actor = sessionActor(req);
+    const project = await projectAdmin(pool, req, text(req.params.key, '프로젝트', 120));
+    const body = onlyFields(req.body, ['login_name', 'display_name', 'password']);
+    const login = label(body.login_name, '로그인 이름', 120).toLowerCase();
+    let name = null, credential = null;
+    if (body.password !== undefined || body.display_name !== undefined) {
+      name = label(body.display_name, '표시 이름', 120);
+      if (typeof body.password !== 'string' || body.password.length < 12 || body.password.length > 128) throw invalid('비밀번호(12~128자)');
+      credential = await hash(body.password, { type: argon2id });
+    }
+    const conflict = () => new HttpError(409, 'MEMBER_CONFLICT', '로그인 이름, 계정 상태와 기존 프로젝트 소속을 확인해 주세요.');
+    try {
+      const result = await pool.query('SELECT public.add_project_member($1,$2,$3,$4,$5) AS added', [actor.userId, project.id, login, name, credential]);
+      if (!result.rows[0].added) throw conflict();
+      res.status(201).json({ data: { added: true } });
+    } catch (error) {
+      if ((error as { code?: string }).code === '23505') throw conflict();
+      if ((error as { code?: string }).code === 'FH403') throw forbidden();
+      throw error;
+    }
+  });
 
   router.get('/:key/members', async (req, res) => {
     const key = text(req.params.key, '프로젝트', 120);

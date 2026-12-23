@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { readFileSync, readdirSync, lstatSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, lstatSync } from 'node:fs';
 import { parseEnv } from 'node:util';
 
 export const digest = (bytes, algorithm = 'sha256', encoding = 'hex') => createHash(algorithm).update(bytes).digest(encoding);
@@ -64,7 +64,11 @@ function testCommand(name) {
 export function integritySteps(packagesOnly = false) {
   return [
     { id: packagesOnly ? '패키지 해시' : '도구·의존성 해시', run: () => {
-      const result = resources('02-external-resource-hashes.json', 'd616f32f268911741c89df42a58667846880691025acef1bb55935cafd09de19', true);
+      const fresh = existsSync('node_modules/.modules.yaml');
+      if (fresh) pinned('pnpm-lock.yaml', '5be07627556357218b9343b6447a9375d29cf713dde52d3643ee134425dee294');
+      const result = fresh
+        ? resources('35-pnpm-resources.json', 'd2caebcfdbb34719f2dec66aa3f888a86d8726e089dc0b61fcad4fd34c003284')
+        : resources('02-external-resource-hashes.json', 'd616f32f268911741c89df42a58667846880691025acef1bb55935cafd09de19', true);
       if (packagesOnly) return result;
       const tools = resources('29-pg-container-tools.json', 'bacfdfd49df064bffcfefb53e70add2670d8adc659d91801d47119248aaa2f3a');
       pinned(process.execPath, 'b1ace379282a421fdd144e7b4b6870bec23daba268f8919e3405b307d7c5500e', 100523336);
@@ -76,7 +80,7 @@ export function integritySteps(packagesOnly = false) {
       const hash = digest(readFileSync('C:/Program Files/Google/Chrome/Application/chrome.exe'));
       return hash === '7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4'
         ? resources('30-browser-pending.json', 'a45811fa332d800df6541b4f92391a7db899728286e1ec9d31c8a34df807cf41')
-        : resources('30-browser-active.json', 'adc4d45704e17ddd57a68249ef8e54d5de6f19b27221b4cdda588a094e921453');
+        : resources('34-browser-final.json', 'fb826e739e73291c7c47e494c05c9d324c40ebfa650f28de871353593732d8be');
     } }
   ].slice(0, packagesOnly ? 1 : 2);
 }

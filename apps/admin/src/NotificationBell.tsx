@@ -9,6 +9,7 @@ export function NotificationBell({ onSelect }: { onSelect: (item: FeedbackNotifi
   const [filter, setFilter] = useState('all'), [page, setPage] = useState(1), [reload, setReload] = useState(0);
   const [list, setList] = useState<NotificationList | null>(null), [error, setError] = useState('');
   const [loading, setLoading] = useState(false), [busy, setBusy] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
   const actions = useRef<AbortController | null>(null);
   useEffect(() => {
     const controller = new AbortController(); actions.current = controller;
@@ -25,9 +26,11 @@ export function NotificationBell({ onSelect }: { onSelect: (item: FeedbackNotifi
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, [open, filter, page, reload]);
-  return <div className="notification-bell">
-    <button type="button" data-action="notifications" aria-expanded={open} onClick={() => setOpen((value) => !value)}>알림{count === null ? '' : ` ${count}`}</button>
-    {open && <section className="notification-panel" aria-label="내 알림">
+  return <div className="notification-bell" onKeyDown={event => {
+    if (open && event.key === 'Escape') { setOpen(false); trigger.current?.focus(); }
+  }}>
+    <button type="button" ref={trigger} data-action="notifications" aria-controls={open ? "hub-notifications" : undefined} aria-expanded={open} onClick={() => setOpen((value) => !value)}>알림{count === null ? '' : ` ${count}`}</button>
+    {open && <section id="hub-notifications" className="notification-panel" aria-label="내 알림">
       <h2>내 알림</h2>
       <div className="notification-controls">{([['all', '전체'], ['assigned', '내 담당'], ['mentions', '멘션'], ['unread', '미확인']] as const).map(([value, label]) =>
         <button type="button" key={value} disabled={busy} aria-pressed={filter === value} onClick={() => { setFilter(value); setPage(1); }}>{label}</button>)}
