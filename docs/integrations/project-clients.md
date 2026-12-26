@@ -10,6 +10,13 @@ GRANT SELECT, INSERT ON public.development_sessions TO feedback_hub_runtime;
 GRANT UPDATE (model,working_directory,activity_at) ON public.development_sessions TO feedback_hub_runtime;
 ```
 
+## 웹 프로젝트에 위젯 추가
+
+1. Hub에서 `pnpm skill:install "<프로젝트 경로>"`를 실행한다. 최신 위젯을 빌드해 해시, SRI와 함께 대상의 `.claude/skills/connect-feedback-hub`에 넣는다.
+2. 대상 프로젝트의 Claude Code에서 `/connect-feedback-hub`를 실행한다. 절차는 [스킬 문서](../../skills/connect-feedback-hub/SKILL.md)를 따른다.
+
+스킬이 부르는 `pnpm project:connect <키> "<이름>" "<경로>"`는 관리 연결로 프로젝트와 `project_integrations` 행을 등록하고 양쪽 `.env`에 공유 비밀값을 쓴다. 운영 DB를 바꾸므로 승인 후 실행하고, 끝나면 API를 다시 시작한다.
+
 ## Codex 개발 세션 연결
 
 Hub Admin에서 대상 프로젝트를 등록하거나 키를 확인한다. 현재 셸에 `FEEDBACK_ACTIVITY_API_ORIGIN`, `FEEDBACK_ACTIVITY_ADMIN_ORIGIN`, `FEEDBACK_ACTIVITY_LOGIN_NAME`, `FEEDBACK_ACTIVITY_PASSWORD`를 설정한다. 계정은 대상 프로젝트의 구성원이어야 하며 Admin 출처는 API의 `API_ALLOWED_ORIGINS`에 있어야 한다. 원격 출처는 HTTPS를 사용한다.

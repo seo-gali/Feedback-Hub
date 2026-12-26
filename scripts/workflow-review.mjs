@@ -102,9 +102,9 @@ function select(paths) {
   ];
   const tests = new Set(['test:e2e','test:auth','test:feedback']);
   const rules = [
-    [/^apps\/admin\/src\/.*\.css$/, ['test:auth:remaining','test:widget']],
-    [/^apps\/api\/src\/(auth[^/]*|projects)\.ts$/, ['test:auth:remaining','test:operational','test:widget','test:workflow']],
-    [/^apps\/api\/src\/(files|asset-storage|handoff)\.ts$/, ['test:files','test:handoff','test:operational','test:comments','test:widget','test:backup']]
+    [/^apps\/admin\/src\/.*\.css$/, ['test:auth:remaining','test:widget','test:interaction']],
+    [/^apps\/api\/src\/(auth[^/]*|projects)\.ts$/, ['test:auth:remaining','test:operational','test:widget','test:workflow','test:stress']],
+    [/^apps\/api\/src\/(files|asset-storage|handoff)\.ts$/, ['test:files','test:handoff','test:operational','test:comments','test:widget','test:backup','test:stress']]
   ];
   for (const path of paths) {
     const rule = rules.find(([pattern]) => pattern.test(path));

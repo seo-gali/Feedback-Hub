@@ -1,0 +1,107 @@
+{
+  "baseCommit": "36186b58e965cff0bae0e8cbb6191433bcba2cc0",
+  "patch": {
+    "name": "boiler-ops-feedback-integration-v4.patch",
+    "sizeBytes": 137705,
+    "sha256": "5246fc5561414071995b3f6f4d541f518909708b6aef48db9af84879bc84bd80"
+  },
+  "sdk": {
+    "sdk_version": "0.1.0",
+    "path": "/feedback-hub/widget-32086d354aba.iife.js",
+    "sha256": "32086d354aba4c9d7a68d6ceddf00edb135d9e76c60498d307f3c1cb9fb80dd5",
+    "integrity": "sha384-9bQCsIXosaekmIolEfjejvTO7eqqzH5boGtr5cBOFEzsrsdvfX4le6amAjtVECqi",
+    "sizeBytes": 112565
+  },
+  "changes": [
+    {
+      "path": ".env.example",
+      "beforeSha256": "4c48813a49802638f49a690aa9efff598fb47b8717b3bebbc7e59d8d3a948f8a",
+      "afterSha256": "96fb5f08006554cefa2f6d79ff9ab505657ca8450823592aab0cd671d7e19e05",
+      "sizeBytes": 1254
+    },
+    {
+      "path": "backend/app/feedback.py",
+      "beforeSha256": null,
+      "afterSha256": "93e21b7fe74b6f81d3b3b787a2d476a62d0240eb1cc6281dbaa75d888b42d769",
+      "sizeBytes": 3415
+    },
+    {
+      "path": "backend/app/main.py",
+      "beforeSha256": "2358ed98817b418355cf1e1f2a1d7f98a425eea9d97d35449ff338db87126a21",
+      "afterSha256": "ab520746ed38d85cd6e2b54ae86fe1dedd3179c63a14e85e1f142dddd612f7af",
+      "sizeBytes": 13488
+    },
+    {
+      "path": "backend/app/security.py",
+      "beforeSha256": "f84542686c11cfeedde243f3adcba0c57674425940bb7cf5e79065d7375de72a",
+      "afterSha256": "d39e1c1b2c40178640981f0a5693c0af99fcbf253a4755ae0aca118c7928a4b5",
+      "sizeBytes": 11059
+    },
+    {
+      "path": "frontend/feedback-proxy.ts",
+      "beforeSha256": null,
+      "afterSha256": "54cd307a13e719324cbee6c22bbd7507d8162aa5744735a0fe4271e1aa71066e",
+      "sizeBytes": 1582
+    },
+    {
+      "path": "frontend/vite.config.ts",
+      "beforeSha256": "e8c6b3912c07852aa5b92b25d8f4547b35a04ace3948b6c0e529f8dd0b1cedea",
+      "afterSha256": "aa15ea84a06e81f3913612415a3520a5490ad65350d83b8ad24efc7f0a847626",
+      "sizeBytes": 3192
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "beforeSha256": "350111e7177025da782a2de15a7ddb3f789f4284dc335d691a5c68a4a70abf3c",
+      "afterSha256": "d7ccf468b8c26b1cc52397e227be499f694955dbb4bd82b100f28965ca2a011a",
+      "sizeBytes": 13459
+    },
+    {
+      "path": "frontend/src/FeedbackWidget.tsx",
+      "beforeSha256": null,
+      "afterSha256": "30b819a1aecf2a08c2aa45c1b3c5857ddad43fb6b157a7e7606564d4aab1a513",
+      "sizeBytes": 3289
+    },
+    {
+      "path": "frontend/src/feedback-widget.integrity.json",
+      "beforeSha256": null,
+      "afterSha256": "4a1f8767da0da4eee0b303fe7bee161b9c210c31cbdd5e3f1185458b592e7a94",
+      "sizeBytes": 254
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "beforeSha256": "41e68b07f235bcb6c54caad627b057a5f4e7f4ec84336c09c4593eddafef6d4b",
+      "afterSha256": "7714f2319fce410b61249d0622873da17dcdbe6e0091affbb3c8ed96dbd4baca",
+      "sizeBytes": 11447
+    },
+    {
+      "path": "frontend/public/feedback-hub/widget-32086d354aba.iife.js",
+      "beforeSha256": null,
+      "afterSha256": "32086d354aba4c9d7a68d6ceddf00edb135d9e76c60498d307f3c1cb9fb80dd5",
+      "sizeBytes": 112565
+    },
+    {
+      "path": "pyproject.toml",
+      "beforeSha256": "02ffc9f658bd715279ae2b97e7299be3cd3c1199a728c8c08b4a895f04e33ee0",
+      "afterSha256": "7f316c13dd150549210ccd7562aa9961c26de751db38a2bb1bc918afbf7b4240",
+      "sizeBytes": 370
+    },
+    {
+      "path": "uv.lock",
+      "beforeSha256": "749f22c1dec6fe80406abe443a73a28f337e502dec61ef5db6a79d1166c29c4f",
+      "afterSha256": "f3b3f257f239008cc7386301b66e18e1a923c2c65777ac73a2f2a6d77f774296",
+      "sizeBytes": 42087
+    },
+    {
+      "path": "scripts/check-feedback.py",
+      "beforeSha256": null,
+      "afterSha256": "e9dbdf87e36977ea8f4f924d6a20b7a8cfe9918f30abae857f9a2167143f517d",
+      "sizeBytes": 4105
+    },
+    {
+      "path": "scripts/feedback_browser_fixture.py",
+      "beforeSha256": null,
+      "afterSha256": "72d32c187176b47ba657c6dd39ddadbe9a4ed1fab3b2888aa2c9336a42c16582",
+      "sizeBytes": 889
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import type { Pool } from 'pg';
 import { PROJECT_TYPES, type ProjectProfile, type ProjectType } from '@feedback-hub/contracts';
 import { hash, argon2id } from 'argon2';
 import { projectAdmin, projectMembership, sessionActor } from './auth.js';
-import { HttpError, inputObject, text } from './http.js';
+import { HttpError, expectedVersion, inputObject, text } from './http.js';
 import { secretRedactor } from './redaction.js';
 
 const invalid = (field: string) => new HttpError(400, 'INVALID_INPUT', `${field} 입력을 확인해 주세요.`);
@@ -147,10 +147,8 @@ export function projectRouter(pool: Pool, env: Readonly<Record<string, string | 
 
   router.patch('/:key', async (req, res) => {
     const actor = sessionActor(req), key = text(req.params.key, '프로젝트', 120);
-    const project = await projectMembership(pool, req, key);
-    if (project.role !== 'admin') throw forbidden();
-    const body = inputObject(req.body), version = body.expected_version;
-    if (typeof version !== 'number' || !Number.isInteger(version) || version < 1 || version > 2147483647) throw invalid('프로필 버전');
+    const project = await projectAdmin(pool, req, key);
+    const body = inputObject(req.body), version = expectedVersion(body.expected_version);
     const data = profile(body);
     const { rows } = await pool.query(`UPDATE projects p SET name=$4,description=$5,project_type=$6,technology_stack=$7,
       repository_url=$8,workspaces=$9,ai_tools=$10,profile_version=p.profile_version+1

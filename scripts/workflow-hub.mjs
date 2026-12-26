@@ -52,7 +52,7 @@ const packages = ['packages/contracts', 'packages/widget', 'apps/api', 'apps/adm
 const tsc = (...args) => node('node_modules/typescript/bin/tsc', ...args);
 const vite = directory => node('node_modules/vite/bin/vite.js', 'build', directory);
 const ps = (...args) => ['powershell.exe', '-NoProfile', '-NonInteractive', '-File', ...args];
-const suites = ['test:comment-policy', 'test:environment', 'test:backup', 'test:auth', 'test:auth:remaining', 'test:client-env', 'test:client-secrets', 'test:feedback', 'test:files', 'test:comments', 'test:notifications', 'test:workflow', 'test:handoff', 'test:operational', 'test:widget', 'test:e2e'];
+const suites = ['test:comment-policy', 'test:environment', 'test:backup', 'test:auth', 'test:auth:remaining', 'test:client-env', 'test:client-secrets', 'test:feedback', 'test:files', 'test:comments', 'test:notifications', 'test:workflow', 'test:handoff', 'test:operational', 'test:widget', 'test:e2e', 'test:interaction', 'test:connect', 'test:stress'];
 
 function testCommand(name) {
   const definition = json('package.json').scripts[name];
@@ -65,9 +65,9 @@ export function integritySteps(packagesOnly = false) {
   return [
     { id: packagesOnly ? '패키지 해시' : '도구·의존성 해시', run: () => {
       const fresh = existsSync('node_modules/.modules.yaml');
-      if (fresh) pinned('pnpm-lock.yaml', '5be07627556357218b9343b6447a9375d29cf713dde52d3643ee134425dee294');
+      if (fresh) pinned('pnpm-lock.yaml', '3eee908f2fda75fdab1370b4bf2c465e8f028f63de12f5a8e1fb10694166f409');
       const result = fresh
-        ? resources('35-pnpm-resources.json', 'd2caebcfdbb34719f2dec66aa3f888a86d8726e089dc0b61fcad4fd34c003284')
+        ? resources('39-pnpm-resources.json', '0f1f95bf93d49fe7f367eecc50494d235aead681574335fd035db5ac8c2fa1f5')
         : resources('02-external-resource-hashes.json', 'd616f32f268911741c89df42a58667846880691025acef1bb55935cafd09de19', true);
       if (packagesOnly) return result;
       const tools = resources('29-pg-container-tools.json', 'bacfdfd49df064bffcfefb53e70add2670d8adc659d91801d47119248aaa2f3a');
@@ -80,7 +80,7 @@ export function integritySteps(packagesOnly = false) {
       const hash = digest(readFileSync('C:/Program Files/Google/Chrome/Application/chrome.exe'));
       return hash === '7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4'
         ? resources('30-browser-pending.json', 'a45811fa332d800df6541b4f92391a7db899728286e1ec9d31c8a34df807cf41')
-        : resources('34-browser-final.json', 'fb826e739e73291c7c47e494c05c9d324c40ebfa650f28de871353593732d8be');
+        : resources('38-browser-159.0.8154.113.json', 'e74fa7dcb52ae0edd7563e1104927adaaf0ee22cb610d5099412aa8dc2f567e4');
     } }
   ].slice(0, packagesOnly ? 1 : 2);
 }
@@ -99,7 +99,7 @@ export function hubSteps() {
     ]),
     { id: '구조 검사', command: node('scripts/verify-scaffold.mjs') },
     { id: '클라이언트 비밀값 검사', command: node('scripts/check-client-secrets.mjs') },
-    { id: '테스트 타입', command: tsc('--noEmit', '--strict', '--skipLibCheck', '--module', 'NodeNext', '--moduleResolution', 'NodeNext', '--target', 'ES2022', '--esModuleInterop', ...testFiles) },
+    { id: '테스트 타입', command: tsc('--noEmit', '--strict', '--skipLibCheck', '--module', 'NodeNext', '--moduleResolution', 'NodeNext', '--target', 'ES2024', '--esModuleInterop', ...testFiles) },
     { id: 'test:workflow-cli', command: testCommand('test:workflow-cli') },
     ...suites.map(id => ({ id, command: testCommand(id) })),
     { id: 'PowerShell 무결성 검사기 회귀', command: ps('tests/external-resources.test.ps1') },

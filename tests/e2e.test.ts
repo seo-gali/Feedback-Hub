@@ -81,15 +81,15 @@ test('작업 10 Hub 전체 업무 E2E·실제 빌드·복수 계정/프로젝트
       await admin.waitForFunction((value) => document.querySelector('.feedback-status')?.textContent?.includes(value), label);
     };
     await changeStatus('review', '검토 중');
-    await member.locator('.filters > button').click(); await member.locator('.feedback-list button').filter({ hasText: title }).click();
+    await member.getByRole('button', { name: '새로고침', exact: true }).click(); await member.locator('.feedback-list button').filter({ hasText: title }).click();
     await member.locator('.feedback-detail h2').waitFor(); assert.equal(await member.locator('.assignment-form').count(), 0);
     assert.equal(await probe(member, `/feedback/${id}`, 'PATCH', { expected_version: 2, status: 'progress' }), 403);
     assert.equal(await outsider.locator('.feedback-list button').filter({ hasText: title }).count(), 0);
     await outsider.locator('.feedback-list button').filter({ hasText: otherCreated.body.data.title }).waitFor();
 
     stage = 'public-internal-mention-notification';
-    const form = admin.locator('.comment-form'); await form.locator('textarea').fill(publicComment);
-    await form.locator('[name=mention-query]').fill(`${f.member.displayName} (${f.member.id.slice(0, 8)})`); await form.getByRole('button', { name: '멘션 추가' }).click();
+    const form = admin.locator('.comment-form'); await form.locator('textarea').fill(`${publicComment} @${f.member.displayName}`);
+    await admin.locator('.mention-options').getByRole('option', { name: f.member.displayName }).click();
     await form.locator('button:not([type])').click(); await admin.locator('.conversation .comment').filter({ hasText: publicComment }).waitFor();
     await admin.locator('.discussion-tabs').getByRole('button', { name: '내부 메모', exact: true }).click(); await form.locator('textarea').fill(privateComment); await form.locator('button:not([type])').click();
     await admin.locator('.conversation .comment').filter({ hasText: privateComment }).waitFor();
@@ -99,7 +99,7 @@ test('작업 10 Hub 전체 업무 E2E·실제 빌드·복수 계정/프로젝트
     await root.locator('[data-action=mine]').click(); await root.locator('.mine > .records button').filter({ hasText: title }).click();
     await root.locator('.widget-conversation .comment').filter({ hasText: publicComment }).waitFor();
     assert.ok(!(await root.locator('.widget-conversation').innerText()).includes(privateComment));
-    const reply = `requester-e2e-${randomUUID()}`; await root.locator('[name=comment-content]').fill(reply); await root.locator('[data-action=comment]').click();
+    const reply = `requester-e2e-${randomUUID()}`; await root.locator('[name=comment-content]').fill(reply); await root.locator('[name=comment-content]').press('Enter');
     await root.locator('.widget-conversation .comment').filter({ hasText: reply }).waitFor();
     t.diagnostic('관리자/일반 구성원 역할·공개/내부 대화·명시적 멘션·알림 이동/읽음 확인');
 
@@ -116,11 +116,12 @@ test('작업 10 Hub 전체 업무 E2E·실제 빌드·복수 계정/프로젝트
     assert.equal(previous.status, 're_requested'); assert.equal(previous.version, 5); assert.equal(previous.content, 'E2E original request');
     assert.deepEqual(previous.assets.map((asset: any) => asset.id).sort(), original.assets.map((asset: any) => asset.id).sort()); assert.equal(previous.snapshots[0].id, original.snapshots[0].id);
     const reNotice = (await f.client.query("SELECT id,recipient_id FROM notifications WHERE feedback_id=$1 AND type='re_requested'", [id])).rows[0]; assert.equal(reNotice.recipient_id, f.member.id);
-    await admin.locator('.filters > button').click(); await admin.waitForFunction(() => document.querySelector('.feedback-status')?.textContent?.includes('재요청')); await changeStatus('review', '검토 중');
+    await admin.getByRole('button', { name: '새로고침', exact: true }).click(); await admin.waitForFunction(() => document.querySelector('.feedback-status')?.textContent?.includes('재요청')); await changeStatus('review', '검토 중');
     t.diagnostic('검토→진행→반영→본인 재요청→재검토·409·이전 자료/댓글 보존 확인');
 
     stage = 'manual-evidence-real-command';
     const version = execFileSync(process.execPath, ['--version'], { encoding: 'utf8', windowsHide: true }).trim();
+    await admin.getByRole('tab', { name: '수정 기록' }).click(); await admin.getByRole('button', { name: '기록 추가' }).click();
     const evidence = admin.locator('.evidence-form'); await evidence.locator('[name=root_cause]').fill('E2E 테스트 작업 기록'); await evidence.locator('[name=change_summary]').fill('Hub 검증 시나리오 수행, 외부 코드 수정 없음');
     await evidence.locator('[name=verification]').fill(`node --version; exit=0; ${version}`);
     const image = original.assets.find((asset: any) => asset.content_type === 'image/png'); await evidence.locator('[name=before-asset-id]').selectOption(image.id);

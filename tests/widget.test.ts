@@ -91,7 +91,7 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
           assert.equal(await root.locator('input[name=title]').evaluate((element) => element === (element.getRootNode() as ShadowRoot).activeElement), true);
           await root.locator('input[name=title]').fill(title);
           await root.locator('textarea[name=content]').fill('test-only widget content');
-          await root.locator('select[name=kind]').selectOption('improvement');
+          await root.locator('input[name=kind][value=improvement]').check();
           await root.locator('textarea[name=content]').press('Escape');
           await root.locator('.launcher').press('Enter');
           assert.equal(await root.locator('input[name=title]').inputValue(), title);
@@ -123,7 +123,7 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
           await root.locator('.mine > .records button').filter({ hasText: title }).click();
           await root.locator('article').waitFor();
           assert.equal(await root.locator('article h3').innerText(), title);
-          assert.equal(await root.locator('.launcher').evaluate((element) => getComputedStyle(element).backgroundColor), 'rgb(48, 93, 154)');
+          assert.equal(await root.locator('.launcher').evaluate((element) => getComputedStyle(element).backgroundColor), 'rgb(0, 102, 204)');
           await page.setViewportSize({ width: 320, height: 740 });
           const bounds = await root.locator('.panel').boundingBox();
           assert.ok(bounds && bounds.x >= 0 && bounds.x + bounds.width <= 320);
@@ -207,8 +207,9 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
         assert.deepEqual(manualMask, [0, 0, 0, 255]);
         await root.locator('[data-action=clear-capture]').click();
         await root.locator('[data-action=pick]').click();
+        await page.locator('#capture-target').hover();
+        assert.equal(await root.locator('.pick-outline').isVisible(), true);
         await page.locator('#capture-target').click();
-        await root.locator('[data-action=capture]').click();
         await root.locator('[data-canvas] canvas').waitFor();
         await root.locator('form button[type=submit]').click();
         await root.locator('[role=alert]').waitFor();
@@ -221,7 +222,7 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
         await root.locator('[data-action=send]').click();
         await root.locator('[role=alert]').waitFor();
         assert.equal(createdFeedback, 1);
-        assert.ok((await root.locator('p[role=status]').innerText()).includes('미완료'));
+        assert.ok((await root.locator('.body > p[role=status]').innerText()).includes('미완료'));
         assert.equal(await root.locator('[data-action=back]').isDisabled(), true);
         const stored = await f.client.query('SELECT id FROM feedback WHERE title=$1', [title]);
         assert.equal(stored.rowCount, 1); const feedbackId = stored.rows[0].id;
@@ -254,6 +255,7 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
         await adminPage.locator('form').getByRole('button').click();
         await adminPage.locator('.feedback-list button').filter({ hasText: title }).click();
         stage = 'admin-image';
+        await adminPage.getByRole('tab', { name: /^자료/ }).click();
         await adminPage.locator('.evidence-actions button').nth(0).click();
         await adminPage.locator('.evidence-image').waitFor();
         assert.ok(await adminPage.locator('.evidence-image').evaluate((image) => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0));
@@ -297,9 +299,10 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
         const publicText = `public-${randomUUID()} <img src=x onerror=alert(1)>`;
         const internalText = `internal-${randomUUID()}`;
         stage = 'admin-public-mention';
-        await adminPage.locator('.comment-form textarea').fill(publicText);
-        await adminPage.locator('.comment-form input[name=mention-query]').fill(`${f.member.displayName} (${f.member.id.slice(0, 8)})`);
-        await adminPage.locator('.comment-form').getByRole('button', { name: '멘션 추가' }).click();
+        await adminPage.locator('.comment-form textarea').fill(`${publicText} @${f.member.displayName.slice(0, 3)}`);
+        await adminPage.locator('.mention-options').getByRole('option', { name: f.member.displayName }).waitFor();
+        await adminPage.locator('.comment-form textarea').press('Enter');
+        assert.ok((await adminPage.locator('.comment-form textarea').inputValue()).endsWith(`@${f.member.displayName} `));
         const publicResponse = adminPage.waitForResponse((response) => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/comments'));
         await adminPage.locator('.comment-form button[type=submit],.comment-form button:not([type])').click();
         const saved = await publicResponse; assert.equal(saved.status(), 201);
@@ -334,13 +337,12 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
         assert.equal(await root.getByRole('button', { name: '내부 메모', exact: true }).count(), 0);
         stage = 'widget-reply';
         const requesterText = `requester-${randomUUID()}`;
-        await root.locator('textarea[name=comment-content]').fill(requesterText);
-        await root.locator('input[name=mention-query]').fill(`${f.admin.displayName} (${f.admin.id.slice(0, 8)})`);
-        await root.locator('[data-action=mention]').click();
+        await root.locator('textarea[name=comment-content]').fill(`${requesterText} @${f.admin.displayName.slice(0, 3)}`);
+        await root.getByRole('option', { name: f.admin.displayName }).click();
         const replyResponse = page.waitForResponse((response) => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/comments'));
         await root.locator('[data-action=comment]').click();
         const reply = await replyResponse; assert.equal(reply.status(), 201);
-        const replyData = (await reply.json()).data; assert.equal(replyData.author_kind, 'requester'); assert.equal(replyData.author_id, created.body.data.requester_id);
+        const replyData = (await reply.json()).data; assert.equal(replyData.author_kind, 'requester'); assert.equal(replyData.mentions[0].user_id, f.admin.id); assert.equal(replyData.author_id, created.body.data.requester_id);
         await root.locator('.widget-conversation .comment.requester').filter({ hasText: requesterText }).waitFor();
         assert.ok(await root.locator('.widget-conversation .system-event').count() > 0);
         stage = 'manual-refresh-and-mobile';
@@ -405,13 +407,13 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
         assert.ok((await root.locator(`[data-comment-id="${commentId}"]`).innerText()).includes(text));
         await root.locator('[data-action=notifications]').click();
         await root.locator('[data-action=notification-read-all]').click();
-        await page.waitForFunction(() => document.querySelector('feedback-hub-root')!.shadowRoot!.querySelector('[data-unread]')!.textContent === '미확인 0개');
+        await page.waitForFunction(() => document.querySelector('feedback-hub-root')!.shadowRoot!.querySelector('[data-action=notifications]')!.getAttribute('aria-label') === '알림 0개');
         const unread = await f.request('/notifications/unread-count', { headers: { Authorization: `Bearer ${token}` } }); assert.equal(unread.body.data.count, 0);
         assert.ok((await f.request('/notifications/unread-count', { headers: { Cookie: member.cookie } })).body.data.count > 0);
         stage = 'member-read-all-mobile';
         await adminPage.locator('header [data-action=notifications]').click();
         await adminPage.locator('.notification-panel').getByRole('button', { name: '모두 읽음', exact: true }).click();
-        await adminPage.waitForFunction(() => document.querySelector('header [data-action=notifications]')!.textContent === '알림 0');
+        await adminPage.waitForFunction(() => document.querySelector('header [data-action=notifications]')!.getAttribute('aria-label') === '알림 0개');
         await adminPage.setViewportSize({ width: 320, height: 740 });
         const box = await adminPage.locator('.notification-panel').boundingBox(); assert.ok(box && box.x >= 0 && box.x + box.width <= 320);
       } catch (error) { throw new Error(`알림 브라우저 검사 실패: stage=${stage}, type=${error instanceof Error ? error.name : 'UnknownError'}`); }
@@ -466,7 +468,7 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
         assert.ok((await root.locator('.widget-conversation').innerText()).includes(previousText));
         assert.equal(await root.locator('.re-request-box').isHidden(), true);
         stage = 'admin-review-again';
-        await adminPage.locator('.filters > button').click();
+        await adminPage.getByRole('button', { name: '새로고침', exact: true }).click();
         await adminPage.waitForFunction(() => document.querySelector('.feedback-status')?.textContent?.includes('재요청'));
         assert.equal(await adminPage.locator('.assignment-form option[value=progress]').isDisabled(), true);
         await adminPage.locator('.assignment-form select').nth(0).selectOption('review');
@@ -490,6 +492,7 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
         await page.goto('http://127.0.0.1:5174');
         await page.locator('input[name=login_name]').fill(f.admin.loginName); await page.locator('input[name=password]').fill(f.password); await page.locator('form').getByRole('button').click();
         await page.locator('.feedback-list button').filter({ hasText: title }).click();
+        await page.getByRole('tab', { name: '수정 기록' }).click(); await page.getByRole('button', { name: '기록 추가' }).click();
         const form = page.locator('.evidence-form'); await form.waitFor();
         await form.locator('[name=root_cause]').fill('test-only root cause'); await form.locator('[name=change_summary]').fill('manual test record'); await form.locator('[name=verification]').fill('test-only command; exit=0; observed test result');
         await form.locator('[name=commit_hash]').fill('abcdef0123456789'); await form.locator('[name=requester_reply_draft]').fill('not sent, test-only reply draft');

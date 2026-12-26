@@ -10,46 +10,29 @@
 <body>
 <div class="layout">
 <a class="skip-main" href="#main">본문으로 이동</a>
-<header class="topbar">
-  <span class="brand">Feedback Hub</span>
-  <nav aria-label="체험 메뉴"><a class="selected" aria-current="page" href="./">피드백 목록</a><a href="./overview.html">사용 흐름</a></nav>
-  <span class="account demo">체험용 예시 데이터</span>
-</header>
-<main id="main" tabindex="-1">
-<div class="workspace">
-<aside class="project-rail"><strong>내 프로젝트</strong></aside>
-<section class="feedback-board">
-  <div class="crumb"></div>
-  <h1>피드백 관리 <small aria-live="polite"></small></h1>
-  <div class="view-tabs" role="group" aria-label="피드백 표시 방식">
-    <button aria-pressed="true">보드</button>
-    <button aria-pressed="false">목록</button>
-  </div>
-  <a class="demo-link" href="./overview.html#flow">접수 과정 보기</a>
+<aside class="sidebar">
+  <div class="brand">Feedback Hub</div>
+  <nav aria-label="체험 메뉴"><a aria-current="page" href="./"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>피드백</span></a><ul id="projects"></ul><a href="./overview.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM10 5v14"/></svg><span>사용 흐름</span></a></nav>
+</aside>
+<header class="topbar"><h1><span>피드백 체험</span><i aria-hidden="true">›</i><b id="path"></b></h1><select class="mobile-project" id="project" aria-label="프로젝트"></select><span class="chip">예시 데이터</span></header>
+<main id="main" tabindex="-1"><section class="feedback-board">
   <div class="filters">
-    <form class="search"><label>검색<input type="search" placeholder="피드백 검색" maxlength="160"></label><button type="submit" aria-label="검색" title="검색"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button></form>
-    <label class="mobile-project">프로젝트<select id="project"></select></label>
-    <label>상태 필터<select id="status"></select></label>
-    <label>유형 필터<select id="kind"></select></label>
-    <label>담당자 필터<select id="member"></select></label>
-    <button type="button" id="reset">초기화</button>
+    <select id="status" aria-label="상태"></select><select id="kind" aria-label="유형"></select><select id="member" aria-label="담당자"></select>
+    <div class="search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13M15.5 15.5 20 20"/></svg><input type="search" aria-label="피드백 검색" placeholder="피드백 검색" maxlength="160"></div>
+    <div class="segmented" role="group" aria-label="보기"><button type="button" aria-label="보드" aria-pressed="true"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v11h-4z"/></svg></button><button type="button" aria-label="목록" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
   </div>
-  <noscript>예시를 살펴보려면 자바스크립트를 켜 주세요.</noscript>
-  <div class="feedback-columns">
-    <section aria-label="피드백 목록">
-      <div id="results"></div>
-      <p id="empty" hidden>조건에 맞는 피드백이 없습니다. 필터를 초기화해 보세요.</p>
-    </section>
-    <section class="feedback-detail" aria-label="피드백 상세" tabindex="-1">
-      <button class="close-detail" aria-label="상세 닫기">×</button><h2></h2><p class="feedback-status"></p>
-      <p class="feedback-content"></p>
-      <dl><dt>담당자</dt><dd id="owner"></dd><dt>접수 환경</dt><dd id="source"></dd></dl>
-      <h3>최근 댓글</h3><p id="reply"></p>
-    </section>
-  </div>
+  <noscript>예시를 보려면 자바스크립트를 켜 주세요.</noscript>
+  <div id="results"></div>
+  <div class="empty" id="empty" hidden><p>조건에 맞는 피드백이 없습니다.</p><button type="button" id="reset">조건 초기화</button></div>
+  <div class="pager"><span role="status"></span></div>
+</section></main>
+<section class="side-panel" aria-label="피드백 상세" tabindex="-1" hidden>
+  <header><h2></h2><button type="button" class="icon-button" id="close" aria-label="상세 닫기"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <div class="feedback-status"></div>
+  <dl class="facts"><div><dt>담당자</dt><dd id="owner"></dd></div><div><dt>접수 환경</dt><dd id="source"></dd></div></dl>
+  <p class="feedback-content"></p>
+  <h3>최근 댓글</h3><p id="reply"></p>
 </section>
-</div>
-</main>
 </div>
 <script>
 const examples = [
@@ -65,105 +48,101 @@ const examples = [
   ['파일 정리 도구','진행 중','개선 제안','지호','정리 전에 파일 수를 보여 주세요','적용 전에 이동할 파일의 개수를 먼저 확인하고 싶습니다.','CLI · Linux','확인 단계에 대상 파일 수를 추가하고 있습니다.']
 ]
 const find = selector => document.querySelector(selector)
-const fields = [...document.querySelectorAll('select')]
-const input = find('input')
-const list = find('#results')
-const columns = find('.feedback-columns')
-const tabs = [...document.querySelectorAll('.view-tabs button')]
-let board = true
+const fields = [...document.querySelectorAll('select')].sort((a,b) => ['project','status','kind','member'].indexOf(a.id) - ['project','status','kind','member'].indexOf(b.id))
+const input = find('input'), list = find('#results'), panel = find('.side-panel'), tabs = [...document.querySelectorAll('.segmented button')]
 const states = {'접수':'received','검토 중':'review','진행 중':'progress','반영됨':'done'}
-const detail = find('.feedback-detail')
+const kinds = {'버그':'bug','개선 제안':'improvement','AI 품질':'ai'}
+let board = true
+const element = (tag, className, text = '', data = {}) => {
+  const node = Object.assign(document.createElement(tag), { className, textContent: text })
+  Object.assign(node.dataset, data)
+  return node
+}
+const chip = state => element('span', 'chip', state, { state: states[state] })
+const kind = name => element('span', 'kind', name, { kind: kinds[name] })
 function options(index, rows, label) {
   const values = [...new Set(rows.map(row => row[index]))]
-  fields[index].replaceChildren(...values.map(value => new Option(value,value)))
-  if (label) fields[index].prepend(new Option(label,'',true,true))
+  fields[index].replaceChildren(...(label ? [new Option(label, '')] : []), ...values.map(value => new Option(value, value)))
 }
-function selectRow(row, button) {
-  columns.classList.add('inspecting')
-  for (const item of list.querySelectorAll('button')) item.setAttribute('aria-pressed',String(item === button))
-  find('.feedback-detail h2').textContent = row[4]
-  find('.feedback-status').textContent = row[2] + ' · ' + row[1]
-  find('.feedback-content').textContent = row[5]
+function close() {
+  const active = list.querySelector('[aria-pressed=true]')
+  panel.hidden = true
+  delete find('.feedback-board').dataset.panel
+  active?.setAttribute('aria-pressed', 'false')
+  active?.focus()
+}
+function open(row, button) {
+  for (const item of list.querySelectorAll('button')) item.setAttribute('aria-pressed', String(item === button))
+  panel.querySelector('h2').textContent = row[4]
+  panel.querySelector('.feedback-status').replaceChildren(chip(row[1]), kind(row[2]))
+  panel.querySelector('.feedback-content').textContent = row[5]
   find('#owner').textContent = row[3]
   find('#source').textContent = row[6]
   find('#reply').textContent = row[7]
+  panel.hidden = false
+  find('.feedback-board').dataset.panel = ''
+  panel.focus()
+}
+function cards(rows) {
+  const items = element('ul', board ? 'feedback-list' : 'feedback-list rows')
+  for (const row of rows) {
+    const item = element('li'), button = element('button', 'card'), top = element('span', 'card-top'), foot = element('span', 'card-foot')
+    button.type = 'button'
+    button.setAttribute('aria-pressed', 'false')
+    top.append(kind(row[2]), ...(board ? [] : [chip(row[1])]))
+    foot.append(element('span', '', row[3]), element('span', '', row[6].split(' · ')[0]))
+    button.append(top, element('strong', '', row[4]), foot)
+    button.onclick = () => open(row, button)
+    item.append(button)
+    items.append(item)
+  }
+  return items
 }
 function render() {
   const query = input.value.trim().toLowerCase()
-  const rows = examples.filter(row => fields.every((field,i) => !field.value || row[i] === field.value)
-    && row.slice(4,6).join(' ').toLowerCase().includes(query))
-  find('small').textContent = rows.length + '건'
+  const rows = examples.filter(row => fields.every((field, index) => !field.value || row[index] === field.value) && row.slice(4, 6).join(' ').toLowerCase().includes(query))
+  panel.hidden = true
+  delete find('.feedback-board').dataset.panel
+  find('.pager span').textContent = (rows.length ? 1 : 0) + '–' + rows.length + ' / ' + rows.length + '건'
   find('#empty').hidden = rows.length > 0
-  columns.classList.remove('inspecting')
-  find('.crumb').textContent = '프로젝트　/　' + fields[0].value
-  for (const item of document.querySelectorAll('.project-rail button')) item.setAttribute('aria-pressed',String(item.value === fields[0].value))
-  list.replaceChildren()
-  for (const state of board ? Object.keys(states) : ['']) {
-    const group = state ? rows.filter(row => row[1] === state) : rows
-    if (!rows.length || fields[1].value && !group.length) continue
-    const lane = document.createElement('section')
-    const cards = document.createElement('ul')
-    cards.className = 'feedback-list'
-    if (board) {
-      lane.className = 'lane'
-      lane.innerHTML = '<h3 data-state="'+states[state]+'">'+state+' <span>'+group.length+'</span></h3>'
-      if (!group.length) lane.insertAdjacentHTML('beforeend','<p>피드백 없음</p>')
-    }
-    lane.append(cards)
-    list.append(lane)
-    for (const row of group) {
-      const li = document.createElement('li')
-      const button = document.createElement('button')
-      button.innerHTML = '<span class="card-type"></span><strong></strong><span class="card-meta"><b></b></span>'
-      button.setAttribute('aria-pressed','false')
-      button.firstChild.dataset.kind = {'버그':'bug','개선 제안':'improvement','AI 품질':'ai'}[row[2]]
-      button.firstChild.textContent = row[2] + ' · ' + row[6].split(' · ')[0]
-      button.querySelector('strong').textContent = row[4]
-      button.querySelector('b').textContent = row[1]
-      button.querySelector('b').dataset.state = states[row[1]]
-      button.lastChild.append(row[3])
-      button.onclick = () => {
-        selectRow(row,button)
-        detail.focus()
-      }
-      li.append(button)
-      cards.append(li)
-    }
-  }
+  find('#path').textContent = fields[0].value
+  for (const button of document.querySelectorAll('#projects button')) button.setAttribute('aria-pressed', String(button.textContent === fields[0].value))
+  list.className = board && rows.length ? 'lanes' : ''
+  if (!board || !rows.length) return list.replaceChildren(...(rows.length ? [cards(rows)] : []))
+  list.replaceChildren(...Object.keys(states).filter(state => !fields[1].value || fields[1].value === state).map(state => {
+    const group = rows.filter(row => row[1] === state), lane = element('section', 'lane'), heading = element('h2')
+    heading.append(chip(state), element('span', '', group.length + '건'))
+    lane.append(heading, cards(group))
+    return lane
+  }))
 }
 function reset() {
   const rows = examples.filter(row => row[0] === fields[0].value)
-  options(1,rows,'전체 상태')
-  options(2,rows,'전체 유형')
-  options(3,rows,'전체 담당자')
+  options(1, rows, '전체 상태')
+  options(2, rows, '전체 유형')
+  options(3, rows, '전체 담당자')
   input.value = ''
   render()
 }
-options(0,examples)
-for (const option of fields[0].options) {
-  const button = document.createElement('button')
-  button.value = option.value
-  button.innerHTML = '<i aria-hidden="true"></i>'
-  button.firstChild.textContent = option.value[0]
-  button.append(option.value)
-  button.onclick = () => { fields[0].value = option.value; reset() }
-  find('.project-rail').append(button)
+options(0, examples)
+for (const { value } of fields[0].options) {
+  const item = element('li'), button = element('button', '', value)
+  button.type = 'button'
+  button.onclick = () => { fields[0].value = value; reset() }
+  item.append(button)
+  find('#projects').append(item)
 }
-tabs.forEach((tab,index) => tab.onclick = () => {
+tabs.forEach((tab, index) => tab.onclick = () => {
   board = index === 0
-  tabs.forEach(item => item.setAttribute('aria-pressed',String(item === tab)))
+  tab.parentElement.style.setProperty('--index', index)
+  tabs.forEach(item => item.setAttribute('aria-pressed', String(item === tab)))
   render()
 })
-find('.close-detail').onclick = () => {
-  columns.classList.remove('inspecting')
-  const active = list.querySelector('[aria-pressed=true]')
-  active?.setAttribute('aria-pressed','false')
-  active?.focus()
-}
+find('#close').onclick = close
+document.onkeydown = event => { if (event.key === 'Escape' && !panel.hidden) close() }
 fields[0].onchange = reset
 fields.slice(1).forEach(field => field.onchange = render)
 find('#reset').onclick = reset
-find('form').onsubmit = event => { event.preventDefault(); render() }
 input.oninput = render
 reset()
 </script>

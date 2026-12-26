@@ -4,14 +4,14 @@ import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
 import pg from 'pg';
-import { parse } from 'dotenv';
+import { parseEnv } from 'node:util';
 import { sanitizeSnapshot, snapshotHtml } from '@feedback-hub/contracts';
 import { assertRuntimeDatabaseRole } from '../apps/api/dist/db.js';
 import { createBackup, restoreBackup, verifyBackup, readBackupConfig, backupPlan } from '../scripts/backup.mjs';
 
 test('실제 PostgreSQL·첨부의 스냅샷 백업·격리 복원·실패 보존', async t => {
   assert.equal(process.env.BACKUP_INTEGRATION_TEST, 'true', '새 격리 복원 DB 생성과 검증 자료 보존을 명시해 주세요.');
-  const env = parse(await readFile('.env'));
+  const env = parseEnv(await readFile('.env', 'utf8'));
   assert.notEqual(env.NODE_ENV, 'production');
   const source = new URL(env.MAINTENANCE_DATABASE_URL);
   assert.equal(source.hostname, '127.0.0.1');

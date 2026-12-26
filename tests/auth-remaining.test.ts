@@ -78,8 +78,8 @@ test('작업 2 남은 인증·권한 검증', async (t) => {
         await page.locator('input[name=login_name]').fill(user.loginName);
         await page.locator('input[name=password]').fill(f.password);
         await page.locator('form').getByRole('button').click();
-        await page.locator('header button[data-action=logout]').waitFor();
-        const bodyText = await page.locator('main').innerText();
+        await page.locator('[data-action=logout]').waitFor();
+        const bodyText = await page.locator('body').innerText();
         assert.ok(bodyText.includes(own.key));
         assert.ok(!bodyText.includes(other.key));
         stage = 'role-and-project';
@@ -100,7 +100,7 @@ test('작업 2 남은 인증·권한 검증', async (t) => {
           assert.equal(actual, status);
         }
         stage = 'logout-replay';
-        await page.locator('header button[data-action=logout]').click();
+        await page.locator('[data-action=logout]').click();
         await page.locator('input[name=login_name]').waitFor();
         const replay = await context.request.get(`${f.apiOrigin}/api/v1/auth/me`, { headers: { Cookie: oldCookie } });
         assert.equal(replay.status(), 401);
@@ -117,10 +117,12 @@ test('작업 2 남은 인증·권한 검증', async (t) => {
           await page.locator('.notification-panel').waitFor();
           await page.keyboard.press('Escape');
           assert.equal(await bell.getAttribute('aria-expanded'), 'false');
-          await page.getByRole('searchbox', { name: '검색' }).focus();
+          await page.getByRole('searchbox', { name: '피드백 검색' }).focus();
           await page.keyboard.press('Tab');
-          assert.ok(await page.locator('.search button').evaluate(el => el === document.activeElement));
+          assert.ok(await page.getByRole('button', { name: '보드', exact: true }).evaluate(el => el === document.activeElement));
           await context.clearCookies();
+          await page.keyboard.press('Shift+Tab');
+          await page.keyboard.type('만료 확인');
           await page.keyboard.press('Enter');
           await page.locator('input[name=login_name]').waitFor();
           assert.match(await page.locator('[role=alert]').innerText(), /세션이 만료/);
@@ -137,6 +139,7 @@ test('작업 2 남은 인증·권한 검증', async (t) => {
         await page.locator('input[name=password]').fill(f.password);
         await page.keyboard.press('Enter');
         await page.locator('a[href="#projects"]').press('Enter');
+        await page.locator('.project-list button').first().press('Enter');
         await page.locator('.project-detail').waitFor();
       };
       await enterProject(f.admin.loginName);

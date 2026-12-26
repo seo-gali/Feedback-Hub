@@ -144,7 +144,7 @@ test('구 데이터 마이그레이션부터 브라우저·Codex·Rust까지 프
   await page.getByRole('button', { name: '프로젝트 수정' }).click(); await page.getByLabel('설명', { exact: true }).fill('검색 가능한 통합 프로젝트');
   await page.getByRole('button', { name: '프로젝트 저장' }).click();
   await expect(page.getByText('검색 가능한 통합 프로젝트')).toBeVisible();
-  await page.getByLabel('프로젝트 검색').fill('검색 가능한'); await page.getByRole('button', { name: '검색', exact: true }).click();
+  await page.getByLabel('프로젝트 검색').fill('검색 가능한');
   await expect(page.getByRole('region', { name: '프로젝트 목록' }).getByRole('button')).toHaveCount(1);
   assert.equal((await request(`${dashboard}&q=검색`, 'GET', outsider).then((res) => res.json())).data.length, 0);
   assert.equal((await request(`/projects/${key}`, 'PATCH', admin, { name: fixture, project_type: 'desktop', expected_version: 1 })).status, 409);
@@ -213,7 +213,7 @@ test('구 데이터 마이그레이션부터 브라우저·Codex·Rust까지 프
   await page.getByRole('button', { name: '피드백 보기' }).click();
   await expect(page.getByRole('button', { name: /웹 공통 접수/ })).toBeVisible();
   await page.getByRole('button', { name: /Rust 네이티브 접수/ }).click();
-  await expect(page.getByText('2.7.1', { exact: true })).toBeVisible(); await expect(page.getByText(/reviewed.txt/)).toBeVisible();
+  await expect(page.getByText('2.7.1', { exact: true })).toBeVisible(); await page.getByRole('tab', { name: /^자료/ }).click(); await expect(page.getByText('reviewed.txt', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: '이미지 보기' }).first().click();
   await expect(page.getByAltText('저장 당시 화면 자료')).toBeVisible();
   await page.locator('.assignment-form select').first().selectOption('review');

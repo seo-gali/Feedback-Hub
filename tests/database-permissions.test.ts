@@ -3,17 +3,16 @@ import { once } from 'node:events';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { config as loadEnv } from 'dotenv';
 import pg from 'pg';
 import { argon2id, hash } from 'argon2';
 import { SignJWT } from 'jose';
 import { createApp } from '../apps/api/src/app.js';
 import { assertRuntimeDatabaseRole } from '../apps/api/src/db.js';
-import { readDatabaseUrl, readMaintenanceDatabaseUrl } from '../apps/api/src/config.js';
+import { readDatabaseUrl, readMaintenanceDatabaseUrl, loadLocalEnv } from '../apps/api/src/config.js';
 import { secretRedactor } from '../apps/api/src/redaction.js';
 import { regressionTestEnv } from './helpers/operational-env.js';
 
-loadEnv({ path: new URL('../.env', import.meta.url) });
+loadLocalEnv();
 
 test('제한 DB 계정의 실제 접속·차단·전체 API 흐름', async t => {
   const database = process.env.DB_PERMISSION_TEST_DATABASE;
@@ -94,7 +93,8 @@ test('제한 DB 계정의 실제 접속·차단·전체 API 흐름', async t => 
   const login = async (user: typeof users[number]) => {
     const result = await request('/auth/login', 'POST', { login_name: user.loginName, password });
     assert.equal(result.status, 200);
-    return { Cookie: result.headers.get('set-cookie')!.split(';')[0], 'X-CSRF-Token': result.body.data.csrf_token };
+    const { data } = result.body;
+    return { Cookie: result.headers.get('set-cookie')!.split(';')[0], 'X-CSRF-Token': data.csrf_token };
   };
   const admin = await login(users[0]), member = await login(users[1]), outsider = await login(users[2]);
   const now = Math.floor(Date.now() / 1000);
@@ -142,8 +142,8 @@ test('제한 DB 계정의 실제 접속·차단·전체 API 흐름', async t => 
     checks.push('Actual runtime pool: asset hash, static snapshot, evidence, ZIP hash, workflow/re-request and logout replay denial');
   });
   await t.test('관리 접속 URL과 비밀번호를 자료에서 마스킹', () => {
-    const password = 'test-only-maintenance-secret-48';
-    const url = `postgresql://test-only:${password}@127.0.0.1/test_only`;
+    const password = randomBytes(24).toString('hex');
+    const url = Object.assign(new URL('postgresql://test-only@127.0.0.1/test_only'), { password }).href;
     const redact = secretRedactor({ MAINTENANCE_DATABASE_URL: url });
     assert.ok(!redact.text(url + ' ' + password).includes(password));
     assert.equal(redact.contains(Buffer.from(password)), true);

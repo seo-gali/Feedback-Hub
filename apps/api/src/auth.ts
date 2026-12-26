@@ -40,6 +40,21 @@ export function checkCsrf(req: Request, actor: Extract<Actor, { type: 'session' 
   }
 }
 
+async function requesterIdentity(pool: Pool, provider: string, subject: string): Promise<{ id: string; display_name: string }> {
+  const find = async (database: Pick<Pool, 'query'>) => (await database.query(
+    `SELECT u.id,u.display_name FROM user_identities i JOIN users u ON u.id=i.user_id
+     WHERE i.provider=$1 AND i.external_subject=$2`, [provider, subject]
+  )).rows[0];
+  return await find(pool) ?? transaction(pool, async (client) => {
+    await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [JSON.stringify([provider, subject])]);
+    const existing = await find(client);
+    if (existing) return existing;
+    const { rows } = await client.query('INSERT INTO users(external_subject,display_name) VALUES($1,$2) RETURNING id,display_name', [`${provider}:${subject}`, '의뢰자']);
+    await client.query('INSERT INTO user_identities(provider,external_subject,user_id) VALUES($1,$2,$3)', [provider, subject, rows[0].id]);
+    return rows[0];
+  });
+}
+
 export async function authenticate(req: Request, pool: Pool, env: Readonly<Record<string, string | undefined>>): Promise<Actor> {
   if (req.headers.authorization !== undefined) {
     const match = /^Bearer ([A-Za-z0-9_.-]+)$/.exec(req.headers.authorization);
@@ -67,27 +82,12 @@ export async function authenticate(req: Request, pool: Pool, env: Readonly<Recor
       }));
     } catch { throw unauthorized(); }
     const now = Math.floor(Date.now() / 1000);
-    if (typeof claims.sub !== 'string' || !claims.sub.trim() || claims.sub.length > 256 ||
+    if (typeof claims.sub !== 'string' || !claims.sub.trim() || claims.sub.length > 256 || !claims.sub.isWellFormed() ||
         !Number.isSafeInteger(claims.iat) || !Number.isSafeInteger(claims.exp) ||
         claims.iat! > now || claims.exp! <= claims.iat! || claims.exp! - claims.iat! > 300 ||
         claims.project_key !== untrusted.project_key) throw unauthorized();
 
-    const user = await transaction(pool, async (client) => {
-      const key = JSON.stringify([integration.provider_key, claims.sub]);
-      await client.query('SELECT pg_advisory_xact_lock(hashtextextended($1, 0))', [key]);
-      const { rows } = await client.query(
-        `SELECT u.id, u.display_name FROM user_identities i JOIN users u ON u.id=i.user_id
-         WHERE i.provider=$1 AND i.external_subject=$2`, [integration.provider_key, claims.sub]
-      );
-      if (rows[0]) return rows[0];
-      const { rows: created } = await client.query(
-        'INSERT INTO users(external_subject,display_name) VALUES($1,$2) RETURNING id,display_name',
-        [`${integration.provider_key}:${claims.sub}`, '의뢰자']
-      );
-      await client.query('INSERT INTO user_identities(provider,external_subject,user_id) VALUES($1,$2,$3)',
-        [integration.provider_key, claims.sub, created[0].id]);
-      return created[0];
-    });
+    const user = await requesterIdentity(pool, integration.provider_key, claims.sub);
     return { type: 'requester', userId: user.id, displayName: user.display_name, projectId: integration.project_id };
   }
 

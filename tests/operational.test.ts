@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { test } from 'node:test';
 import express from 'express';
 import pg from 'pg';
-import { parse } from 'dotenv';
+import { parseEnv } from 'node:util';
 import { argon2id, hash } from 'argon2';
 import { SignJWT } from 'jose';
 import { sanitizeSnapshot, snapshotHtml } from '@feedback-hub/contracts';
@@ -16,7 +16,7 @@ import { readDatabaseUrl, readMaintenanceDatabaseUrl } from '../apps/api/src/con
 import { regressionTestEnv } from './helpers/operational-env.js';
 
 test('운영 보완의 실제 제한 계정·다중 연결 API 통합', async t => {
-  const environment = parse(await readFile(new URL('../.env', import.meta.url), 'utf8'));
+  const environment = parseEnv(await readFile(new URL('../.env', import.meta.url), 'utf8'));
   const database = process.env.OPERATIONAL_TEST_DATABASE;
   assert.ok(database && /^feedback_restore_[a-f0-9]+_2$/.test(database), '준비된 격리 복원 DB를 OPERATIONAL_TEST_DATABASE로 지정해 주세요.');
   assert.notEqual(environment.NODE_ENV, 'production');
@@ -68,7 +68,8 @@ test('운영 보완의 실제 제한 계정·다중 연결 API 통합', async t 
   const login = async (index = 0) => {
     const result = await request(bases[0], '/auth/login', 'POST', { login_name: users[index].login, password });
     assert.equal(result.status, 200);
-    return { Cookie: result.headers.get('set-cookie')!.split(';')[0], 'X-CSRF-Token': result.body.data.csrf_token as string };
+    const { data } = result.body;
+    return { Cookie: result.headers.get('set-cookie')!.split(';')[0], 'X-CSRF-Token': data.csrf_token as string };
   };
   const admin = await login(), member = await login(1), outsider = await login(2);
   const project = async () => {

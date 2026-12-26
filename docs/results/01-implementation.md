@@ -678,3 +678,65 @@ AGENTS.md, scripts/workflow-local.mjs, CHATGPT_HANDOFF.md, 28-workflow-shortcuts
 - 첫 전체 실행은 세션 연결 중단으로 종료 코드를 확인하지 못했다. 격리 DB 유휴 상태와 잠금 확인 후 기존 회수 절차로 임시 권한 제거를 검증했다. pnpm verify:full 재실행 종료 0, 34/34 통과. report-9fdfe10c-5fe9-4e1f-9ef3-3e4b67e7b19f.md 보존.
 - pnpm git:check 첫 검사 종료 1. 빈 설정 옆 변수명, 코드 참조와 예시 문자열이 패턴에 걸렸다. 설정 순서와 변수 참조를 정리하고 테스트 입력을 무작위로 생성했다. 검사 규칙은 유지했다. 원본 글꼴 라이선스 22행 공백은 해시 보존을 위해 유지했다.
 - 최종 pnpm verify:full 종료 0, 34단계 통과, 실패와 미실행 0, DB 권한 검사와 회수 확인. .local/workflow/report-69dc0792-cd33-4be9-929a-1be2a250dcac.md 보존. 완료한 두 세션 모두 pnpm clean:session으로 정리했다.
+
+## 2026-12-23 BoilerOps Agent 실사용 연동 준비
+
+로컬 Hub에는 `boiler-ops-agent`가 등록돼 있다. 실행 계정의 읽기 전용 트랜잭션에서 활성 issuer·audience·환경 변수 이름 매핑과 관리자 소속을 확인했다. 5173 출처도 허용돼 있다. **BoilerOps 원본 반영과 실사용 접수는 보류 상태다.** 원본 의존성·잠금 파일 수정과 두 서버의 연동 전용 비밀값 확인 및 누락분 설정에 명시적 승인이 필요하다. 원본과 실제 설정, 기존 컨테이너·볼륨은 그대로 두었다. Git 커밋·푸시·배포는 하지 않았다.
+
+### 반영 후보와 확인 범위
+
+- 이 기록과 [v4 통합 패치](boiler-ops-feedback-integration-v4.patch), [15개 경로의 변경 전후 SHA-256 및 SDK SRI](37-boiler-ops-manifest.json)를 추가했다. 원본은 `D:\01_Programming\04_AI\01_Agent\boiler-ops-agent`, HEAD는 `36186b58e965cff0bae0e8cbb6191433bcba2cc0`이다. v4는 깨끗한 원본에 단독으로 적용하는 후보이다. v3 및 후속 프록시 패치와 중복 적용하지 않는다.
+- v3의 FastAPI 세션 검증과 5분 이내 JWT, React 위젯, PyJWT 2.15.1과 uv.lock, 검증 스크립트를 유지했다. [프록시 변경](36-reliability.md)과 현재 SDK `widget-32086d354aba.iife.js`를 합쳤다. 서버 전용 프록시 키를 생략하면 루프백 IP 제한을 공유한다. [기존 PyJWT 출처와 해시](boiler-ops-pyjwt-resource.json)를 보존했다. 패치에는 실제 비밀값이 없다.
+- `pnpm context --start`는 샌드박스 접근 거부로 종료 1 후 승인된 재실행에서 종료 0, `pnpm preflight` 종료 0. `pnpm doctor`는 pnpm 자체 진단을 실행했다. `node scripts/workflow-ops.mjs doctor`는 잘못된 진입점이었다. 프로젝트 명령 `node scripts/workflow.mjs doctor`는 초기 서버 미가동과 테스트 DB 대상 미전달로 종료 1이었다.
+- `node scripts/workflow.mjs boilerops <원본> packages/widget/dist/widget.iife.js`는 이전 v3 고정 SDK와 달라 종료 1. v3의 기록된 SDK로 동일 검사를 실행해 종료 0, 6/6 통과했다. 기존 검사 기준은 변경하지 않았다. v4는 별도로 검증했다. `node .local/boiler37-package.mjs` 종료 0. 원본 변경 0건, 원본 `git apply --check`와 격리 사본 적용 후 15개 파일 해시 일치. 전역 Git ignore 읽기 경고가 있었으나 소유권 예외는 추가하지 않았다.
+- `node .local/boiler37-prepare.mjs`에서 실행 리소스 8,161개를 재검증했다. 격리 사본의 후속 패치가 LF와 CRLF 차이로 처음 종료 1, 명령 단위로 줄바꿈을 맞춰 종료 0. Vite 설정이 이전 검증 해시와 일치했다. 격리본 `python -X utf8 scripts/check-feedback.py`, `node node_modules/typescript/bin/tsc --noEmit -p tsconfig.json`, `node node_modules/vite/bin/vite.js build` 각각 종료 0.
+- `node --import tsx --test .local/boiler37-http.e2e.ts` 종료 0, 1/1 통과. 임시 사용자와 프로젝트, FastAPI 격리 상태, Vite preview, Hub API, PostgreSQL 전용 DB의 롤백 트랜잭션을 사용했다. SDK SRI, 익명 차단, 로그인, 접수 201과 상세 200, 화면·버전 저장, Admin API 조회·배정·상태 변경, 공개 댓글·멘션과 요청자 알림, 재요청, ZIP 응답과 파일 서명, 증빙 저장, 로그아웃 후 프록시 재접수와 토큰 재발급 401을 확인했다. 로그아웃 검사는 호스트 프록시 경로에 한한다. 증거는 `.local/workflow/boiler37-8f54f14e-bfe2-4c50-82c0-5f86465deaf8.json`이다.
+
+### 제한과 로컬 실행
+
+- Chrome이 159.0.8154.110에서 .113으로 변경돼 267개 리소스를 대조할 수 없었다. `node scripts/workflow.mjs integrity`, `pnpm verify:changed`, `pnpm verify:full` 각각 종료 1. 동일 브라우저 검증 3회 실패로 추가 재시도는 중단했다. `pnpm diagnose --verify`는 변경 검사의 테스트 DB 대상 누락도 보고했다. 전체 검사에서는 격리 DB 대상 확인이 통과했다. 전체 2단계 통과, 1단계 실패, 31단계 미실행. 임시 권한 부여 전 중단. `pnpm report --verify`로 `.local/workflow/report-45df8446-4998-458a-a9a4-acfe0c5858ef.md`를 남겼다. `pnpm clean:session` 목록 확인 후 `pnpm clean:session b25e4af0-e665-4c7f-ab18-98ba83101430` 종료 0. `node scripts/workflow.mjs clean:temp` 정리 가능 0건. `node scripts/check-comments.mjs`는 PowerShell 실행 제한 후 승인된 재실행 종료 0, 신규 주석 0개.
+- 새 Chrome의 무결성 검증과 실제 브라우저 E2E, 키보드·모바일·스크린리더, WebGL·그래프 캡처, 실제 호스트 로그인과 Kafka·AI·WebSocket 회귀는 미실행이다. 실제 사용자 데이터와 로그인 키는 사용하지 않았다.
+- 기존 Hub 빌드 등 50개 파일을 해시 대조한 뒤 `pnpm --filter @feedback-hub/api start`와 `pnpm --filter @feedback-hub/admin preview --host 127.0.0.1 --port 5174 --strictPort`를 시작했다. `node scripts/workflow.mjs smoke http://127.0.0.1:4000` 종료 0, API 상태와 Admin 제목 검사 종료 0. [로컬 Admin](http://127.0.0.1:5174/)에서 확인할 수 있다.
+
+## 2026-12-26 구조 정리, 부하 검증과 UI 재설계
+
+### 변경
+
+- API: `app.ts`를 조립만 맡기고 로그인·세션, 수정 기록, 오류 응답, 클라이언트 주소, 접수 맥락을 별도 모듈로 나눴다. Widget은 화면, 통신, 요소 선택, 멘션으로, Admin은 공용 부품(`ui.tsx`), 조회 훅(`useQuery.ts`), 화면별 파일로 나눴다. 댓글 정렬, 멘션, 날짜 표기는 `packages/contracts`를 함께 쓴다.
+- 의존성: `dotenv`는 Node 내장 `parseEnv`와 `loadEnvFile`로, `concurrently`는 `pnpm --parallel`로 바꿨다. Admin의 `rrweb-snapshot` 직접 선언과 루트 `workspaces`, 호출되지 않던 `scripts/tests-not-implemented.mjs`를 지웠다. 잠긴 패키지는 254개에서 229개로 줄었고 추가와 무결성 값 변경은 없다.
+- [새 패키지 기록](39-pnpm-resources.json)은 이전 기록의 해시와 일치한 파일만 옮겼다. pnpm이 로컬에서 만드는 `.bin` 실행 파일은 `generated`로 표시했다. [이전 기록](35-pnpm-resources.json)은 보존했다.
+- UI 기준은 [DESIGN.md](../../DESIGN.md)에 정리했다. 공개 체험 보드도 같은 `docs/board.css`를 쓴다.
+
+### 재현 후 고친 결함
+
+| 결함 | 조치 |
+|---|---|
+| 형식이 깨진 URL과 유니코드 입력이 500이거나 그대로 저장됨 | 400으로 거부 |
+| DB 연결 고갈이 500, 잠긴 행 대기가 20초 이상 지속 | 503 `DB_UNAVAILABLE`, 잠금 5초와 구문 15초 제한 |
+| 포트 충돌 시 종료 코드 0 | 종료 코드 1 |
+| 인수인계 ZIP 동시 24건에서 버퍼 1,000 MiB 증가 | 동시 2건으로 제한, 74 MiB |
+| 새 화면 작성 중 발견: 초안을 지운 뒤 내부 메모 탭에서 공개 댓글로 등록됨 | 빈 초안은 현재 탭의 공개 범위를 따름 |
+| 새 화면 작성 중 발견: 작성 창을 닫고 바로 다시 열면 지운 입력이 남음 | 열 때마다 입력을 새로 만듦 |
+
+### 검증
+
+- 변경 전 `pnpm verify:full` 종료 0, 34/34. 변경 후 첫 실행은 종료 1(통과 15, 실패 1, 미실행 20). 격리 사본에 `pnpm-workspace.yaml`이 빠져 `test:workflow-cli`가 실패했고 복사 목록을 고쳤다. 재실행 종료 0, 36/36, 미실행 0. `.local/workflow/report-af78abd5-6199-41dd-8f2a-932462b8260e.md`.
+- `tests/stress.e2e.test.ts`: 전용 임시 DB, 동시 작업 48개, 피드백 20,000건, 5xx와 연결 누수 없음. `tests/interaction.e2e.test.ts`: 카드 끌기, 저장 실패 복구, 키보드 멘션, 작성 중 닫기, 820px와 320px 가로 넘침. `pnpm verify:full`은 `--expose-gc` 없이 돌므로 힙 증가 판정은 별도 실행에서만 한다.
+- `pnpm dev`로 API와 Admin 동시 시작을 확인한 뒤 종료했다.
+- 1440px와 320px 캡처를 두 차례 검수했다. 마지막 배치 수정은 캡처 검수 대신 위치 측정으로 확인했다.
+
+### 미확인
+
+- `tests/project-integration.e2e.test.ts`는 전용 DB 컨테이너와 Rust 실행 파일이 필요해 종료 1이다. 화면 선택자는 새 구조에 맞춰 고쳤으나 실행으로 확인하지 못했다.
+- 스크린리더 실제 낭독, 200% 확대, 실제 한글 입력기 조합 중 Enter는 확인하지 못했다.
+- [v4 통합 패치](boiler-ops-feedback-integration-v4.patch)는 이전 위젯 번들을 고정한다. 새 위젯을 BoilerOps에 넣으려면 SDK 해시와 SRI를 다시 만들어야 한다.
+- 배포, 커밋, 푸시는 하지 않았다.
+
+## 다른 프로젝트 연동 스킬 (2026-12-26)
+
+- `skills/connect-feedback-hub`: 연동 절차와 서버 파일(Python, Node), 위젯 로더. `pnpm skill:install`로 다른 프로젝트에 설치한다.
+- `pnpm project:connect`: 프로젝트, 연동 인증, 공유 비밀값을 한 번에 등록한다. 다시 실행해도 기존 값을 유지한다.
+- 위젯에 CSS 변수 `--feedback-offset`을 추가해 호스트의 하단 고정 요소를 피한다.
+- `tests/connect.e2e.test.ts`: 등록, 설치, 접수, 로그아웃, 사용자 분리, Hub 중단을 확인한다.
+- `defect-relay` 사본에 적용해 접수, 캡처, 사용자 분리를 확인했고 기존 E2E 36개 항목이 통과했다. 원본 저장소와 운영 DB는 바꾸지 않았다.
+- `boiler-ops-agent`(현재 위치 `04_AI/07_AX`)에는 v4 연동이 스테이징되어 있고 이전 위젯을 쓴다. 위젯 교체는 실행하지 않았다.

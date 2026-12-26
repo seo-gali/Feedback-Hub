@@ -3,10 +3,6 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
   "engines": {
     "node": ">=26.15.1 <27.0.0"
   },
@@ -27,7 +23,7 @@
     "dev:check": "node scripts/workflow.mjs dev:check",
     "clean:temp": "node scripts/workflow.mjs clean:temp",
     "test:workflow-cli": "node --test tests/workflow-cli.e2e.test.mjs",
-    "dev": "concurrently -k -n API,ADMIN -c cyan,magenta \"pnpm --filter @feedback-hub/api run dev\" \"pnpm --filter @feedback-hub/admin run dev\"",
+    "dev": "pnpm --parallel --filter \"./apps/*\" run dev",
     "build": "pnpm run lint && pnpm --filter @feedback-hub/contracts run build && pnpm --filter @feedback-hub/widget run build && pnpm --filter @feedback-hub/api run build && pnpm --filter @feedback-hub/admin run build",
     "db:migrate": "pnpm --filter @feedback-hub/api run db:migrate",
     "db:check": "pnpm --filter @feedback-hub/api run db:check",
@@ -38,6 +34,8 @@
     "test:backup": "node --test tests/backup.test.mjs",
     "test:backup:integration": "node --test tests/backup-integration.test.mjs",
     "admin:bootstrap": "pnpm --filter @feedback-hub/api run admin:bootstrap",
+    "project:connect": "tsx apps/api/scripts/connect.ts",
+    "skill:install": "pnpm --filter @feedback-hub/contracts run build && pnpm --filter @feedback-hub/widget run build && node scripts/install-skill.mjs",
     "verify": "node scripts/verify-scaffold.mjs",
     "test:environment": "node --test tests/environment.test.mjs tests/setup.test.mjs",
     "test:db-permissions": "tsx --test tests/database-permissions.test.ts",
@@ -61,10 +59,12 @@
     "test:comment-policy": "node --test tests/comment-policy.test.mjs",
     "test:handoff": "tsx --test tests/zip.test.ts tests/handoff.test.ts",
     "test:e2e": "tsx --test tests/e2e.test.ts",
+    "test:interaction": "tsx --test tests/interaction.e2e.test.ts",
+    "test:connect": "tsx --test tests/connect.e2e.test.ts",
+    "test:stress": "tsx --test tests/stress.e2e.test.ts",
     "test": "node scripts/test-all.mjs"
   },
   "devDependencies": {
-    "concurrently": "^9.2.1",
     "typescript": "^5.9.3",
     "@playwright/test": "^1.65.1"
   }

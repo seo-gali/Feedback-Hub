@@ -227,3 +227,23 @@ export interface NotificationList {
 export interface ApiErrorResponse {
   error: { code: string; message: string };
 }
+
+export const FEEDBACK_KIND_LABELS: Record<FeedbackKind, string> = { bug: '버그', improvement: '개선 제안', ai: 'AI 품질', other: '기타' };
+
+const dateTime = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short' });
+export const formatDateTime = (value: string) => dateTime.format(new Date(value));
+
+export function conversationEntries(discussion: FeedbackDiscussion, visibility: FeedbackVisibility) {
+  const comments = discussion.items.filter((comment) => comment.visibility === visibility).map((comment) => ({ id: comment.id, at: comment.created_at, comment, event: undefined }));
+  const events = visibility === 'internal' ? [] : discussion.events.map((event) => ({ id: event.id, at: event.created_at, event, comment: undefined }));
+  return [...comments, ...events].sort((a, b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id));
+}
+
+export function mentionQuery(text: string, caret: number): string | null {
+  return /(?:^|\s)@([^\s@]*)$/.exec(text.slice(0, caret))?.[1] ?? null;
+}
+
+export function insertMention(text: string, caret: number, name: string) {
+  const before = text.slice(0, caret).replace(/@[^\s@]*$/, `@${name} `);
+  return { text: before + text.slice(caret).replace(/^ /, ''), caret: before.length };
+}

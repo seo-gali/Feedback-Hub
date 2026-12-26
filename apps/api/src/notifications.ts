@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import type { Pool } from 'pg';
 import type { Actor } from './auth.js';
-import { HttpError, queryInteger, uuid } from './http.js';
+import { HttpError, pagination, uuid } from './http.js';
 
 const joins = `FROM notifications n JOIN feedback f ON f.id=n.feedback_id JOIN projects p ON p.id=f.project_id
   LEFT JOIN feedback_comments c ON c.id=n.comment_id AND c.feedback_id=n.feedback_id LEFT JOIN users u ON u.id=n.actor_id`;
@@ -28,8 +28,7 @@ export function notificationsRouter(pool: Pool) {
     if (filter === 'assigned') conditions.push("n.type IN ('assigned','comment','re_requested')");
     if (filter === 'mentions') conditions.push("n.type='mention'");
     if (filter === 'unread') conditions.push('n.read_at IS NULL');
-    const limit = queryInteger(req.query.limit, 20, 100), page = queryInteger(req.query.page, 1, Number.MAX_SAFE_INTEGER), offset = (page - 1) * limit;
-    if (!Number.isSafeInteger(offset)) throw new HttpError(400, 'INVALID_INPUT', '페이지 범위를 확인해 주세요.');
+    const { limit, page, offset } = pagination(req.query);
     const where = conditions.join(' AND ');
     const total = (await pool.query(`SELECT count(*)::int AS total ${joins} WHERE ${where}`, values)).rows[0].total;
     values.push(limit, offset);

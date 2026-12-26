@@ -1,11 +1,10 @@
-import { config as loadEnv } from 'dotenv';
 import { fileURLToPath } from 'node:url';
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import pg from 'pg';
-import { readMaintenanceDatabaseUrl } from '../src/config.js';
+import { loadLocalEnv, readMaintenanceDatabaseUrl } from '../src/config.js';
 
-loadEnv({ path: fileURLToPath(new URL('../../../.env', import.meta.url)) });
+loadLocalEnv();
 
 const here = dirname(fileURLToPath(import.meta.url));
 const pool = new pg.Pool({ connectionString: readMaintenanceDatabaseUrl(process.env) });

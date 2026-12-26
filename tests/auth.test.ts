@@ -3,18 +3,16 @@ import { once } from 'node:events';
 import { randomBytes, randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { test } from 'node:test';
-import { config as loadEnv } from 'dotenv';
-import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { argon2id, hash } from 'argon2';
 import { SignJWT } from 'jose';
 import { createApp } from '../apps/api/src/app.js';
 import { bootstrapAdmin, readBootstrapEnvironment } from '../apps/api/src/bootstrap.js';
 import { digest } from '../apps/api/src/auth.js';
-import { readMaintenanceDatabaseUrl } from '../apps/api/src/config.js';
+import { readMaintenanceDatabaseUrl, loadLocalEnv } from '../apps/api/src/config.js';
 import { regressionTestEnv } from './helpers/operational-env.js';
 
-loadEnv({ path: fileURLToPath(new URL('../.env', import.meta.url)) });
+loadLocalEnv();
 
 test('실제 PostgreSQL 인증·권한 통합 검사 (생성 데이터는 트랜잭션 롤백)', async (t) => {
   const connectionString = readMaintenanceDatabaseUrl(process.env);

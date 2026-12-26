@@ -1,4 +1,12 @@
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
 type Environment = Record<string, string | undefined>;
+
+export function loadLocalEnv() {
+  const path = fileURLToPath(new URL('../../../.env', import.meta.url));
+  if (existsSync(path)) process.loadEnvFile(path);
+}
 
 export function readOperationalLimits(env: Environment) {
   const positiveInteger = (name: string, max = Number.MAX_SAFE_INTEGER) => {

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse } from 'dotenv';
+import { parseEnv } from 'node:util';
 
 export function matchedSecretNames(contents, secrets) {
   const matches = [];
@@ -16,7 +16,7 @@ export function matchedSecretNames(contents, secrets) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const root = fileURLToPath(new URL('../', import.meta.url));
-    const env = { ...parse(readFileSync(join(root, '.env'))), ...process.env };
+    const env = { ...parseEnv(readFileSync(join(root, '.env'), 'utf8')), ...process.env };
     const names = Object.keys(env).filter((name) => name === 'ADMIN_PW' || name === 'POSTGRES_PASSWORD' ||
       name === 'DATABASE_URL' || name === 'MAINTENANCE_DATABASE_URL' || name.startsWith('FEEDBACK_INTEGRATION_SECRET_'));
     for (const name of ['ADMIN_PW', 'DATABASE_URL', 'FEEDBACK_INTEGRATION_SECRET_BOILEROPS']) {

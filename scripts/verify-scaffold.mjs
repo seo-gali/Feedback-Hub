@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 
 const required = [
   'AGENTS.md', 'CODEX_TASK.md', 'DESIGN.md', '.project/plan.md',
@@ -13,7 +13,7 @@ const required = [
   'docs/results/01-implementation.md',
   'docs/templates/handoff-README.md',
   'docs/references/legacy-feedback-board.md',
-  '.env.example', 'docker-compose.yml',
+  '.env.example', 'docker-compose.yml', 'pnpm-workspace.yaml',
   'apps/api/sql/001_init.sql', 'apps/api/sql/002_feedback_workflow.sql', 'apps/api/sql/003_architecture.sql',
   'apps/api/src/index.ts', 'apps/admin/src/App.tsx',
   'docs/integrations/boiler-ops-agent.md',
@@ -23,8 +23,6 @@ const required = [
 ];
 
 const missing = required.filter((file) => !existsSync(file));
-const packageJson = JSON.parse(readFileSync('package.json', 'utf8'));
-if (!packageJson.workspaces?.length) missing.push('package.json(workspaces)');
 
 if (missing.length) {
   console.error('필수 파일 누락:', missing.join(', '));

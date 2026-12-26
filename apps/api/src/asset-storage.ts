@@ -2,7 +2,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { mkdir, lstat, open, unlink } from 'node:fs/promises';
 import { resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import type { PoolClient } from 'pg';
+import type { Pool, PoolClient } from 'pg';
+import { transaction } from './db.js';
 import { HttpError } from './http.js';
 import { assertProjectStorage } from './storage-quota.js';
 
@@ -10,7 +11,9 @@ export const tooLarge = () => new HttpError(413, 'TOO_LARGE', '파일 수·전�
 
 const workspace = fileURLToPath(new URL('../../../', import.meta.url));
 const assetColumns = 'id,original_filename,content_type,size_bytes::int,sha256,kind,visibility,created_at';
-const sha256 = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
+export const fileExtensions: Record<string, string> = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'application/json': 'json', 'text/html': 'html', 'text/plain': 'txt' };
+export const isImage = (contentType: string) => contentType.startsWith('image/');
+export const sha256 = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 
 export function privateStorageRoot(env: Readonly<Record<string, string | undefined>>) {
   const directory = resolve(workspace, env.PRIVATE_STORAGE_DIR ?? '.local/storage');
@@ -65,6 +68,26 @@ export async function saveAsset(client: PoolClient, root: string, createdFiles: 
   return { asset: rows[0], created: true };
 }
 
-export async function cleanNewFiles(files: string[]) {
-  for (const path of files) await unlink(path).catch(() => { console.error('New private file cleanup failed'); });
+export async function storingFiles<T>(pool: Pool, run: (client: PoolClient, createdFiles: string[]) => Promise<T>): Promise<T> {
+  const files: string[] = [];
+  let readyToCommit = false;
+  try {
+    return await transaction(pool, async (client) => {
+      const result = await run(client, files);
+      readyToCommit = true;
+      return result;
+    });
+  } catch (error) {
+    if (readyToCommit && files.length) console.error('Private files preserved: commit outcome unconfirmed');
+    else for (const path of files) await unlink(path).catch(() => { console.error('New private file cleanup failed'); });
+    throw error;
+  }
+}
+
+export async function feedbackImage(client: PoolClient, root: string, feedbackId: string, assetId: string, publicOnly = false) {
+  const { rows } = await client.query('SELECT * FROM feedback_assets WHERE id=$1 AND feedback_id=$2', [assetId, feedbackId]);
+  const asset = rows[0];
+  if (!asset || !isImage(asset.content_type) || (publicOnly && asset.visibility !== 'public')) return null;
+  await readStoredAsset(root, asset);
+  return asset as { object_key: string };
 }

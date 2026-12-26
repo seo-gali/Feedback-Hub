@@ -32,7 +32,7 @@ export async function prepareImage(file: File): Promise<CapturedEvidence> {
     const canvas = imageCanvas(bitmap.width, bitmap.height);
     canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
     await canvasPng(canvas);
-    return { canvas, partial: false, note: '직접 첨부 이미지입니다. 민감 영역을 드래그해 가린 뒤 최종 검토하세요.' };
+    return { canvas, partial: false, note: '' };
   } finally { bitmap.close(); }
 }
 
@@ -84,40 +84,78 @@ export function prepareScreen(target?: CaptureTarget): CapturedEvidence {
     result = imageCanvas(width, height); result.getContext('2d')!.drawImage(canvas, x, y, width, height, 0, 0, width, height);
   }
   return { canvas: result, dom, target, partial: true,
-    note: `DOM 기반 부분 캡처입니다. 이미지·차트·WebGL·폰트·줄바꿈은 원본과 다르거나 누락될 수 있습니다.${dom ? '' : ' DOM 생성은 실패해 구조 자료가 없습니다.'} 원본 시각 증거가 필요하면 직접 이미지를 첨부하세요.` };
+    note: `글자와 배경만 옮긴 부분 캡처입니다. 이미지와 차트는 직접 첨부해 주세요.${dom ? '' : ' 화면 구조 자료는 만들지 못했습니다.'}` };
 }
 
 
-export function maskControls(canvas: HTMLCanvasElement, changed: () => void) {
+const element = <K extends keyof HTMLElementTagNameMap>(tag: K, className = '', text = '') => {
+  const node = document.createElement(tag);
+  node.className = className; node.textContent = text;
+  return node;
+};
+
+export function maskEditor(canvas: HTMLCanvasElement, changed: () => void) {
+  const root = element('div', 'mask-editor'), stage = element('div'), marquee = element('div');
+  stage.style.cssText = 'position:relative;width:fit-content;max-width:100%;line-height:0;overflow:hidden';
+  marquee.style.cssText = 'position:absolute;pointer-events:none;background:#000c;outline:1px solid #fff';
+  marquee.hidden = true;
+  canvas.style.cssText = 'max-width:100%;height:auto;touch-action:none;cursor:crosshair';
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', '마스킹할 이미지 미리보기');
-  const group = document.createElement('details');
-  const title = document.createElement('summary');
-  title.textContent = '숫자로 영역 가리기';
-  group.append(title);
-  const controls = ['왼쪽 위치', '위쪽 위치', '너비', '높이'].map((name, i) => {
-    const label = document.createElement('label');
-    const input = document.createElement('input');
+  canvas.setAttribute('aria-label', '가릴 이미지');
+  stage.append(canvas, marquee);
+
+  const cover = (left: number, top: number, right: number, bottom: number) => {
+    const drawing = canvas.getContext('2d')!, x = Math.floor(left * canvas.width), y = Math.floor(top * canvas.height);
+    drawing.fillStyle = 'black';
+    drawing.fillRect(x, y, Math.max(1, Math.ceil(right * canvas.width) - x), Math.max(1, Math.ceil(bottom * canvas.height) - y));
+    changed();
+  };
+  let start: { x: number; y: number } | null = null;
+  const area = (event: PointerEvent) => {
+    const box = canvas.getBoundingClientRect(), clamp = (value: number) => Math.min(1, Math.max(0, value));
+    const x = clamp((event.clientX - box.x) / box.width), y = clamp((event.clientY - box.y) / box.height), from = start ?? { x, y };
+    return { left: Math.min(from.x, x), top: Math.min(from.y, y), right: Math.max(from.x, x), bottom: Math.max(from.y, y) };
+  };
+  const end = () => { start = null; marquee.hidden = true; };
+  canvas.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary || event.button) return;
+    const { left, top } = area(event);
+    start = { x: left, y: top }; canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointermove', (event) => {
+    if (!start) return;
+    const { left, top, right, bottom } = area(event);
+    Object.assign(marquee.style, { left: `${left * 100}%`, top: `${top * 100}%`, width: `${(right - left) * 100}%`, height: `${(bottom - top) * 100}%` });
+    marquee.hidden = false;
+  });
+  canvas.addEventListener('pointerup', (event) => {
+    if (!start) return;
+    const { left, top, right, bottom } = area(event);
+    end();
+    if (right > left && bottom > top) cover(left, top, right, bottom);
+  });
+  canvas.addEventListener('pointercancel', end);
+
+  const group = element('details'), status = element('span'), apply = element('button', '', '영역 가리기');
+  group.append(element('summary', '', '숫자로 영역 가리기'));
+  const inputs = ['왼쪽 위치', '위쪽 위치', '너비', '높이'].map((name, index) => {
+    const label = element('label', '', `${name} (%)`), input = element('input');
     input.type = 'number'; input.inputMode = 'numeric';
-    input.min = i < 2 ? '0' : '1'; input.max = i < 2 ? '99' : '100';
-    input.value = i < 2 ? '0' : '10';
-    label.append(name + ' (%)', input); group.append(label);
+    input.min = index < 2 ? '0' : '1'; input.max = index < 2 ? '99' : '100'; input.value = index < 2 ? '0' : '10';
+    label.append(input); group.append(label);
     return input;
   });
-  const apply = document.createElement('button'), status = document.createElement('span');
   status.setAttribute('role', 'status');
-  apply.type = 'button'; apply.textContent = '영역 가리기';
-  apply.onclick = () => {
-    const [x, y, width, height] = controls.map(input => input.valueAsNumber);
-    const invalid = controls.find(input => !Number.isFinite(input.valueAsNumber) || !input.validity.valid)
-      ?? (x + width > 100 ? controls[2] : y + height > 100 ? controls[3] : null);
-    if (invalid) { status.textContent = '영역이 이미지 안에 들어오도록 정수로 입력하세요.'; invalid.focus(); return; }
-    const drawing = canvas.getContext('2d')!;
-    drawing.fillStyle = 'black';
-    const left = Math.floor(x * canvas.width / 100), top = Math.floor(y * canvas.height / 100);
-    drawing.fillRect(left, top, Math.ceil((x + width) * canvas.width / 100) - left, Math.ceil((y + height) * canvas.height / 100) - top);
-    changed(); status.textContent = '영역을 가렸습니다. 이미지를 다시 확인하세요.';
-  };
+  apply.type = 'button';
+  apply.addEventListener('click', () => {
+    const [x, y, width, height] = inputs.map((input) => input.valueAsNumber);
+    const invalid = inputs.find((input) => !input.validity.valid || !Number.isFinite(input.valueAsNumber))
+      ?? (x + width > 100 ? inputs[2] : y + height > 100 ? inputs[3] : null);
+    if (invalid) { status.textContent = '영역이 이미지 안에 들어오도록 정수로 입력해 주세요.'; invalid.focus(); return; }
+    cover(x / 100, y / 100, (x + width) / 100, (y + height) / 100);
+    status.textContent = '영역을 가렸습니다.';
+  });
   group.append(apply, status);
-  return group;
+  root.append(stage, group);
+  return root;
 }

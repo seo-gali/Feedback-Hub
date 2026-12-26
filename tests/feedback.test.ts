@@ -117,14 +117,14 @@ test('작업 3 피드백 API·Admin 검증', async (t) => {
         await page.locator('input[name=login_name]').fill(user.loginName);
         await page.locator('input[name=password]').fill(f.password);
         await page.locator('form').getByRole('button').click();
-        await page.locator('header button[data-action=logout]').waitFor();
+        await page.locator('[data-action=logout]').waitFor();
         if (user === f.admin) {
           stage = 'create';
-          await page.locator('.new-feedback summary').click();
+          await page.locator('.new-feedback').click();
           await page.locator('input[name=title]').fill(title);
           await page.locator('textarea[name=content]').fill('browser test content');
           const created: Promise<Response> = page.waitForResponse((response) => response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/feedback'));
-          await page.locator('.new-feedback form button').click();
+          await page.locator('dialog form button.primary').click();
           const response: Response = await created; assert.equal(response.status(), 201);
           browserRecordId = (await response.json()).data.id;
           stage = 'edit';

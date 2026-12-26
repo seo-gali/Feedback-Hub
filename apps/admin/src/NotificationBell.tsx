@@ -1,60 +1,44 @@
 import { useEffect, useRef, useState } from 'react';
-import type { FeedbackNotification, NotificationList } from '@feedback-hub/contracts';
-import { api } from './api';
+import { formatDateTime, type FeedbackNotification, type NotificationList } from '@feedback-hub/contracts';
+import { errorMessage, post } from './api';
+import { Icon, IconButton, Pager, Segmented, Skeleton, toast, useLinger } from './ui';
+import { useQuery } from './useQuery';
 
 const labels = { mention: '멘션', comment: '담당 피드백 댓글', reply: '공개 답변', assigned: '담당자 지정', re_requested: '재요청' };
+const filters = [['all', '전체'], ['assigned', '내 담당'], ['mentions', '멘션'], ['unread', '안 읽음']] as const;
 
-export function NotificationBell({ onSelect }: { onSelect: (item: FeedbackNotification) => void }) {
-  const [open, setOpen] = useState(false), [count, setCount] = useState<number | null>(null);
-  const [filter, setFilter] = useState('all'), [page, setPage] = useState(1), [reload, setReload] = useState(0);
-  const [list, setList] = useState<NotificationList | null>(null), [error, setError] = useState('');
-  const [loading, setLoading] = useState(false), [busy, setBusy] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
-  const actions = useRef<AbortController | null>(null);
-  useEffect(() => {
-    const controller = new AbortController(); actions.current = controller;
-    api<{ count: number }>('/notifications/unread-count', { signal: controller.signal }).then((value) => { if (!controller.signal.aborted) setCount(value.count); })
-      .catch((reason) => { if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : '알림 조회 실패'); });
-    return () => controller.abort();
-  }, []);
+export function NotificationBell({ onSelect }: { onSelect(item: FeedbackNotification): void }) {
+  const [open, setOpen] = useState(false), [filter, setFilter] = useState<(typeof filters)[number][0]>('all'), [page, setPage] = useState(1);
+  const root = useRef<HTMLDivElement>(null), trigger = useRef<HTMLButtonElement>(null);
+  const unread = useQuery<{ count: number }>('/notifications/unread-count', '', open), count = unread.data?.count ?? 0;
+  const list = useQuery<NotificationList>(useLinger(open || null) ? `/notifications?filter=${filter}&page=${page}` : null);
   useEffect(() => {
     if (!open) return;
-    const controller = new AbortController(); setLoading(true); setError('');
-    Promise.all([api<NotificationList>(`/notifications?filter=${filter}&page=${page}`, { signal: controller.signal }), api<{ count: number }>('/notifications/unread-count', { signal: controller.signal })])
-      .then(([value, unread]) => { if (!controller.signal.aborted) { setList(value); setCount(unread.count); } })
-      .catch((reason) => { if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : '알림 조회 실패'); })
-      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
-  }, [open, filter, page, reload]);
-  return <div className="notification-bell" onKeyDown={event => {
-    if (open && event.key === 'Escape') { setOpen(false); trigger.current?.focus(); }
-  }}>
-    <button type="button" ref={trigger} data-action="notifications" aria-controls={open ? "hub-notifications" : undefined} aria-expanded={open} onClick={() => setOpen((value) => !value)}>알림{count === null ? '' : ` ${count}`}</button>
-    {open && <section id="hub-notifications" className="notification-panel" aria-label="내 알림">
-      <h2>내 알림</h2>
-      <div className="notification-controls">{([['all', '전체'], ['assigned', '내 담당'], ['mentions', '멘션'], ['unread', '미확인']] as const).map(([value, label]) =>
-        <button type="button" key={value} disabled={busy} aria-pressed={filter === value} onClick={() => { setFilter(value); setPage(1); }}>{label}</button>)}
-        <button type="button" disabled={busy || loading} onClick={() => setReload((value) => value + 1)}>알림 새로고침</button>
-        <button type="button" disabled={busy || loading} onClick={async () => {
-          setBusy(true); setError(''); const signal = actions.current?.signal;
-          try { await api('/notifications/read-all', { method: 'PATCH', signal }); if (!signal?.aborted) setReload((value) => value + 1); }
-          catch (reason) { if (!signal?.aborted) setError(reason instanceof Error ? reason.message : '읽음 처리 실패'); }
-          finally { if (!signal?.aborted) setBusy(false); }
-        }}>모두 읽음</button>
-      </div>
-      {error && <p role="alert">{error}</p>}{loading && <p role="status">알림 조회 중…</p>}
-      {list && !list.items.length && <p>표시할 알림이 없습니다.</p>}
-      <ul>{list?.items.map((item) => <li key={item.id}><button type="button" className={item.read_at ? 'read' : 'unread'} disabled={busy || loading} onClick={async () => {
-        setBusy(true); setError(''); const signal = actions.current?.signal;
-        try {
-          await api(`/notifications/${item.id}/read`, { method: 'PATCH', signal }); if (signal?.aborted) return;
-          onSelect(item); setOpen(false);
-          const unread = await api<{ count: number }>('/notifications/unread-count', { signal }); if (!signal?.aborted) setCount(unread.count);
-        } catch (reason) { if (!signal?.aborted) setError(reason instanceof Error ? reason.message : '알림 열기 실패'); }
-        finally { if (!signal?.aborted) setBusy(false); }
-      }}><strong>{labels[item.type]} · {item.feedback_title}</strong><span>{item.comment_preview ?? item.actor_name ?? '처리 이력'}</span><time>{new Date(item.created_at).toLocaleString()}</time></button></li>)}</ul>
-      {list && <div className="pagination"><button type="button" disabled={busy || loading || list.page <= 1} onClick={() => setPage((value) => value - 1)}>이전 알림</button>
-        <span>{list.page} 페이지 · {list.total}개</span><button type="button" disabled={busy || loading || list.page * list.limit >= list.total} onClick={() => setPage((value) => value + 1)}>다음 알림</button></div>}
-    </section>}
+    const outside = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
+  }, [open]);
+  const read = async (path: string, change: (value: NotificationList) => NotificationList, left: number) => {
+    list.mutate(change); unread.mutate(() => ({ count: left }));
+    try { await post(path, {}, 'PATCH'); } catch (reason) { toast(errorMessage(reason), true); list.reload(); }
+    unread.reload();
+  };
+  const now = () => new Date().toISOString();
+  return <div className="notification-bell" ref={root} onKeyDown={(event) => { if (open && event.key === 'Escape') { event.preventDefault(); setOpen(false); trigger.current?.focus(); } }}>
+    <button type="button" ref={trigger} className="icon-button" data-action="notifications" aria-label={`알림 ${count}개`} aria-expanded={open} onClick={() => setOpen(!open)}>
+      <Icon name="bell" />{!!count && <span className="badge">{count > 99 ? '99+' : count}</span>}</button>
+    <section className="notification-panel" aria-label="알림" hidden={!open}>
+      <div className="notification-controls"><Segmented label="알림 조건" value={filter} onChange={(value) => { setFilter(value); setPage(1); }} options={filters} />
+        <button type="button" className="quiet" disabled={!count} onClick={() => read('/notifications/read-all', (value) => ({ ...value, items: value.items.map((item) => ({ ...item, read_at: item.read_at ?? now() })) }), 0)}>모두 읽음</button>
+        <IconButton icon="refresh" label="알림 새로고침" disabled={list.loading} onClick={() => { list.reload(); unread.reload(); }} /></div>
+      {list.error && <p role="alert">{list.error}</p>}
+      {!list.data && list.loading && <Skeleton count={4} className="row" />}
+      {list.data?.items.length === 0 && <p className="empty">알림이 없습니다.</p>}
+      <ul>{list.data?.items.map((item) => <li key={item.id}><button type="button" className={item.read_at ? 'read' : 'unread'} onClick={() => {
+        setOpen(false); onSelect(item);
+        if (!item.read_at) void read(`/notifications/${item.id}/read`, (value) => ({ ...value, items: value.items.map((other) => other.id === item.id ? { ...other, read_at: now() } : other) }), Math.max(0, count - 1));
+      }}><small>{labels[item.type]}<time dateTime={item.created_at}>{formatDateTime(item.created_at)}</time></small><strong>{item.feedback_title}</strong><span>{item.comment_preview ?? item.actor_name}</span></button></li>)}</ul>
+      {!!list.data?.total && <Pager value={list.data} unit="개" label="알림" disabled={list.loading} onPage={setPage} />}
+    </section>
   </div>;
 }

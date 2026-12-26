@@ -14,7 +14,7 @@ test('작업 기준 등록부터 링크 실패 진단, 재검증, 보고서와 �
     return result.stdout + result.stderr;
   }
   try {
-    for (const name of ['scripts','tests','docs','skills','.project','apps','packages','README.md','DESIGN.md','CODEX_TASK.md','AGENTS.md','package.json','docker-compose.yml','.env.example']) {
+    for (const name of ['scripts','tests','docs','skills','.project','apps','packages','README.md','DESIGN.md','CODEX_TASK.md','AGENTS.md','package.json','pnpm-workspace.yaml','docker-compose.yml','.env.example']) {
       cpSync(name,join(cwd,name),{recursive:true,filter:path=>!/(?:^|[\\/])(?:node_modules|dist|\.local|\.env(?:\.(?!example$).*)?)$/.test(path)});
     }
     run(0,'context','--start');

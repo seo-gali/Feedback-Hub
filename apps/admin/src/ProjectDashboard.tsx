@@ -1,169 +1,63 @@
-import { useEffect, useState } from 'react';
-import { FEEDBACK_STATUSES, FEEDBACK_STATUS_LABELS, PROJECT_TYPES, type DashboardProject, type DevelopmentSession, type ProjectProfile, type ProjectType } from '@feedback-hub/contracts';
-import { api, type Session } from './api';
+import { useState } from 'react';
+import { FEEDBACK_STATUSES, FEEDBACK_STATUS_LABELS, formatDateTime, type DashboardProject, type DevelopmentSession } from '@feedback-hub/contracts';
+import { errorMessage, type Session } from './api';
+import { AddMember } from './AddMember';
+import { ProjectForm, projectTypes } from './ProjectForm';
+import { Dialog, Icon, IconButton, SearchField, SidePanel, Skeleton, StatusChip, toast, useLinger } from './ui';
+import { useQuery } from './useQuery';
 
-const labels: Record<ProjectType, string> = { web: '웹', desktop: '데스크톱', cli: 'CLI', ai: 'AI' };
-const failure = (error: unknown) => error instanceof Error ? error.message : '프로젝트 요청에 실패했습니다.';
-const lines = (value: FormDataEntryValue | null) => String(value ?? '').split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+const total = (project: DashboardProject) => FEEDBACK_STATUSES.reduce((sum, status) => sum + (project.feedback_counts[status] ?? 0), 0);
 
-function ProjectForm({ project, onClose, onSaved }: {
-  project: DashboardProject | null; onClose(): void; onSaved(key: string): Promise<void>;
-}) {
-  const [workspaces, setWorkspaces] = useState(project?.workspaces ?? []);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const setWorkspace = (index: number, field: 'computer' | 'directory', value: string) =>
-    setWorkspaces(workspaces.map((workspace, position) => position === index ? { ...workspace, [field]: value } : workspace));
-  return <form className="project-form" onSubmit={async (event) => {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const key = project?.project_key ?? String(data.get('project_key'));
-    const profile: ProjectProfile = {
-      name: String(data.get('name')), description: String(data.get('description')).trim(),
-      project_type: data.get('project_type') as ProjectType, repository_url: String(data.get('repository_url')) || null,
-      technology_stack: lines(data.get('technology_stack')), ai_tools: lines(data.get('ai_tools')), workspaces
-    };
-    setBusy(true); setError('');
-    try {
-      await api(project ? `/projects/${encodeURIComponent(key)}` : '/projects', {
-        method: project ? 'PATCH' : 'POST', body: JSON.stringify({ ...profile, ...(project ? { expected_version: project.profile_version } : { project_key: key }) })
-      });
-      await onSaved(key);
-    } catch (reason) { setError(failure(reason)); }
-    finally { setBusy(false); }
-  }}>
-    <h2>{project ? '프로젝트 수정' : '프로젝트 등록'}</h2>
-    {!project && <label>프로젝트 키<input name="project_key" required pattern="[a-z0-9]+(-[a-z0-9]+)*" maxLength={120} /></label>}
-    <label>프로젝트명<input name="name" defaultValue={project?.name} maxLength={160} required /></label>
-    <label>설명<textarea name="description" defaultValue={project?.description} maxLength={2000} rows={3} /></label>
-    <label>프로젝트 유형<select name="project_type" defaultValue={project?.project_type ?? 'web'}>{PROJECT_TYPES.map((type) => <option key={type} value={type}>{labels[type]}</option>)}</select></label>
-    <label>Git 저장소 주소<input name="repository_url" maxLength={512} defaultValue={project?.repository_url ?? ''} /></label>
-    <label>기술 스택 (줄마다 하나)<textarea name="technology_stack" defaultValue={project?.technology_stack.join('\n')} rows={2} /></label>
-    <label>AI 개발 도구 (줄마다 하나)<textarea name="ai_tools" defaultValue={project?.ai_tools.join('\n')} rows={2} /></label>
-    <fieldset><legend>개발 환경</legend>
-      {workspaces.map((workspace, index) => <div className="workspace-row" key={index}>
-        <label>개발 PC<input value={workspace.computer} maxLength={120} required onChange={(event) => setWorkspace(index, 'computer', event.target.value)} /></label>
-        <label>로컬 디렉터리<input value={workspace.directory} maxLength={1024} required onChange={(event) => setWorkspace(index, 'directory', event.target.value)} /></label>
-        <button type="button" aria-label={`개발 환경 ${index + 1} 제거`} onClick={() => setWorkspaces(workspaces.filter((_item, position) => position !== index))}>제거</button>
-      </div>)}
-      <button type="button" disabled={workspaces.length >= 20} onClick={() => setWorkspaces([...workspaces, { computer: '', directory: '' }])}>개발 환경 추가</button>
-    </fieldset>
-    {error && <p role="alert">{error}</p>}
-    <div className="evidence-actions"><button disabled={busy}>{busy ? '저장 중…' : '프로젝트 저장'}</button><button type="button" disabled={busy} onClick={onClose}>취소</button></div>
-  </form>;
+function StatusBar({ project }: { project: DashboardProject }) {
+  return <span className="status-bar" aria-hidden="true">{FEEDBACK_STATUSES.map((status) => !!project.feedback_counts[status] && <i key={status} data-state={status} style={{ flexGrow: project.feedback_counts[status] }} />)}</span>;
 }
 
-function AddMember({ projectKey }: { projectKey: string }) {
-  const [create, setCreate] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState('');
-  return <details><summary>구성원 추가</summary>
-    <form className="project-form" onSubmit={async event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const data = new FormData(form);
-      setSaving(true); setMessage('');
-      try {
-        await api('/projects/' + encodeURIComponent(projectKey) + '/members', {
-          method: 'POST', body: JSON.stringify(Object.fromEntries(data))
-        });
-        form.reset(); setCreate(false); setMessage('구성원을 추가했습니다.');
-      } catch (error) { setMessage(failure(error)); }
-      finally { setSaving(false); }
-    }}>
-      <label>계정 선택<select value={create ? 'new' : 'existing'} disabled={saving} onChange={event => { setCreate(event.target.value === 'new'); setMessage(''); }}>
-        <option value="existing">기존 계정</option><option value="new">새 계정</option>
-      </select></label>
-      <label>로그인 이름<input name="login_name" required autoComplete="off" maxLength={120} /></label>
-      {create && <>
-        <label>표시 이름<input name="display_name" required maxLength={120} /></label>
-        <label>비밀번호 (12~128자)<input type="password" autoComplete="new-password" required name="password" minLength={12} maxLength={128} /></label>
-      </>}
-      <button className="primary" disabled={saving}>일반 구성원으로 추가</button>
-      <span role="status">{message}</span>
-    </form>
-  </details>;
+function ProjectPanel({ project, revision, onView, onEdit }: { project: DashboardProject; revision: number; onView(): void; onEdit(): void }) {
+  const activity = useQuery<DevelopmentSession[]>(`/projects/${encodeURIComponent(project.project_key)}/development-sessions`, project.id, revision);
+  const facts = [['유형', projectTypes[project.project_type]], ['프로젝트 키', project.project_key], ['기술 스택', project.technology_stack.join(', ')], ['AI 개발 도구', project.ai_tools.join(', ')], ['Git 저장소', project.repository_url]].filter(([, value]) => value);
+  return <>
+    {project.description && <p className="feedback-content">{project.description}</p>}
+    <div className="panel-actions">{project.role === 'admin' && <button type="button" onClick={onEdit}>프로젝트 수정</button>}<button type="button" className="primary" onClick={onView}>피드백 보기</button></div>
+    <StatusBar project={project} />
+    <dl className="project-counts">{FEEDBACK_STATUSES.map((status) => <div key={status}><dt><StatusChip status={status} /></dt><dd>{project.feedback_counts[status] ?? 0}건</dd></div>)}</dl>
+    <dl className="facts">{facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+    {!!project.workspaces.length && <><h3>개발 환경</h3><dl className="facts">{project.workspaces.map(({ computer, directory }, index) => <div key={index}><dt>{computer}</dt><dd>{directory}</dd></div>)}</dl></>}
+    {project.role === 'admin' && <AddMember key={project.id} projectKey={project.project_key} />}
+    <h3>개발 활동</h3>
+    {activity.error ? <p role="alert">{activity.error}</p> : !activity.data ? <Skeleton count={3} className="row" /> : !activity.data.length ? <p className="muted">개발 활동이 없습니다.</p> :
+      <ul className="project-activity">{activity.data.map((entry) => <li key={`${entry.tool}-${entry.session_id}`}><strong>{[entry.tool, entry.model].filter(Boolean).join(' · ')}</strong><time dateTime={entry.activity_at}>{formatDateTime(entry.activity_at)}</time>
+        <span>{entry.working_directory}</span><small>{entry.session_id}</small></li>)}</ul>}
+  </>;
 }
 
 export function ProjectDashboard({ session, onView, onRefresh }: { session: Session; onView(key: string): void; onRefresh(): Promise<void> }) {
-  const [projects, setProjects] = useState<DashboardProject[]>([]);
-  const [search, setSearch] = useState('');
-  const [query, setQuery] = useState('');
-  const [reload, setReload] = useState(0);
-  const [selectedKey, setSelectedKey] = useState('');
-  const [editing, setEditing] = useState<DashboardProject | 'new' | null>(null);
-  const [error, setError] = useState('');
-  const [loading, setLoading] = useState(true);
-  const selected = projects.find((project) => project.project_key === selectedKey) ?? projects[0];
-  const [activity, setActivity] = useState<{ key: string; sessions: DevelopmentSession[]; error?: string } | null>(null);
-  const activeKey = selected?.project_key;
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const parameters = new URLSearchParams({ view: 'dashboard' });
-    if (query) parameters.set('q', query);
-    setLoading(true); setError('');
-    api<DashboardProject[]>(`/projects?${parameters}`, { signal: controller.signal }).then((value) => {
-      if (!controller.signal.aborted) setProjects(value);
-    }).catch((reason) => { if (!controller.signal.aborted) { setProjects([]); setError(failure(reason)); } })
-      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
-  }, [query, reload]);
-
-  useEffect(() => {
-    if (!activeKey) return;
-    const controller = new AbortController();
-    setActivity(null);
-    api<DevelopmentSession[]>(`/projects/${encodeURIComponent(activeKey)}/development-sessions`, { signal: controller.signal }).then((sessions) => {
-      if (!controller.signal.aborted) setActivity({ key: activeKey, sessions });
-    }).catch((reason) => { if (!controller.signal.aborted) setActivity({ key: activeKey, sessions: [], error: failure(reason) }); });
-    return () => controller.abort();
-  }, [activeKey, reload]);
-
-  return <section id="projects" className="project-dashboard">
-    <div className="filters">
-      <form className="search" onSubmit={(event) => { event.preventDefault(); setQuery(search.trim()); }}>
-        <label>프로젝트 검색<input value={search} maxLength={160} onChange={(event) => setSearch(event.target.value)} /></label><button>검색</button>
-      </form>
-      <button type="button" onClick={() => setReload(reload + 1)}>새로고침</button>
-      {session.projects.some((project) => project.role === 'admin') && <button className="primary" type="button" onClick={() => setEditing('new')}>프로젝트 등록</button>}
+  const [search, setSearch] = useState(''), [revision, setRevision] = useState(0), [selectedKey, setSelectedKey] = useState<string | null>(null), [editing, setEditing] = useState<DashboardProject | 'new' | null>(null);
+  const projects = useQuery<DashboardProject[]>(`/projects?${new URLSearchParams({ view: 'dashboard', ...(search ? { q: search } : {}) })}`, '', revision);
+  const selected = useLinger(projects.data?.find((project) => project.project_key === selectedKey) ?? null);
+  const open = Boolean(selectedKey && projects.data?.some((project) => project.project_key === selectedKey));
+  const close = () => { document.querySelector<HTMLElement>(`[data-project="${selectedKey}"]`)?.focus({ preventScroll: true }); setSelectedKey(null); };
+  return <section className="project-dashboard" data-panel={open ? '' : undefined}>
+    <div className="filters" aria-busy={projects.loading}>
+      <IconButton icon="refresh" label="새로고침" onClick={() => setRevision(revision + 1)} />
+      <SearchField label="프로젝트 검색" value={search} onSearch={setSearch} />
+      {session.projects.some((project) => project.role === 'admin') && <button type="button" className="primary" aria-label="프로젝트 등록" onClick={() => setEditing('new')}><Icon name="plus" /><span>프로젝트 등록</span></button>}
     </div>
-    {error && <p role="alert">{error}</p>}
-    <div className="project-grid">
-      <section aria-label="프로젝트 목록" aria-busy={loading}>
-        <h2>프로젝트 <small>{projects.length}개</small></h2>
-        {loading ? <p role="status">프로젝트 조회 중…</p> : projects.length ? <ul className="project-list">{projects.map((project) => <li key={project.id}>
-          <button type="button" aria-pressed={selected?.id === project.id} onClick={() => { setSelectedKey(project.project_key); setEditing(null); }}>
-            <strong>{project.name}</strong><span>{labels[project.project_type]} · {project.project_key}</span>
-          </button>
-        </li>)}</ul> : <p>조건에 맞는 소속 프로젝트가 없습니다.</p>}
-      </section>
-      {editing ? <ProjectForm key={editing === 'new' ? editing : editing.id} project={editing === 'new' ? null : editing} onClose={() => setEditing(null)} onSaved={async (key) => {
-        setEditing(null); setSelectedKey(key); setQuery(''); setSearch(''); setReload((value) => value + 1);
-        try { await onRefresh(); } catch (reason) { setError(failure(reason)); }
-      }} /> : selected && <section className="project-detail" aria-label="프로젝트 상세">
-        <div className="project-heading"><h2>{selected.name}</h2><div className="evidence-actions">
-          <button type="button" onClick={() => onView(selected.project_key)}>피드백 보기</button>
-          {selected.role === 'admin' && <button type="button" onClick={() => setEditing(selected)}>프로젝트 수정</button>}
-        </div></div>
-        {selected.description && <p className="feedback-content">{selected.description}</p>}
-        {selected.role === 'admin' && <AddMember key={'member-' + selected.id} projectKey={selected.project_key} />}
-        <h3>피드백 현황</h3><dl className="project-counts">{FEEDBACK_STATUSES.map((status) => <div key={status}>
-          <dt>{FEEDBACK_STATUS_LABELS[status]}</dt><dd>{selected.feedback_counts[status] ?? 0}건</dd>
-        </div>)}</dl>
-        <details key={selected.id}><summary>기술 정보 및 개발 환경</summary>
-        <dl><dt>유형</dt><dd>{labels[selected.project_type]}</dd><dt>기술 스택</dt><dd>{selected.technology_stack.join(', ') || '미등록'}</dd>
-          <dt>Git 저장소</dt><dd>{selected.repository_url ?? '미등록'}</dd><dt>AI 개발 도구</dt><dd>{selected.ai_tools.join(', ') || '미등록'}</dd></dl>
-        <h3>개발 환경</h3>
-        {selected.workspaces.length ? <ul>{selected.workspaces.map(({ computer, directory }, index) => <li key={index}>{computer} · <code>{directory}</code></li>)}</ul> : <p>등록된 개발 환경이 없습니다.</p>}
-        </details>
-        <h3>최근 개발 활동</h3>
-        {activity?.key !== activeKey ? <p role="status">개발 활동 조회 중…</p> : activity?.error ? <p role="alert">{activity.error}</p> : activity?.sessions.length ?
-          <ul className="project-activity">{activity.sessions.map((entry, index) => <li key={index}>
-            <strong>{entry.tool} · {entry.model ?? '모델 미확인'}</strong><time dateTime={entry.activity_at}>{new Date(entry.activity_at).toLocaleString('ko-KR')}</time>
-            <span>세션 <code>{entry.session_id}</code></span><span>작업 디렉터리 <code>{entry.working_directory}</code></span>
-          </li>)}</ul> : <p>기록된 개발 활동이 없습니다.</p>}
-      </section>}
-    </div>
+    {projects.error && <p role="alert">{projects.error}</p>}
+    <section aria-label="프로젝트 목록">
+      {!projects.data && projects.loading ? <div className="project-list"><Skeleton count={6} className="card" /></div> : projects.data?.length === 0 ? <p className="empty">조건에 맞는 프로젝트가 없습니다.</p> :
+        <ul className="project-list">{projects.data?.map((project) => <li key={project.id}><button type="button" className="card" data-project={project.project_key} aria-pressed={project.project_key === selectedKey} onClick={() => setSelectedKey(project.project_key)}>
+          <span className="card-top"><span className="kind">{projectTypes[project.project_type]}</span><span>{total(project)}건</span></span>
+          <strong>{project.name}</strong><StatusBar project={project} />
+          <span className="card-foot"><span>{project.project_key}</span>{project.latest_activity_at && <time dateTime={project.latest_activity_at}>{formatDateTime(project.latest_activity_at)}</time>}</span></button></li>)}</ul>}
+    </section>
+    {projects.data && <div className="pager"><span>{projects.data.length ? 1 : 0}–{projects.data.length} / {projects.data.length}개</span></div>}
+    <SidePanel open={open} className="project-detail" label="프로젝트 상세" onClose={close}>
+      {selected && <><header><h2>{selected.name}</h2><IconButton icon="close" label="상세 닫기" onClick={close} /></header>
+        <ProjectPanel key={selected.id} project={selected} revision={revision} onView={() => onView(selected.project_key)} onEdit={() => setEditing(selected)} /></>}
+    </SidePanel>
+    <Dialog open={Boolean(editing)} title={editing === 'new' ? '프로젝트 등록' : '프로젝트 수정'} size="large" guard onClose={() => setEditing(null)}>
+      <ProjectForm project={editing === 'new' ? null : editing} onClose={() => setEditing(null)} onSaved={(key) => {
+        setEditing(null); setSelectedKey(key); setSearch(''); setRevision((value) => value + 1); void onRefresh().catch((reason) => toast(errorMessage(reason), true));
+      }} /></Dialog>
   </section>;
 }

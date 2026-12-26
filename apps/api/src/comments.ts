@@ -2,7 +2,7 @@ import { Router } from 'express';
 import type { Pool } from 'pg';
 import { feedbackForActor } from './feedback-access.js';
 import { transaction } from './db.js';
-import { HttpError, inputObject, text, uuid, queryInteger } from './http.js';
+import { HttpError, inputObject, text, uuid, pagination } from './http.js';
 import { notifyComment } from './notification-writes.js';
 import { assertProjectStorage } from './storage-quota.js';
 
@@ -19,18 +19,15 @@ export function commentsRouter(pool: Pool, maxProjectBytes: number) {
     const record = await feedbackForActor(pool, req.actor!, uuid(req.params.id, '피드백 ID'));
     const scope = req.actor!.type === 'requester' ? " AND c.visibility='public'" : '';
     const total = (await pool.query(`SELECT count(*)::int AS total FROM feedback_comments c WHERE c.feedback_id=$1${scope}`, [record.id])).rows[0].total;
-    const limit = queryInteger(req.query.limit, 50, 100);
-    let defaultPage = Math.max(1, Math.ceil(total / limit));
+    let position: number | undefined;
     if (req.query.focus_comment_id !== undefined && req.query.page === undefined) {
       const target = await pool.query(`SELECT (SELECT count(*)::int FROM feedback_comments c WHERE c.feedback_id=$1${scope}
         AND (c.created_at,c.id)<(target.created_at,target.id)) AS position FROM feedback_comments target WHERE target.feedback_id=$1 AND target.id=$2${req.actor!.type === 'requester' ? " AND target.visibility='public'" : ''}`,
       [record.id, uuid(req.query.focus_comment_id, '댓글 ID')]);
       if (!target.rows[0]) throw new HttpError(404, 'NOT_FOUND', '댓글을 찾을 수 없습니다.');
-      defaultPage = Math.floor(target.rows[0].position / limit) + 1;
+      position = target.rows[0].position;
     }
-    const page = queryInteger(req.query.page, defaultPage, Number.MAX_SAFE_INTEGER);
-    const offset = (page - 1) * limit;
-    if (!Number.isSafeInteger(offset)) throw new HttpError(400, 'INVALID_INPUT', '페이지 범위를 확인해 주세요.');
+    const { limit, page, offset } = pagination(req.query, 50, (size) => position === undefined ? Math.max(1, Math.ceil(total / size)) : Math.floor(position / size) + 1);
     const comments = await pool.query(`${commentSelection} WHERE c.feedback_id=$1${scope}
       GROUP BY c.id,u.id ORDER BY c.created_at,c.id LIMIT $3 OFFSET $4`, [record.id, record.requester_id, limit, offset]);
     const events = await pool.query(`SELECT e.id,e.actor_id,u.display_name AS actor_name,e.event_type,e.payload,e.created_at,

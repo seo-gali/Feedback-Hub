@@ -6,7 +6,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { resolve, dirname, sep, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
-import { parse } from 'dotenv';
+import { parseEnv } from 'node:util';
 import { privateStorageRoot, readStoredAsset } from '../apps/api/dist/asset-storage.js';
 import { readMaintenanceDatabaseUrl } from '../apps/api/dist/config.js';
 
@@ -332,7 +332,7 @@ export async function backupPlan(config) {
 
 export async function main(args = process.argv.slice(2), env) {
   try {
-    env ??= { ...parse(await readFile(resolve(workspace, '.env'))), ...process.env };
+    env ??= { ...parseEnv(await readFile(resolve(workspace, '.env'), 'utf8')), ...process.env };
     const config = readBackupConfig(env), [command, root, expectedHash] = args;
     let result;
     if (command === 'create') {

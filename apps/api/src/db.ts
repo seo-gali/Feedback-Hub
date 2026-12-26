@@ -2,7 +2,8 @@ import pg from 'pg';
 import type { Pool, PoolClient } from 'pg';
 
 export function apiPool(connectionString: string) {
-  const pool = new pg.Pool({ connectionString, application_name: 'feedback-hub-api', connectionTimeoutMillis: 5000 });
+  const pool = new pg.Pool({ connectionString, application_name: 'feedback-hub-api', connectionTimeoutMillis: 5000,
+    lock_timeout: 5000, statement_timeout: 15_000, idle_in_transaction_session_timeout: 30_000 });
   pool.on('error', () => console.error('DB_POOL_CONNECTION_LOST'));
   return pool;
 }

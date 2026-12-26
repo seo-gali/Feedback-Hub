@@ -1,9 +1,8 @@
-import { config as loadEnv } from 'dotenv';
 import pg from 'pg';
 import { assertRuntimeDatabaseRole } from '../src/db.js';
-import { readDatabaseUrl } from '../src/config.js';
+import { loadLocalEnv, readDatabaseUrl } from '../src/config.js';
 
-loadEnv({ path: new URL('../../../.env', import.meta.url) });
+loadLocalEnv();
 const pool = new pg.Pool({ connectionString: readDatabaseUrl(process.env), connectionTimeoutMillis: 5000 });
 try {
   const role = await assertRuntimeDatabaseRole(pool);

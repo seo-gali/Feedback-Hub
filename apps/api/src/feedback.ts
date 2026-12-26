@@ -5,7 +5,8 @@ import { FEEDBACK_KINDS, FEEDBACK_STATUSES, FEEDBACK_TRANSITIONS, type FeedbackK
 import { projectAdmin, projectMembership } from './auth.js';
 import { feedbackColumns, feedbackForActor, feedbackJoins, feedbackVisibility } from './feedback-access.js';
 import { transaction } from './db.js';
-import { HttpError, inputObject, text, uuid, queryInteger } from './http.js';
+import { contextData } from './feedback-context.js';
+import { HttpError, inputObject, text, uuid, expectedVersion, pagination } from './http.js';
 import { notifyAssigned } from './notification-writes.js';
 import { assertProjectStorage } from './storage-quota.js';
 import { secretRedactor } from './redaction.js';
@@ -15,41 +16,6 @@ async function creationProject(pool: Pool, req: Request, key: string) {
   const { rows } = await pool.query('SELECT id,project_key FROM projects WHERE id=$1 AND project_key=$2', [req.actor!.projectId, key]);
   if (!rows[0]) throw new HttpError(403, 'FORBIDDEN', '프로젝트 접근 권한이 없습니다.');
   return rows[0];
-}
-
-function contextData(value: unknown, req: Request, redact: (value: string) => string) {
-  const context = inputObject(value);
-  if (context.source === 'native') {
-    const invalid = () => new HttpError(400, 'INVALID_INPUT', '네이티브 앱 버전·실행 환경을 확인해 주세요.');
-    if (Object.keys(context).some((key) => !['source', 'app_version', 'environment'].includes(key))) throw invalid();
-    const input = inputObject(context.environment);
-    if (Object.keys(input).some((key) => !['os', 'architecture', 'runtime'].includes(key))) throw invalid();
-    const environment = { os: redact(text(input.os, '운영체제', 120)),
-      ...(input.architecture === undefined ? {} : { architecture: redact(text(input.architecture, '아키텍처', 80)) }),
-      ...(input.runtime === undefined ? {} : { runtime: redact(text(input.runtime, '런타임', 120)) }) };
-    return { path: null, screenId: null, appVersion: redact(text(context.app_version, '앱 버전', 120)), environment, source: 'native' };
-  }
-  if (context.source !== undefined && context.source !== 'web') throw new HttpError(400, 'INVALID_INPUT', '피드백 접수 출처를 확인해 주세요.');
-  const rawPath = text(context.path, '화면 경로', 2000);
-  const path = rawPath.split(/[?#]/, 1)[0];
-  if (!path.startsWith('/') || path.startsWith('//') || /[\x00-\x1f\\]/.test(path)) throw new HttpError(400, 'INVALID_INPUT', '화면 경로를 확인해 주세요.');
-  const environment: Record<string, unknown> = { browser: (req.get('user-agent') ?? '').slice(0, 512) };
-  for (const field of ['viewport', 'scroll'] as const) {
-    if (context[field] === undefined) continue;
-    const source = inputObject(context[field]);
-    const names = field === 'viewport' ? ['width', 'height'] : ['x', 'y'];
-    const result: Record<string, number> = {};
-    for (const name of names) {
-      const number = source[name];
-      if (typeof number !== 'number' || !Number.isSafeInteger(number) || Math.abs(number) > 10_000_000 || (field === 'viewport' && number < 1)) {
-        throw new HttpError(400, 'INVALID_INPUT', '화면 크기·좌표를 확인해 주세요.');
-      }
-      result[name] = number;
-    }
-    environment[field] = result;
-  }
-  return { path, screenId: context.screen_id === undefined ? null : text(context.screen_id, '화면 ID', 120),
-    appVersion: context.app_version === undefined ? null : text(context.app_version, '앱 버전', 120), environment, source: 'web' };
 }
 
 export function feedbackRouter(pool: Pool, maxProjectBytes: number, env: Readonly<Record<string, string | undefined>>) {
@@ -122,10 +88,7 @@ export function feedbackRouter(pool: Pool, maxProjectBytes: number, env: Readonl
       const parameter = bind(`%${q}%`);
       conditions.push(`(f.title ILIKE ${parameter} OR f.content ILIKE ${parameter})`);
     }
-    const limit = queryInteger(req.query.limit, 20, 100);
-    const page = queryInteger(req.query.page, 1, Number.MAX_SAFE_INTEGER);
-    const offset = (page - 1) * limit;
-    if (!Number.isSafeInteger(offset)) throw new HttpError(400, 'INVALID_INPUT', '페이지 범위를 확인해 주세요.');
+    const { limit, page, offset } = pagination(req.query);
     const where = conditions.join(' AND ');
     const count = await pool.query(`SELECT count(*)::int AS total ${feedbackJoins} WHERE ${where}`, values);
     const rows = await pool.query(`SELECT ${feedbackColumns} ${feedbackJoins} WHERE ${where} ORDER BY f.created_at DESC,f.id DESC LIMIT ${bind(limit)} OFFSET ${bind(offset)}`, values);
@@ -145,16 +108,14 @@ export function feedbackRouter(pool: Pool, maxProjectBytes: number, env: Readonl
   router.patch('/:id', async (req, res) => {
     const id = uuid(req.params.id, '피드백 ID');
     const body = inputObject(req.body);
-    if (typeof body.expected_version !== 'number' || !Number.isSafeInteger(body.expected_version) || body.expected_version < 1) {
-      throw new HttpError(400, 'INVALID_INPUT', 'expected_version을 확인해 주세요.');
-    }
+    const version = expectedVersion(body.expected_version);
     const changesStatus = Object.hasOwn(body, 'status');
     const changesAssignee = Object.hasOwn(body, 'assignee_id');
     if (!changesStatus && !changesAssignee) throw new HttpError(400, 'INVALID_INPUT', '변경할 상태·담당자를 지정해 주세요.');
     const result = await transaction(pool, async (client) => {
       const current = await feedbackForActor(client, req.actor!, id, true);
       await projectAdmin(client, req, current.project_key);
-      if (current.version !== body.expected_version) throw new HttpError(409, 'VERSION_CONFLICT', '다른 변경이 먼저 저장됐습니다. 최신 내용을 다시 조회해 주세요.');
+      if (current.version !== version) throw new HttpError(409, 'VERSION_CONFLICT', '다른 변경이 먼저 저장됐습니다. 최신 내용을 다시 조회해 주세요.');
       const status = changesStatus ? text(body.status, '상태', 32) : current.status;
       if (!FEEDBACK_STATUSES.includes(status as FeedbackStatus) || (changesStatus && status === 're_requested')) throw new HttpError(400, 'INVALID_INPUT', '관리자 변경 상태를 확인해 주세요.');
       if (status !== current.status && !FEEDBACK_TRANSITIONS[current.status as FeedbackStatus].includes(status as FeedbackStatus)) throw new HttpError(400, 'INVALID_STATUS_TRANSITION', '허용된 처리 순서로 상태를 변경해 주세요.');
@@ -164,7 +125,7 @@ export function feedbackRouter(pool: Pool, maxProjectBytes: number, env: Readonl
         if (!member.rowCount) throw new HttpError(400, 'INVALID_INPUT', '같은 프로젝트 구성원만 담당자로 지정할 수 있습니다.');
       }
       if (status === current.status && assignee === current.assignee_id) return current;
-      const updated = await client.query('UPDATE feedback SET status=$1,assignee_id=$2,version=version+1,updated_at=now() WHERE id=$3 AND version=$4', [status, assignee, id, body.expected_version]);
+      const updated = await client.query('UPDATE feedback SET status=$1,assignee_id=$2,version=version+1,updated_at=now() WHERE id=$3 AND version=$4', [status, assignee, id, version]);
       if (updated.rowCount !== 1) throw new HttpError(409, 'VERSION_CONFLICT', '최신 내용을 다시 조회해 주세요.');
       if (status !== current.status) await client.query("INSERT INTO feedback_events(feedback_id,actor_id,event_type,payload) VALUES($1,$2,'status_changed',$3)", [id, req.actor!.userId, { from: current.status, to: status }]);
       if (assignee !== current.assignee_id) await client.query("INSERT INTO feedback_events(feedback_id,actor_id,event_type,payload) VALUES($1,$2,'assigned',$3)", [id, req.actor!.userId, { from: current.assignee_id, to: assignee }]);

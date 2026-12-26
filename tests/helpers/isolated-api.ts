@@ -2,16 +2,14 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import type { TestContext } from 'node:test';
 import { randomBytes, randomUUID } from 'node:crypto';
-import { config as loadEnv } from 'dotenv';
-import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { argon2id, hash } from 'argon2';
 import { SignJWT } from 'jose';
 import { createApp } from '../../apps/api/src/app.js';
-import { readMaintenanceDatabaseUrl } from '../../apps/api/src/config.js';
+import { readMaintenanceDatabaseUrl, loadLocalEnv } from '../../apps/api/src/config.js';
 import { regressionTestEnv } from './operational-env.js';
 
-loadEnv({ path: fileURLToPath(new URL('../../.env', import.meta.url)) });
+loadLocalEnv();
 
 export async function isolatedApi(t: TestContext, origin = 'http://127.0.0.1:5174') {
   const connectionString = readMaintenanceDatabaseUrl(process.env);

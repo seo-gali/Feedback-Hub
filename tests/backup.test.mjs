@@ -4,10 +4,10 @@ import { spawnSync } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { test } from 'node:test';
-import { parse } from 'dotenv';
+import { parseEnv } from 'node:util';
 import { readBackupConfig, verifyBackup, backupPlan } from '../scripts/backup.mjs';
 
-const base = parse(await readFile('.env.example'));
+const base = parseEnv(await readFile('.env.example', 'utf8'));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 async function fixture(change = value => value) {
   const root = resolve(process.env.HUB_TEST_TEMP ?? '.local', 'backup-unit-' + randomUUID()); await mkdir(root, { recursive: true });

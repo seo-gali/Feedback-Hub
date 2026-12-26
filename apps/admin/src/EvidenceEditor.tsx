@@ -1,71 +1,67 @@
-import { useEffect, useState } from 'react';
-import type { FeedbackAsset, FeedbackEvidence } from '@feedback-hub/contracts';
+import { useState } from 'react';
+import { formatDateTime, type FeedbackAsset, type FeedbackDetail, type FeedbackEvidence } from '@feedback-hub/contracts';
 import { canvasPng } from '../../../packages/widget/src/capture';
-import { api, apiFile } from './api';
+import { api, downloadHandoff, errorMessage, post } from './api';
 import { ReviewedImage, type ImageReview } from './ReviewedImage';
+import { Dialog, Icon, toast } from './ui';
+import { useQuery } from './useQuery';
 
-export function EvidenceEditor({ feedbackId, assets, onUploaded }: { feedbackId: string; assets: FeedbackAsset[]; onUploaded(asset: FeedbackAsset): void }) {
-  const [records, setRecords] = useState<FeedbackEvidence[]>([]), [reload, setReload] = useState(0);
-  const [before, setBefore] = useState<ImageReview | null>(null), [after, setAfter] = useState<ImageReview | null>(null);
-  const [posting, setPosting] = useState(false), [downloading, setDownloading] = useState(false), [error, setError] = useState(''), [message, setMessage] = useState('');
-  useEffect(() => {
-    const controller = new AbortController();
-    void api<FeedbackEvidence[]>(`/feedback/${feedbackId}/evidence`, { signal: controller.signal }).then((data) => { if (!controller.signal.aborted) setRecords(data); }).catch((reason) => { if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : '수정 기록 조회 실패'); });
-    return () => controller.abort();
-  }, [feedbackId, reload]);
-  const images = assets.filter((asset) => asset.content_type.startsWith('image/'));
-  const imageName = (id: string | null) => id ? assets.find((asset) => asset.id === id)?.original_filename ?? '이미지 참조' : '없음';
-  return <section className="evidence-editor" aria-label="인수인계와 수정 기록">
-    <h3>인수인계·수정 기록</h3>
-    <button type="button" className="handoff-download" disabled={downloading} onClick={async () => {
+export function EvidenceEditor({ detail, onUploaded }: { detail: FeedbackDetail; onUploaded(): void }) {
+  const records = useQuery<FeedbackEvidence[]>(`/feedback/${detail.id}/evidence`), [adding, setAdding] = useState(false), [downloading, setDownloading] = useState(false), [error, setError] = useState('');
+  const imageName = (id: string | null) => id && (detail.assets.find((asset) => asset.id === id)?.original_filename ?? '이미지');
+  return <section className="evidence-editor" aria-label="수정 기록">
+    <div className="panel-actions"><button type="button" className="handoff-download" disabled={downloading} aria-busy={downloading} onClick={async () => {
       setDownloading(true); setError('');
-      try {
-        const blob = await apiFile(`/feedback/${feedbackId}/handoff.zip`), url = URL.createObjectURL(blob), link = document.createElement('a');
-        link.href = url; link.download = `feedback-${feedbackId}-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '')}.zip`; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
-        setMessage('ZIP 해시 검증 후 다운로드했습니다. 공개 자료만 포함됩니다.');
-      } catch (reason) { setError(reason instanceof Error ? reason.message : 'ZIP 다운로드 실패'); }
+      try { await downloadHandoff(detail.id); toast('공개 자료를 ZIP으로 내려받았습니다.'); } catch (reason) { setError(errorMessage(reason)); }
       finally { setDownloading(false); }
-    }}>{downloading ? 'ZIP 검증 중…' : '개발 인수인계 ZIP'}</button>
-    <p>수동 작업 기록입니다. 명령 실행·코드 변경·커밋·공개 답변 발송은 별도로 수행하세요.</p>
-    {message && <p role="status">{message}</p>}{error && <p role="alert">{error}</p>}
-    <div className="evidence-records">{records.map((record) => <article key={record.id}>
-      <p>{record.author_name} · {new Date(record.created_at).toLocaleString()}</p>
-      <dl><dt>원인</dt><dd>{record.root_cause}</dd><dt>변경 내용</dt><dd>{record.change_summary}</dd><dt>실제 검증 명령·결과</dt><dd><pre>{record.verification}</pre></dd>
-        <dt>수정 전 / 후 이미지</dt><dd>{imageName(record.before_asset_id)} / {imageName(record.after_asset_id)}</dd>
-        <dt>커밋</dt><dd>{record.commit_hash ?? '없음'} {record.commit_message}</dd><dt>공개 답변 초안</dt><dd>{record.requester_reply_draft ?? '없음'}</dd></dl>
-    </article>)}</div>
-    <form className="evidence-form" onSubmit={async (event) => {
-      event.preventDefault(); setError(''); setMessage('');
-      if ((before && !before.reviewed) || (after && !after.reviewed)) { setError('전후 이미지의 민감정보 마스킹을 최종 확인해 주세요.'); return; }
-      const form = event.currentTarget, values = new FormData(form); setPosting(true);
-      try {
-        const upload = async (value: ImageReview | null, kind: 'before' | 'after') => {
-          if (!value) return String(values.get(`${kind}-asset-id`) ?? '') || null;
-          const asset = await api<FeedbackAsset>(`/feedback/${feedbackId}/assets?filename=${kind}.png&kind=${kind}&visibility=${values.get('image-visibility')}`, {
-            method: 'POST', headers: { 'X-Feedback-Reviewed': 'true' }, body: await canvasPng(value.canvas)
-          });
-          onUploaded(asset); return asset.id;
-        };
-        const beforeId = await upload(before, 'before'), afterId = await upload(after, 'after');
-        await api<FeedbackEvidence>(`/feedback/${feedbackId}/evidence`, { method: 'POST', body: JSON.stringify({
-          root_cause: values.get('root_cause'), change_summary: values.get('change_summary'), verification: values.get('verification'), commit_hash: values.get('commit_hash'),
-          commit_message: values.get('commit_message'), requester_reply_draft: values.get('requester_reply_draft'), before_asset_id: beforeId, after_asset_id: afterId
-        }) });
-        form.reset(); setBefore(null); setAfter(null); setReload((value) => value + 1); setMessage('수정 기록을 저장했습니다. 공개 답변은 발송하지 않았습니다.');
-      } catch (reason) { setError(`${reason instanceof Error ? reason.message : '수정 기록 저장 실패'} 첨부가 먼저 저장됐을 수 있습니다. 재시도 전에 기존 자료와 기록을 확인하세요.`); }
-      finally { setPosting(false); }
-    }}>
-      <label>원인·확인 불가 이유<textarea name="root_cause" required maxLength={10000} disabled={posting} /></label>
-      <label>실제 변경 내용<textarea name="change_summary" required maxLength={10000} disabled={posting} /></label>
-      <label>실제 검증 명령·종료 코드·결과<textarea name="verification" required maxLength={10000} disabled={posting} /></label>
-      <label>커밋 SHA (선택)<input name="commit_hash" maxLength={64} pattern="[a-fA-F0-9]{7,64}" disabled={posting} /></label>
-      <label>커밋 설명 (선택)<input name="commit_message" maxLength={2000} disabled={posting} /></label>
-      <label>공개 답변 초안 (자동 발송 없음)<textarea name="requester_reply_draft" maxLength={10000} disabled={posting} /></label>
-      <label>새 이미지 공개 범위<select name="image-visibility" defaultValue="internal" disabled={posting}><option value="internal">내부 전용</option><option value="public">공개 · 의뢰자와 ZIP에 포함</option></select></label>
-      {(['before', 'after'] as const).map((kind) => <label key={kind}>{kind === 'before' ? '기존 수정 전 이미지' : '기존 수정 후 이미지'}<select name={`${kind}-asset-id`} disabled={posting}><option value="">없음</option>{images.map((asset) => <option value={asset.id} key={asset.id}>{asset.original_filename} · {asset.visibility === 'internal' ? '내부' : '공개'}</option>)}</select></label>)}
-      <ReviewedImage name="before-image" label="새 수정 전 이미지" value={before} disabled={posting} onChange={setBefore} />
-      <ReviewedImage name="after-image" label="새 수정 후 이미지" value={after} disabled={posting} onChange={setAfter} />
-      <button type="submit" disabled={posting}>{posting ? '저장 중…' : '수정 결과 수동 기록'}</button>
-    </form>
+    }}><Icon name="download" />인수인계 ZIP</button>
+    <button type="button" className="primary" onClick={() => setAdding(true)}><Icon name="plus" />기록 추가</button></div>
+    {(error || records.error) && <p role="alert">{error || records.error}</p>}
+    <div className="evidence-records">{!records.data && records.loading && <div className="skeleton block" />}
+      {records.data?.length === 0 && <p className="empty">수정 기록이 없습니다.</p>}
+      {records.data?.map((record) => <article key={record.id}><p className="muted">{record.author_name} · {formatDateTime(record.created_at)}</p>
+        <dl>{([['원인', record.root_cause], ['변경 내용', record.change_summary], ['검증 결과', record.verification], ['수정 전 이미지', imageName(record.before_asset_id)], ['수정 후 이미지', imageName(record.after_asset_id)],
+          ['커밋', [record.commit_hash, record.commit_message].filter(Boolean).join(' ')], ['답변 초안', record.requester_reply_draft]] as const).map(([name, value]) => value && <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl></article>)}</div>
+    <Dialog open={adding} title="수정 기록 추가" size="large" guard onClose={() => setAdding(false)}><EvidenceForm detail={detail} onUploaded={onUploaded} onClose={() => setAdding(false)} onSaved={() => { setAdding(false); records.reload(); }} /></Dialog>
   </section>;
+}
+
+function EvidenceForm({ detail, onUploaded, onSaved, onClose }: { detail: FeedbackDetail; onUploaded(): void; onSaved(): void; onClose(): void }) {
+  const [images, setImages] = useState<Record<'before' | 'after', ImageReview | null>>({ before: null, after: null }), [busy, setBusy] = useState(false), [error, setError] = useState('');
+  const existing = detail.assets.filter((asset) => asset.content_type.startsWith('image/'));
+  return <form className="evidence-form" onSubmit={async (event) => {
+    event.preventDefault(); setError('');
+    if (Object.values(images).some((image) => image && !image.reviewed)) return setError('이미지에서 민감정보를 가렸는지 확인해 주세요.');
+    const values = new FormData(event.currentTarget);
+    setBusy(true);
+    let uploaded = false;
+    try {
+      const imageId = async (kind: 'before' | 'after') => {
+        const image = images[kind];
+        if (!image) return values.get(`${kind}-asset-id`) || null;
+        const asset = await api<FeedbackAsset>(`/feedback/${detail.id}/assets?filename=${kind}.png&kind=${kind}&visibility=${values.get('image-visibility')}`, { method: 'POST', headers: { 'X-Feedback-Reviewed': 'true' }, body: await canvasPng(image.canvas) });
+        uploaded = true;
+        return asset.id;
+      };
+      const fields = Object.fromEntries(['root_cause', 'change_summary', 'verification', 'commit_hash', 'commit_message', 'requester_reply_draft'].map((name) => [name, values.get(name)]));
+      await post<FeedbackEvidence>(`/feedback/${detail.id}/evidence`, { ...fields, before_asset_id: await imageId('before'), after_asset_id: await imageId('after') });
+      onSaved();
+    } catch (reason) { setError(errorMessage(reason)); setBusy(false); }
+    finally { if (uploaded) onUploaded(); }
+  }}>
+    <div className="dialog-body columns"><div>
+      <label>원인<textarea name="root_cause" required maxLength={10_000} disabled={busy} autoFocus /></label>
+      <label>변경 내용<textarea name="change_summary" required maxLength={10_000} disabled={busy} /></label>
+      <label>검증 명령과 결과<textarea name="verification" required maxLength={10_000} disabled={busy} /></label>
+      <label>공개 답변 초안 (선택, 자동 발송 없음)<textarea name="requester_reply_draft" maxLength={10_000} disabled={busy} /></label>
+    </div><div>
+      <label>커밋 SHA (선택)<input name="commit_hash" maxLength={64} pattern="[a-fA-F0-9]{7,64}" disabled={busy} /></label>
+      <label>커밋 설명 (선택)<input name="commit_message" maxLength={2000} disabled={busy} /></label>
+      {(['before', 'after'] as const).map((kind) => <fieldset key={kind}><legend>{kind === 'before' ? '수정 전 이미지' : '수정 후 이미지'}</legend>
+        {!images[kind] && !!existing.length && <select name={`${kind}-asset-id`} aria-label={`기존 ${kind === 'before' ? '수정 전' : '수정 후'} 이미지`} disabled={busy}><option value="">기존 이미지 선택</option>{existing.map((asset) => <option value={asset.id} key={asset.id}>{asset.original_filename}</option>)}</select>}
+        <ReviewedImage name={`${kind}-image`} value={images[kind]} disabled={busy} onChange={(image) => setImages((value) => ({ ...value, [kind]: image }))} /></fieldset>)}
+      <label>새 이미지 공개 범위<select name="image-visibility" defaultValue="internal" disabled={busy}><option value="internal">내부 전용</option><option value="public">의뢰자 공개 (ZIP 포함)</option></select></label>
+    </div></div>
+    <footer>{error && <p role="alert">{error}</p>}<button type="button" onClick={onClose}>취소</button><button type="submit" className="primary" disabled={busy} aria-busy={busy}>저장</button></footer>
+  </form>;
 }

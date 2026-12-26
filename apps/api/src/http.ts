@@ -5,7 +5,7 @@ export class HttpError extends Error {
 }
 
 export function text(value: unknown, name: string, max: number): string {
-  if (typeof value !== 'string' || !value.trim() || value.length > max || value.includes('\0')) {
+  if (typeof value !== 'string' || !value.trim() || value.length > max || value.includes('\0') || !value.isWellFormed()) {
     throw new HttpError(400, 'INVALID_INPUT', `${name} 입력을 확인해 주세요.`);
   }
   return value.trim();
@@ -29,4 +29,19 @@ export function queryInteger(value: unknown, fallback: number, max: number): num
     throw new HttpError(400, 'INVALID_INPUT', '페이지·목록 개수를 확인해 주세요.');
   }
   return Number(value);
+}
+
+export function pagination(query: Record<string, unknown>, defaultLimit = 20, defaultPage: number | ((limit: number) => number) = 1) {
+  const limit = queryInteger(query.limit, defaultLimit, 100);
+  const page = queryInteger(query.page, typeof defaultPage === 'number' ? defaultPage : defaultPage(limit), Number.MAX_SAFE_INTEGER);
+  const offset = (page - 1) * limit;
+  if (!Number.isSafeInteger(offset)) throw new HttpError(400, 'INVALID_INPUT', '페이지 범위를 확인해 주세요.');
+  return { limit, page, offset };
+}
+
+export function expectedVersion(value: unknown): number {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 1 || value > 2_147_483_647) {
+    throw new HttpError(400, 'INVALID_INPUT', '변경할 버전을 확인해 주세요.');
+  }
+  return value;
 }
