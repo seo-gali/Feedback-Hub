@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, lstatSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { parseEnv } from 'node:util';
 
 export const digest = (bytes, algorithm = 'sha256', encoding = 'hex') => createHash(algorithm).update(bytes).digest(encoding);
@@ -7,25 +8,31 @@ export const json = path => JSON.parse(readFileSync(path, 'utf8'));
 export const node = (...args) => [process.execPath, ...args];
 export const tsx = (...args) => node('node_modules/tsx/dist/cli.mjs', ...args);
 
-export function pinned(path, sha256, size) {
-  const bytes = readFileSync(path);
+function matched(bytes, sha256, size) {
   if (digest(bytes) !== sha256.toLowerCase() || (size !== undefined && bytes.length !== size)) {
     throw new Error('고정 SHA-256 또는 파일 크기 불일치');
   }
   return bytes;
 }
 
-function resources(name, sha256, packagesOnly = false) {
+export const pinned = (path, sha256, size) => matched(readFileSync(path), sha256, size);
+
+async function resources(name, sha256, packagesOnly = false) {
   const entries = JSON.parse(pinned(`docs/results/${name}`, sha256)).resources.filter(entry => !packagesOnly || entry.path.startsWith('node_modules/'));
   if (!packagesOnly && name === '02-external-resource-hashes.json') {
     throw new Error('이전 도구 목록은 패키지 확인 전용입니다');
   }
   if (!entries?.length) throw new Error('리소스 목록이 비어 있습니다');
-  const issues = [];
-  for (const entry of entries) {
-    try { pinned(entry.path, entry.sha256, entry.size_bytes); }
-    catch (error) { issues.push({ file: entry.path, reason: error.code ?? 'HASH_MISMATCH' }); }
-  }
+  const found = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: 4 }, async () => {
+    while (next < entries.length) {
+      const index = next++, entry = entries[index];
+      try { matched(await readFile(entry.path), entry.sha256, entry.size_bytes); }
+      catch (error) { found[index] = { file: entry.path, reason: error.code ?? 'HASH_MISMATCH' }; }
+    }
+  }));
+  const issues = found.filter(Boolean);
   return { exitCode: issues.length ? 1 : 0, checked: entries.length, issueCount: issues.length, issues: issues.slice(0, 12) };
 }
 
@@ -63,14 +70,14 @@ function testCommand(name) {
 
 export function integritySteps(packagesOnly = false) {
   return [
-    { id: packagesOnly ? '패키지 해시' : '도구·의존성 해시', run: () => {
+    { id: packagesOnly ? '패키지 해시' : '도구·의존성 해시', run: async () => {
       const fresh = existsSync('node_modules/.modules.yaml');
       if (fresh) pinned('pnpm-lock.yaml', '3eee908f2fda75fdab1370b4bf2c465e8f028f63de12f5a8e1fb10694166f409');
       const result = fresh
-        ? resources('39-pnpm-resources.json', '0f1f95bf93d49fe7f367eecc50494d235aead681574335fd035db5ac8c2fa1f5')
-        : resources('02-external-resource-hashes.json', 'd616f32f268911741c89df42a58667846880691025acef1bb55935cafd09de19', true);
+        ? await resources('39-pnpm-resources.json', '0f1f95bf93d49fe7f367eecc50494d235aead681574335fd035db5ac8c2fa1f5')
+        : await resources('02-external-resource-hashes.json', 'd616f32f268911741c89df42a58667846880691025acef1bb55935cafd09de19', true);
       if (packagesOnly) return result;
-      const tools = resources('29-pg-container-tools.json', 'bacfdfd49df064bffcfefb53e70add2670d8adc659d91801d47119248aaa2f3a');
+      const tools = await resources('29-pg-container-tools.json', 'bacfdfd49df064bffcfefb53e70add2670d8adc659d91801d47119248aaa2f3a');
       pinned(process.execPath, 'b1ace379282a421fdd144e7b4b6870bec23daba268f8919e3405b307d7c5500e', 100523336);
       pinned('D:/Program Files/DockSlate/libexec/cli-plugins/docker-compose.exe', '0c2d9245a5f61e8e3cc85009b8b4888fa82fded08239d28bd6da5ca818eda2b2', 35110400);
       return {exitCode: result.exitCode || tools.exitCode, checked: result.checked + tools.checked + 2,
