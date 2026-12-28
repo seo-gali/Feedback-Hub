@@ -7,6 +7,8 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { readFile, readdir, rm } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
 import { after, before, test } from 'node:test';
+import { setFlagsFromString } from 'node:v8';
+import { runInNewContext } from 'node:vm';
 import pg from 'pg';
 import { argon2id, hash } from 'argon2';
 import { SignJWT } from 'jose';
@@ -14,6 +16,9 @@ import { createApp } from '../apps/api/src/app.js';
 import { apiPool } from '../apps/api/src/db.js';
 import { readMaintenanceDatabaseUrl } from '../apps/api/src/config.js';
 import { regressionTestEnv } from './helpers/operational-env.js';
+
+setFlagsFromString('--expose-gc');
+globalThis.gc ??= runInNewContext('gc') as NodeJS.GCFunction;
 
 const suffix = randomBytes(6).toString('hex'), database = `feedback_stress_${suffix}`, storage = `.local/stress-${suffix}`;
 const origin = 'http://127.0.0.1:5174', password = `test-only-${suffix}`, secret = randomBytes(48).toString('hex');
@@ -180,7 +185,7 @@ test('지속 부하에서 5xx·연결 누수·메모리 증가 없음', async (t
     }));
   };
   const before = (await owner.query('SELECT count(*)::int AS n FROM feedback')).rows[0].n;
-  const heap = () => { globalThis.gc?.(); return process.memoryUsage().heapUsed / 1048576; };
+  const heap = () => { globalThis.gc!(); return process.memoryUsage().heapUsed / 1048576; };
   await run(5); const warm = heap(); await run(15); const final = heap();
   let count = 0;
   for (const [name, values] of Object.entries(latencies)) {
@@ -191,7 +196,7 @@ test('지속 부하에서 5xx·연결 누수·메모리 증가 없음', async (t
   assert.deepEqual([...new Set(failures)], []);
   assert.equal((await owner.query('SELECT count(*)::int AS n FROM feedback')).rows[0].n - before, created);
   assert.equal(pool.waitingCount, 0); assert.equal(pool.idleCount, pool.totalCount);
-  if (globalThis.gc) assert.ok(final - warm < 30, `힙 증가 ${(final - warm).toFixed(1)} MiB`);
+  assert.ok(final - warm < 30, `힙 증가 ${(final - warm).toFixed(1)} MiB`);
 });
 
 test('큰 인수인계 ZIP의 동시 요청이 메모리를 소진하지 않음', async (t) => {
