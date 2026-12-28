@@ -43,7 +43,7 @@ export function prepareScreen(target?: CaptureTarget): CapturedEvidence {
   for (const element of [document.body, ...document.body.querySelectorAll<HTMLElement>('*')]) {
     if (!(element instanceof HTMLElement) || ++visited > 5000 || element.closest('feedback-hub-root')) continue;
     const box = element.getBoundingClientRect(), style = getComputedStyle(element);
-    if (!box.width || !box.height || style.display === 'none' || style.visibility !== 'visible' || box.bottom < 0 || box.top > innerHeight) continue;
+    if (box.width <= 1 || box.height <= 1 || style.display === 'none' || style.visibility !== 'visible' || box.bottom < 0 || box.top > innerHeight) continue;
     if (element.closest(blocked)) {
       if (element.matches('[data-feedback-private],[contenteditable],input,textarea,select')) { drawing.fillStyle = 'black'; drawing.fillRect(box.x, box.y, box.width, box.height); }
       continue;

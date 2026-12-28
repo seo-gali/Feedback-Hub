@@ -29,7 +29,7 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
       return res.end(path.endsWith('/react.js') ? reactCode!.code : path.endsWith('/sdk.es.js') ? widgetEsm : widgetIife);
     }
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.end('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>button{font-size:80px!important;background:red!important}</style><div id="host">HTML host</div><div data-feedback-private style="position:fixed;left:8px;top:8px;width:80px;height:20px">test-private-canary</div><input type="password" value="test-input-canary"><div contenteditable="true">editor-canary</div><button type="button" style="font-size:14px!important">snapshot-button</button><a href="/link-canary">snapshot-link</a><p id="capture-target">Target public text someone@example.test</p>');
+    res.end('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><style>button{font-size:80px!important;background:red!important}</style><div id="host">HTML host</div><span style="position:fixed;left:120px;top:60px;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;color:#f0f">hidden-text</span><div data-feedback-private style="position:fixed;left:8px;top:8px;width:80px;height:20px">test-private-canary</div><input type="password" value="test-input-canary"><div contenteditable="true">editor-canary</div><button type="button" style="font-size:14px!important">snapshot-button</button><a href="/link-canary">snapshot-link</a><p id="capture-target">Target public text someone@example.test</p>');
   });
   hostServer.listen(0, '127.0.0.1');
   t.after(() => new Promise<void>((resolve, reject) => hostServer.close((error) => error ? reject(error) : resolve())));
@@ -186,6 +186,11 @@ test('공통 Widget·화면 자료 실제 브라우저 검증', async (t) => {
         assert.ok(dom && !dom.includes('test-private-canary') && !dom.includes('test-input-canary') && !dom.includes('someone@example.test'));
         const masked = await root.locator('[data-canvas] canvas').evaluate((canvas) => [...(canvas as HTMLCanvasElement).getContext('2d')!.getImageData(10, 10, 1, 1).data]);
         assert.deepEqual(masked, [0, 0, 0, 255]);
+        const hidden = await root.locator('[data-canvas] canvas').evaluate((canvas) => {
+          const { data } = (canvas as HTMLCanvasElement).getContext('2d')!.getImageData(110, 40, 200, 60);
+          return data.filter((value, index) => index % 4 === 0 && value > 180 && data[index + 1] < 120 && data[index + 2] > 180).length;
+        });
+        assert.equal(hidden, 0);
         const numeric = root.locator('[data-canvas] details');
         await numeric.locator('summary').press('Enter');
         await numeric.getByRole('spinbutton').nth(0).fill('20');
