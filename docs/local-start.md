@@ -26,4 +26,17 @@ pnpm --filter @feedback-hub/admin build
 pnpm --filter @feedback-hub/admin preview --host 127.0.0.1 --port 5174 --strictPort
 ```
 
+## 환경 변수
+
+`.env.example`을 `.env`로 복사한 뒤 `REPLACE_WITH_`로 시작하는 값을 바꿉니다. 묶음은 `.env.example`의 순서와 같습니다.
+
+| 묶음 | 항목 | 설명 |
+| --- | --- | --- |
+| 필수 | `DATABASE_URL` · `MAINTENANCE_DATABASE_URL` · `POSTGRES_*` | DB 주소와 계정 |
+| 필수 | `API_ALLOWED_ORIGINS` · `FEEDBACK_INTEGRATION_SECRET_BOILEROPS` | 접속을 허용할 화면 주소, 프로젝트 연동 비밀값 |
+| 필수 | `RATE_LIMIT_*` · `PROJECT_STORAGE_LIMIT_BYTES` | 요청 수와 저장 용량 제한. 예시 값을 그대로 사용해도 됩니다. |
+| 선택 | `NODE_ENV` ~ `OPERATIONAL_TEST_DATABASE` | 기본값이 있거나 특정 검사에서만 사용합니다. |
+| 백업 | `BACKUP_*` | 백업 명령을 사용할 때 필요합니다. [백업 절차](security/backups.md) |
+| 최초 관리자 | `ADMIN_ID` · `ADMIN_PW` | 관리자 계정을 처음 만들 때만 사용합니다. 이후 값을 바꿔도 로그인 비밀번호는 바뀌지 않습니다. |
+
 [시스템 구조](architecture/system.md) · [데이터와 권한](architecture/data-and-auth.md) · [검증 자동화](results/31-workflow-ops.md) · [검증 기록](results/README.md) · [백업과 복원](security/backups.md)

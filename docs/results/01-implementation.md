@@ -764,3 +764,10 @@ AGENTS.md, scripts/workflow-local.mjs, CHATGPT_HANDOFF.md, 28-workflow-shortcuts
 - 부하 검사가 건너뛰던 힙 증가 확인을 항상 실행한다. 별도 측정에서 23.5 → 21.3 MiB였다.
 - 네 변경을 합친 상태에서 `pnpm verify:full` 37/37, 종료 0, 185초. 전체 시간은 실행마다 차이가 커서 절감 근거로 쓰지 않는다.
 - 저장량 합산은 피드백 약 2만 건에서 약 5ms라 마이그레이션을 추가하지 않았다. 부분 검증 범위, DB 검사 묶기, CLI 검사 복사본 축소는 `perf/` 브랜치에 보류했다.
+
+### 두 앱의 피드백 전체 흐름 확인 (2026-12-29)
+
+- defect-relay와 boiler-ops-agent에서 피드백을 1건씩 접수해 Hub 조회, 인수인계 ZIP 내려받기(200), 코드 수정, 공개 댓글, 「반영됨」 변경, 위젯의 답변 표시까지 확인했다.
+- 코드는 ZIP을 받기 전에 고쳤다. AI가 ZIP만 읽고 해결하는 과정은 확인하지 않았다.
+- `.env`의 `ADMIN_PW`는 최초 관리자 생성에만 쓰여, 값을 바꿔도 로그인 비밀번호가 바뀌지 않는다. 사용자 승인을 받아 로컬 DB의 관리자 계정 1개를 재설정했다. Hub에는 비밀번호 재설정 기능이 없다.
+- `.env.example`을 묶음별로 정리하고 쓰지 않는 `VITE_FEEDBACK_PROJECT_KEY`를 뺐다. 설명은 `docs/local-start.md`에 적었다. 주석 검사, 구조 검사, `tests/backup.test.mjs` 3개가 통과했다. `pnpm verify:full`은 실행하지 않았다.
