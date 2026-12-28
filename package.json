@@ -41,7 +41,7 @@
     "test:db-permissions": "tsx --test tests/database-permissions.test.ts",
     "test:operational": "tsx --test tests/rate-limit.test.ts tests/operational.test.ts",
     "test:auth": "tsx --test tests/auth.test.ts tests/recovery.e2e.test.ts",
-    "test:client-env": "node --test tests/client-env.test.mjs",
+    "test:client-env": "node --test tests/client-env.test.mjs tests/admin-build.test.mjs",
     "test:client-secrets": "node --test tests/client-secrets.test.mjs",
     "check:client-secrets": "node scripts/check-client-secrets.mjs",
     "test:auth:remaining": "tsx --test tests/auth-remaining.test.ts",
