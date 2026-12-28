@@ -755,3 +755,12 @@ AGENTS.md, scripts/workflow-local.mjs, CHATGPT_HANDOFF.md, 28-workflow-shortcuts
 - 새 위젯 `26fac42607a8`을 `defect-relay`(기존 E2E 36개 통과)와 `boiler-ops-agent`에 넣었다.
 - BoilerOps 모델 검사를 고친 뒤 `scripts/check-resource-integrity.py` 종료 0. `scripts/start.mjs`로 전체를 시작해 접수, 캡처, AI 답변(26초)을 확인했고 종료 코드는 0이다.
 - `boiler-ops-agent`는 `22edf5f`로 푸시했고 `defect-relay`는 원격이 없어 `b8c6ad5`로 로컬 커밋했다.
+
+### 컴퓨팅 자원 절감 (2026-12-28)
+
+- 루트 `.env`의 `NODE_ENV=development` 때문에 Admin이 개발용 React로 빌드되던 문제를 고쳤다. JS 551,844 → 280,513바이트. 새 검사 `tests/admin-build.test.mjs`는 수정 전 설정에서 실패하고 수정 후 통과한다.
+- 의존성·브라우저 파일 해시를 4개씩 동시에 검사한다. `workflow.mjs integrity` 8.5~9.9초 → 4.0~4.2초(파일이 캐시된 상태). 변조, 크기 불일치, 누락 파일, 목록 변조는 임시 자료로 거부를 확인했다.
+- 요청자의 `/feedback/:id` 요청에서 쓰지 않는 프로젝트 조회 1회를 없앴다. 응답 시간 변화는 측정하지 않았다.
+- 부하 검사가 건너뛰던 힙 증가 확인을 항상 실행한다. 별도 측정에서 23.5 → 21.3 MiB였다.
+- 네 변경을 합친 상태에서 `pnpm verify:full` 37/37, 종료 0, 185초. 전체 시간은 실행마다 차이가 커서 절감 근거로 쓰지 않는다.
+- 저장량 합산은 피드백 약 2만 건에서 약 5ms라 마이그레이션을 추가하지 않았다. 부분 검증 범위, DB 검사 묶기, CLI 검사 복사본 축소는 `perf/` 브랜치에 보류했다.
