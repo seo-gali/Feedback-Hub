@@ -6,6 +6,7 @@ import { requestRateLimit } from './rate-limit.js';
 export function userRateLimit(pool: Pool, max: number, windowMs: number) {
   const router = Router();
   router.use('/feedback/:id', async (req, res, next) => {
+    if (req.actor!.type === 'requester') return next();
     let id: string;
     try { id = uuid(req.params.id, '피드백 ID'); } catch { return next(); }
     const { rows } = await pool.query('SELECT project_id FROM feedback WHERE id=$1', [id]);
