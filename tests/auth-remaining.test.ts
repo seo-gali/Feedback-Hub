@@ -96,7 +96,7 @@ test('작업 2 남은 인증·권한 검증', async (t) => {
         for (const [token, status] of [[await f.bearer(), 403], [await f.bearer(f.a, {}, f.secretB), 401],
           [await f.bearer(f.a, { iat: now - 301, exp: now - 1 }), 401], [await f.bearer(f.a, { project_key: f.b.key }), 401]] as const) {
           const actual = await page.evaluate(async ({ url, token }) => (await fetch(url, { headers: { Authorization: `Bearer ${token}` } })).status,
-            { url: `${f.apiOrigin}/api/v1/projects`, token });
+            { url: `${publicOrigin}/api/v1/projects`, token });
           assert.equal(actual, status);
         }
         stage = 'logout-replay';

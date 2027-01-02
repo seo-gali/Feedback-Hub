@@ -27,3 +27,16 @@ test:db-permissions는 DB_PERMISSION_TEST_DATABASE에 기존 격리 복원 DB �
 ```sql
 GRANT EXECUTE ON FUNCTION public.add_project_member(UUID,UUID,TEXT,TEXT,TEXT) TO feedback_hub_runtime;
 ```
+
+## 관리자 작업 기록
+
+007_admin_audit.sql은 프로젝트, 구성원, 연동 설정, 로그인 계정의 추가·변경·삭제를 `admin_audit_log`에 남긴다. 트리거로 기록하므로 DB에서 직접 바꾼 내용도 남는다. 직접 바꾼 경우 `actor_id`는 비어 있고 `database_user`로 구분한다.
+
+- 바뀐 항목의 이름만 저장한다. 비밀번호 해시와 바뀐 값은 저장하지 않는다.
+- API 실행 계정에는 조회·추가·수정·삭제 권한이 없다. 관리 접속으로만 조회한다.
+- 피드백 상태·담당자 변경, ZIP 내려받기, 수정 증빙은 기존 `feedback_events`에, 로그인과 로그아웃 시각은 `admin_sessions`에 남는다.
+
+```sql
+SELECT l.occurred_at,u.display_name,l.database_user,l.table_name,l.operation,l.target,l.changed_fields
+FROM admin_audit_log l LEFT JOIN users u ON u.id=l.actor_id ORDER BY l.occurred_at DESC LIMIT 50;
+```

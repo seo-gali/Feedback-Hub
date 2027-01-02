@@ -771,3 +771,13 @@ AGENTS.md, scripts/workflow-local.mjs, CHATGPT_HANDOFF.md, 28-workflow-shortcuts
 - 코드는 ZIP을 받기 전에 고쳤다. AI가 ZIP만 읽고 해결하는 과정은 확인하지 않았다.
 - `.env`의 `ADMIN_PW`는 최초 관리자 생성에만 쓰여, 값을 바꿔도 로그인 비밀번호가 바뀌지 않는다. 사용자 승인을 받아 로컬 DB의 관리자 계정 1개를 재설정했다. Hub에는 비밀번호 재설정 기능이 없다.
 - `.env.example`을 묶음별로 정리하고 쓰지 않는 `VITE_FEEDBACK_PROJECT_KEY`를 뺐다. 설명은 `docs/local-start.md`에 적었다. 주석 검사, 구조 검사, `tests/backup.test.mjs` 3개가 통과했다. `pnpm verify:full`은 실행하지 않았다.
+
+### 공개 전 보안 점검 (2027-01-02)
+
+- 19개 항목을 코드와 대조했다. 인증, 프로젝트별 접근 차단, 입력 검증, 요청 제한, CORS 허용 목록, argon2id, 비공개 첨부와 용량 제한은 이미 있었다. Supabase, Stripe, 유료 AI API, 공개 회원가입, 디버그 라우트는 없다.
+- `pnpm audit` 취약점 0건. Git 전체 이력에서 현재 `.env` 비밀값과 일반적인 키 형식을 찾지 못했다.
+- API 전체 응답과 Admin에 보안 헤더를 추가했다. Admin 빌드에는 콘텐츠 보안 정책을 넣었다. HSTS는 `NODE_ENV=production`에서만 보낸다. Admin을 정적 호스팅할 때 `X-Frame-Options`와 HSTS는 호스팅 설정에서 따로 넣어야 한다.
+- `007_admin_audit.sql`로 관리자 작업 기록을 추가하고 승인 후 로컬 Hub DB에 적용했다. API 실행 계정의 조회는 42501로 거부된다.
+- `tests/stress.e2e.test.ts` 19개 통과(첫 실행은 환경 변수 누락으로 실패). 브라우저가 필요 없는 검사 15개 파일 통과.
+- `pnpm verify:full` 세 번 실행. 첫 번째는 Chrome 구성요소가 `2026.12.28.0`으로 자동 업데이트돼 해시 검사에서, 두 번째는 `test:auth:remaining`이 콘텐츠 보안 정책이 막는 임의 포트로 직접 요청해 종료 1. 사용자 승인으로 `40-browser-159.0.8154.113.json`을 새 기준으로 기록하고(서명 확인, 기존 269개 동일, 38번 보존) 테스트 요청 주소를 실제 API 주소로 바꾼 뒤 37/37, 종료 0.
+- 매일 백업은 사용자 결정으로 켜지 않는다. 수동 백업 1회는 검증까지 통과했다.

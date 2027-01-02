@@ -26,6 +26,11 @@ export async function assertRuntimeDatabaseRole(pool: Pick<Pool, 'query'>) {
   return role;
 }
 
+export const auditedTransaction = <T>(pool: Pool, actorId: string, run: (client: PoolClient) => Promise<T>) => transaction(pool, async (client) => {
+  await client.query("SELECT set_config('feedback_hub.actor_id',$1,true)", [actorId]);
+  return run(client);
+});
+
 export async function transaction<T>(pool: Pool, run: (client: PoolClient) => Promise<T>): Promise<T> {
   const client = await pool.connect();
   let broken = false;

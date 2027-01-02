@@ -87,7 +87,7 @@ export function integritySteps(packagesOnly = false) {
       const hash = digest(readFileSync('C:/Program Files/Google/Chrome/Application/chrome.exe'));
       return hash === '7f26a37051ac798bbe82b870f1eb7743634ae79902c635f30235c96451b203d4'
         ? resources('30-browser-pending.json', 'a45811fa332d800df6541b4f92391a7db899728286e1ec9d31c8a34df807cf41')
-        : resources('38-browser-159.0.8154.113.json', 'e74fa7dcb52ae0edd7563e1104927adaaf0ee22cb610d5099412aa8dc2f567e4');
+        : resources('40-browser-159.0.8154.113.json', '7df2b69830c9ac4d46f9161cf30fffe6503d863e42196a98ad9bd63d48532e24');
     } }
   ].slice(0, packagesOnly ? 1 : 2);
 }

@@ -26,6 +26,12 @@ export function createApp(pool: Pool, options: { allowedOrigins: string[]; secur
   const limits = readOperationalLimits(env);
   const address = clientAddress(env.FEEDBACK_PROXY_SECRET);
   app.disable('x-powered-by');
+  app.use((_req, res, next) => {
+    res.set({ 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer',
+      'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" });
+    if (options.secureCookies) res.set('Strict-Transport-Security', 'max-age=31536000');
+    next();
+  });
 
   app.use('/api', (_req, res, next) => { res.set({ 'X-Request-ID': randomUUID(), 'Cache-Control': 'no-store' }); next(); });
   app.use(cors({ credentials: true, preflightContinue: true, origin: options.allowedOrigins, exposedHeaders: ['Retry-After', 'X-Request-ID', 'X-Content-SHA256'] }));

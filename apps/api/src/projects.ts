@@ -3,6 +3,7 @@ import type { Pool } from 'pg';
 import { PROJECT_TYPES, type ProjectProfile, type ProjectType } from '@feedback-hub/contracts';
 import { hash, argon2id } from 'argon2';
 import { projectAdmin, projectMembership, sessionActor } from './auth.js';
+import { auditedTransaction } from './db.js';
 import { HttpError, expectedVersion, inputObject, text } from './http.js';
 import { secretRedactor } from './redaction.js';
 
@@ -87,7 +88,8 @@ export function projectRouter(pool: Pool, env: Readonly<Record<string, string | 
     }
     const conflict = () => new HttpError(409, 'MEMBER_CONFLICT', '로그인 이름, 계정 상태와 기존 프로젝트 소속을 확인해 주세요.');
     try {
-      const result = await pool.query('SELECT public.add_project_member($1,$2,$3,$4,$5) AS added', [actor.userId, project.id, login, name, credential]);
+      const result = await auditedTransaction(pool, actor.userId, (client) =>
+        client.query('SELECT public.add_project_member($1,$2,$3,$4,$5) AS added', [actor.userId, project.id, login, name, credential]));
       if (!result.rows[0].added) throw conflict();
       res.status(201).json({ data: { added: true } });
     } catch (error) {
@@ -135,7 +137,8 @@ export function projectRouter(pool: Pool, env: Readonly<Record<string, string | 
     const metadata = profile(body);
     let id: string | null;
     try {
-      const { rows } = await pool.query('SELECT public.register_project($1,$2,$3) AS id', [actor.userId, key, metadata]);
+      const { rows } = await auditedTransaction(pool, actor.userId, (client) =>
+        client.query('SELECT public.register_project($1,$2,$3) AS id', [actor.userId, key, metadata]));
       id = rows[0].id;
     } catch (error) {
       if ((error as { code?: string })?.code === 'FH403') throw forbidden();
@@ -150,11 +153,11 @@ export function projectRouter(pool: Pool, env: Readonly<Record<string, string | 
     const project = await projectAdmin(pool, req, key);
     const body = inputObject(req.body), version = expectedVersion(body.expected_version);
     const data = profile(body);
-    const { rows } = await pool.query(`UPDATE projects p SET name=$4,description=$5,project_type=$6,technology_stack=$7,
+    const { rows } = await auditedTransaction(pool, actor.userId, (client) => client.query(`UPDATE projects p SET name=$4,description=$5,project_type=$6,technology_stack=$7,
       repository_url=$8,workspaces=$9,ai_tools=$10,profile_version=p.profile_version+1
       FROM project_members m WHERE p.id=$1 AND p.profile_version=$2 AND m.project_id=p.id AND m.user_id=$3 AND m.role='admin'
       RETURNING p.profile_version`, [project.id, version, actor.userId, data.name, data.description, data.project_type,
-      JSON.stringify(data.technology_stack), data.repository_url, JSON.stringify(data.workspaces), JSON.stringify(data.ai_tools)]);
+      JSON.stringify(data.technology_stack), data.repository_url, JSON.stringify(data.workspaces), JSON.stringify(data.ai_tools)]));
     if (!rows[0]) throw new HttpError(409, 'VERSION_CONFLICT', '프로필을 다시 조회해 주세요.');
     res.json({ data: { id: project.id, project_key: key, role: project.role, ...rows[0], ...data } });
   });

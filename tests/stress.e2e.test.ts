@@ -94,6 +94,44 @@ test('잘못된 입력은 서버 오류 없이 4xx로 거부', async (t) => {
   for (const [name, run, expected] of cases) await t.test(name, async () => assert.equal((await run()).status, expected));
 });
 
+test('관리자 작업은 지울 수 없는 기록으로 남고 비밀번호는 기록하지 않음', async () => {
+  const profile = { name: '기록 확인', project_type: 'web' };
+  assert.equal((await call('/projects', 'POST', { ...profile, project_key: 'audited' }, admin)).status, 201);
+  assert.equal((await call('/projects/audited', 'PATCH', { ...profile, name: '이름 변경', expected_version: 1 }, admin)).status, 200);
+  assert.equal((await call('/projects/audited/members', 'POST', { login_name: 'audited-member', display_name: '새 구성원', password }, admin)).status, 201);
+  const { rows } = await owner.query(`SELECT l.*,u.external_subject AS actor FROM admin_audit_log l JOIN users u ON u.id=l.actor_id ORDER BY l.occurred_at`);
+  assert.deepEqual(rows.map((row) => [row.actor, row.table_name, row.operation]), [['admin', 'projects', 'INSERT'], ['admin', 'project_members', 'INSERT'],
+    ['admin', 'projects', 'UPDATE'], ['admin', 'local_credentials', 'INSERT'], ['admin', 'project_members', 'INSERT']]);
+  assert.deepEqual(rows[2].changed_fields, ['name', 'profile_version']);
+  assert.ok(!JSON.stringify(rows).includes('argon2'));
+  await owner.query("UPDATE local_credentials SET disabled_at=now() WHERE login_name='audited-member'");
+  const direct = (await owner.query('SELECT actor_id,operation,changed_fields FROM admin_audit_log ORDER BY occurred_at DESC LIMIT 1')).rows[0];
+  assert.deepEqual(direct, { actor_id: null, operation: 'UPDATE', changed_fields: ['disabled_at'] });
+  for (const statement of ['SELECT * FROM admin_audit_log', 'DELETE FROM admin_audit_log', "UPDATE admin_audit_log SET operation='DELETE'",
+    "INSERT INTO admin_audit_log(database_user,table_name,operation,target,changed_fields) VALUES('x','x','INSERT','{}','{}')"]) {
+    await assert.rejects(pool.query(statement), { code: '42501' });
+  }
+});
+
+test('모든 응답에 보안 헤더 적용', async () => {
+  const health = new URL('/api/health', base).href;
+  for (const [address, status] of [[health, 200], [`${base}/projects`, 401], [new URL('/unknown', base).href, 404]] as const) {
+    const response = await fetch(address);
+    assert.equal(response.status, status);
+    assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(response.headers.get('x-frame-options'), 'DENY');
+    assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+    assert.equal(response.headers.get('content-security-policy'), "default-src 'none'; frame-ancestors 'none'");
+    assert.equal(response.headers.get('strict-transport-security'), null);
+  }
+  const secure = createApp(pool, { allowedOrigins: [origin], secureCookies: true }, { ...regressionTestEnv }).listen(0, '127.0.0.1');
+  await once(secure, 'listening');
+  try { assert.equal((await fetch(`http://127.0.0.1:${(secure.address() as { port: number }).port}/api/health`)).headers.get('strict-transport-security'), 'max-age=31536000'); }
+  finally { secure.closeAllConnections(); await new Promise((done) => secure.close(done)); }
+  const blocked = await fetch(health, { headers: { Origin: 'https://attacker.example' } });
+  assert.equal(blocked.status, 403); assert.equal(blocked.headers.get('access-control-allow-origin'), null);
+});
+
 test('업로드 도중 끊긴 연결은 DB 연결과 파일을 남기지 않음', async () => {
   const { body: { data: feedback } } = await call('/feedback', 'POST', draft());
   const url = new URL(base);
