@@ -1,5 +1,22 @@
 # 로컬에서 Feedback Hub 열기
 
+## DockSlate에서 켜기
+
+DockSlate의 컨테이너 화면에서 `feedback-hub18` 그룹 줄의 시작 버튼을 누르면 DB, API, 관리 화면이 함께 켜집니다. 그룹 버튼은 그룹 줄에 마우스를 올리면 나타납니다. 켜진 뒤 [관리 화면](http://127.0.0.1:5174)을 엽니다.
+
+컨테이너를 처음 만들 때와 코드를 바꾼 뒤에는 루트에서 다음 명령을 실행합니다. `.env`와 `.local/storage` 폴더가 있어야 합니다.
+
+```powershell
+docker compose up -d --build --wait
+```
+
+- `.env`를 바꾼 뒤에는 `hub` 컨테이너를 다시 시작합니다. `VITE_`로 시작하는 값은 위 명령으로 다시 빌드해야 반영됩니다.
+- `hub` 컨테이너는 4000과 5174 포트를 사용합니다. `pnpm dev`나 `pnpm verify:full`을 실행하기 전에 `docker compose stop hub`로 멈춥니다.
+- 새 마이그레이션은 자동으로 적용되지 않습니다. `pnpm db:migrate`를 따로 실행합니다.
+- DB 데이터는 `feedback-hub18_feedback_pgdata` 볼륨에 있습니다. 컨테이너를 지워도 남지만 볼륨을 지우면 사라집니다.
+
+## 터미널에서 켜기
+
 Node.js 26.15.1 이상(26.x), pnpm, PostgreSQL 18을 사용합니다. 의존성 설치와 [DB 권한 설정](security/database-runtime-role.md)을 마친 뒤 [환경 변수 예시](../.env.example)를 참고해 루트의 `.env`에 실행 계정과 관리 계정을 구분해 설정하세요.
 
 새 작업 공간에서는 pnpm 12.26.0으로 루트에서 `pnpm install --frozen-lockfile --ignore-scripts`를 실행한다. 내부 계약 패키지를 먼저 `pnpm --filter @feedback-hub/contracts build`로 빌드한다. 새 DB에는 관리 계정으로 `pnpm db:migrate`를 실행하고 006까지 적용되었는지 확인한다. 실행 역할 생성이 나중이면 [권한 설정](security/database-runtime-role.md)의 함수 권한도 적용한다.

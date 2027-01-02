@@ -1,0 +1,15 @@
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!apps
+!packages
+!docs/board.css
+!docs/fonts
+!scripts/container-start.mjs
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+**/.env
+**/.env.*

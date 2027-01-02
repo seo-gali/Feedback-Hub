@@ -1,3 +1,42 @@
 name: feedback-hub18
 include:
   - docker-compose.pg18.yml
+services:
+  hub:
+    image: feedback-hub:local
+    build:
+      context: .
+      args:
+        VITE_FEEDBACK_API_BASE_URL: ${VITE_FEEDBACK_API_BASE_URL:-http://127.0.0.1:4000}
+    init: true
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      API_HOST: 127.0.0.1
+      API_PORT: "4000"
+      PRIVATE_STORAGE_DIR: .local/storage
+    ports:
+      - "127.0.0.1:5174:5174"
+      - "127.0.0.1:${API_PORT:-4000}:8000"
+    volumes:
+      - type: bind
+        source: ./.env
+        target: /app/.env
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./.local/storage
+        target: /app/.local/storage
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8000/api/health && wget -qO /dev/null http://127.0.0.1:5174/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+      start_interval: 2s
