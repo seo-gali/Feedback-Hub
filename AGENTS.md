@@ -32,7 +32,7 @@
 
 - 새 작업은 `pnpm context --start` → `pnpm preflight`로 시작한다. 재개 시 `pnpm context`, 도구·DB 변경 시 `pnpm preflight`, 상시 API와 Admin 진단 시 `pnpm doctor`를 쓴다. [기존 명령](docs/results/28-workflow-shortcuts.md)과 [실행 예시](docs/results/31-workflow-ops.md)를 참고한다.
 - 일반 테스트는 전용 테스트 DB와 트랜잭션 롤백을 우선한다. 매 테스트마다 DB를 만들지 않는다. 초기화·마이그레이션·복원 등 독립 상태가 필요할 때만 새 DB를 만든다.
-- Hub는 18의 55433 포트를 사용한다. 17 원본 볼륨과 덤프를 보존한다. 17 컨테이너와 이미지는 제거했다. `pnpm env:test`와 `pnpm dev:check --start`는 17 호환성 검사이므로 필요시 하나만 실행한다. 도구 캐시는 해시 재검증 후 사용하고 오류 시 삭제·덮어쓰기 없이 중단한다.
+- Hub는 18의 55433 포트를 사용한다. 17 컨테이너와 이미지는 제거했다. `pnpm env:test`와 `pnpm dev:check --start`는 17 호환성 검사이므로 필요시 하나만 실행한다. 도구 캐시는 해시 재검증 후 사용하고 오류 시 삭제·덮어쓰기 없이 중단한다.
 - 수정 중 `pnpm verify:changed` → 실패 시 `pnpm diagnose --verify` → 원인 수정 → `pnpm verify:retry` 순서로 진행한다. `pnpm report --verify`로 기록하고 `pnpm clean:temp`로 잔여물을 확인한다. 부분 검증은 아래 전체 검증을 대체하지 않는다.
 
 1. **수정 후** `.env`의 `OPERATIONAL_TEST_DATABASE`에 [기존 격리 DB](docs/results/30-node26-verification.md)를 지정하고 5174를 비운 뒤 `pnpm verify:full`로 전체 회귀·권한 검사와 임시 권한 회수를 확인한다. 종료 후 `pnpm clean:session`으로 목록을 보고 `pnpm clean:session <이번 UUID>`로 해당 실행만 정리한다.

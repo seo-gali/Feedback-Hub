@@ -87,3 +87,7 @@ Windows 루프백은 55433만 수신했다. 사용자 계정에서 검증한 WSL
 전환 전 덤프 SHA-256과 compose17.yml 존재를 확인했다. 18 healthy와 이미지 ID, 17의 정상 중지 상태·단독 참조·원본 볼륨을 확인한 뒤 검증된 WSL Docker CLI에서 `docker rm feedback-hub-postgres-1`, `docker image rm postgres:17-alpine`을 실행했다. 모두 종료 0이다. 강제 제거와 볼륨 삭제 옵션은 사용하지 않았다.
 
 `docker system df`의 이미지 합계가 6개 4.403 GB에서 5개 3.979 GB로 약 424 MB 줄었다. Windows SSD의 실제 빈 공간 변화는 측정하지 않았다. `docker volume inspect feedback-hub_feedback_pgdata`와 18 건강 검사도 종료 0이다. 17을 복구하려면 위의 고정 다이제스트 이미지가 다시 필요하다. 17 볼륨을 18에 직접 연결하지 않는다.
+
+### 17 원본과 로컬 백업 정리 (2027-01-02)
+
+사용자 지시로 `.local/backups`의 백업 4개(`pg18-source-20261214` 포함)와 결과 파일을 삭제했다. 삭제 후 `docker volume ls`에 `feedback-hub_feedback_pgdata`가 없는 것을 확인했다. 볼륨이 언제 없어졌는지는 확인하지 못했다. 17로 되돌릴 자료는 이 PC에서 더 확인되지 않으며, 현재 데이터는 `feedback-hub18_feedback_pgdata`에 있다.
